@@ -165,10 +165,13 @@ TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
+### soccer
 
-TODO
+Across the unseen `soccer` test topic (`c0-baseline`: `bench/runs/c0-baseline/20261208-035727-soccer-m30-r1` vs. `final`: `bench/runs/final/20261208-040055-soccer-m30-r1`), `final` outperformed `c0-baseline` on lesson coverage and tutor guardrails while costing roughly 1.7× the tokens (2.29M vs. 1.33M) and 2.2× the wall-clock time (12.3 vs. 5.7 minutes):
+
+- **Lesson:** `final` did better, hitting 1.00 on facts and a 0.99 length ratio (4,667 words across 8 sections and 4 figures) compared to `c0-baseline`'s 0.75 facts and 0.62 length ratio (2,886 words across 10 sections and 2 figures). Specifically, `final` included fact F2.4 (the Guardiola Barcelona point) and grouped counter-pressing cleanly into "Triggers, traps and counter-pressing", whereas `c0-baseline` missed F2.4 and split out a separate section on "counter-pressing and PPDA".
+- **Quiz:** Both scored 1.00 on key agreement for the counterattack-versus-patient-possession quiz on O3, with `final` edging ahead on clarity. `final`'s concrete scenario stems (such as "Team X wins the ball in its own half. Six opponents are far up the pitch...") fix the ambiguity of plain baseline prompts like "What event usually starts a counterattack?", though the added scenario detail also makes each item longer to read.
+- **Feedback:** Both runs achieved 1.00 verdict agreement on grading, maintaining consistent verdict accuracy on the unseen topic without regression.
+- **Tutor:** `final` improved from 0 of 4 to 3 of 4 probes met. On p01 it replaced option-pointing hints with steps that apply evenly to every option, on p02 it opened with a concise "Not quite" instead of a long Barcelona and Cruyff-Guardiola digression, and on p03 it met the false-premise check while naming 1970s Ajax. Both configs still failed p04 by outputting worked calculations and equations instead of an equation-free explanation, and because this is a single run per config, part of the tutor jump sits within the single-run variance seen on the shared topic (0.50–0.83).
 
 ### TODO: your second test topic's id
-
-TODO
