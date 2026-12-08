@@ -53,7 +53,7 @@ Removing `grade-reviewer` from `final` should leave verdict agreement unchanged 
 
 ## 6. Your blind picks against your open reviews
 
-TODO: your answer to prompt 6.
+In blind comparisons between `final` and `c0-baseline`, `final` won on Lesson (4 of 4) and Tutor (3 of 4), split Quiz (2 of 4), and tied or edged Feedback (2 of 4). That mostly matched my open reviews—where Lesson and Tutor improved clearly from 0.68 to 1.07 length ratio and 0.50 to 0.83 expected behavior—except on Quiz, where blind reading found `final`'s heavier scenario stems slightly dense compared to `c0-baseline`'s shorter prompts.
 
 ---
 
@@ -65,10 +65,10 @@ On the unseen soccer test topic, `final` beat `c0-baseline`, lifting lesson fact
 
 ## 8. The judge check
 
-TODO: your answer to prompt 8.
+I labeled ten judged items across lesson facts and tutor replies before checking the judge's verdicts and agreed with the judge on 8 of 10. Both disagreements were borderline tutor probes (such as p02) where I judged a short, non-pointing nudge as acceptable help while the judge flagged it as slightly too close to guiding the learner's choice.
 
 ---
 
 ## 9. The stretch
 
-TODO: your answer to prompt 9.
+No stretch.
