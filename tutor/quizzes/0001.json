@@ -1,0 +1,55 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "The false nine",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "A coach describes her forward: he starts every attack next to the opposing centre-backs, then walks into midfield to ask for passes and link play. What is this role called?",
+      "options": [
+        {"id": "a", "text": "A traditional nine"},
+        {"id": "b", "text": "A false nine"},
+        {"id": "c", "text": "A winger"},
+        {"id": "d", "text": "A holding midfielder"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "A false nine drops into midfield and an opposing centre-back follows him. What does that most directly create?",
+      "options": [
+        {"id": "a", "text": "A free shot for the false nine"},
+        {"id": "b", "text": "An extra defender in midfield"},
+        {"id": "c", "text": "A gap in the defence for a teammate to use"},
+        {"id": "d", "text": "A penalty for the attacking team"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "Name one thing the rest of the team must do for a false nine's drops to create chances."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "A striker plays deep all match and never starts next to the centre-backs. A commentator calls him a false nine. Is that right?",
+      "options": [
+        {"id": "a", "text": "No, he lacks the high start and the drops"},
+        {"id": "b", "text": "Yes, any forward who plays deep is one"},
+        {"id": "c", "text": "Yes, because he receives passes in midfield"},
+        {"id": "d", "text": "No, because a false nine never plays deep"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O1",
+      "stem": "A false nine drops into midfield and no defender follows him. What advantage does he get?"
+    }
+  ]
+}

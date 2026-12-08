@@ -141,11 +141,11 @@ Compared with `c3-split`, the lesson is about 400 words longer at a 1.07 ratio, 
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 2026-12-08
 
-**Topic:** TODO
+**Topic:** soccer: the false nine (short lesson, quiz, grading, and chat)
 
-TODO
+I requested a short lesson on the false nine followed by a quiz and grading. The 10-minute lesson (`lessons/0001-false-nine.html`) went through the planner, writer, and reviewer subagents, with the review pass fixing definition ordering, the figure, practice questions, and sources. On the 5-item quiz (`quizzes/0001.json`), attempt `s1` left question 5 blank and scored 4 of 5, while `s2` answered all five for 5 of 5 with no misconception flagged. In chat, I asked about counter-strategies against a false nine and got a sourced response.
 
 ### Session 2
 

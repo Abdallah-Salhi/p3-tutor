@@ -1,0 +1,33 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A forward who starts high by the centre-backs and drops into midfield to link play is a false nine. A traditional nine stays high."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "If a centre-back follows the drop, he leaves a gap behind the defence that a winger or other runner can use."
+    },
+    {
+      "id": "q3",
+      "answer": "Run into the space his drops open",
+      "accepted": ["run into the space", "teammates run into the space", "make runs into the gap", "run into the gap", "teammates make runs past him", "runners", "make runs", "make runs into the space he leaves"],
+      "rationale": "The role needs teammates who run into the space the drop opens, and a team that holds the ball. An answer of possession or keeping the ball is also fully correct."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The role is the high start plus the drops that pull defenders out of place. A forward who only plays deep is not a false nine.",
+      "distractors": {"b": "M1", "c": "M1"}
+    },
+    {
+      "id": "q5",
+      "answer": "He has time to turn with the ball and face the goal",
+      "accepted": ["time to turn", "he can turn and face goal", "time and space to turn", "he can turn with the ball", "time on the ball and space to turn"],
+      "rationale": "With nobody following, he gets time to receive, turn and face the goal."
+    }
+  ]
+}

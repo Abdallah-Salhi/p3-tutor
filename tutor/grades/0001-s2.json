@@ -1,0 +1,37 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, a false nine. The two clues are the high start next to the centre-backs and the walk back into midfield to link play. A traditional nine would stay up there."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. When a centre-back follows the drop, he leaves a gap behind the defence, and a teammate can run into it. That gap is the whole point of the drop."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right on both counts: you said the team must keep possession and make runs into open space. The runs matter because the drop only creates a gap, and someone has to use it."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, he is not a false nine. The role needs the high start plus the drops that pull defenders out of place. A forward who only plays deep and never starts by the centre-backs is just a deep forward."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: with no defender on him, he has time to turn with the ball. You could add that he then faces goal and can run at the defence or play a pass, which is the other side of the case where a defender follows."
+    }
+  ],
+  "summary": "You have the false nine down: how to recognise one, why a defender following him opens a gap, what the team must do to use it, and why a forward who only plays deep does not count. The one thing to keep checking is what you do with both outcomes of a drop, defender follows or defender stays. Next step: pick a match clip or a lineup and, for one drop, write one sentence for each outcome and who benefits."
+}

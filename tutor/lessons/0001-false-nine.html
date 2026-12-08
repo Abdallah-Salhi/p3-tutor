@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="10">
+  <meta name="p3-objective" content="O1">
+  <title>The false nine: a forward who drops to make space</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, nav.toc, footer.closing { font-family: var(--sans); }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 10 minutes</div>
+    <h1>The false nine: a forward who drops to make space</h1>
+    <p class="lead">By the end of this lesson you can say what a false nine is, explain how the drop creates space for teammates, and pick one out when watching a match.</p>
+    <div class="meta">
+      <span>Objective O1: the false nine in soccer</span>
+      <span>About 10 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>I have no mission on file for you yet, so this lesson starts from scratch and has no warm-up. Tell me why you are learning this and the next lesson will fit it.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#s1">What a false nine is</a></li>
+      <li><a href="#s2">How the drop makes space</a></li>
+      <li><a href="#s3">How to spot one</a></li>
+      <li><a href="#s4">When it fails</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <h2>What a false nine is <span class="section-time">2.5 min</span></h2>
+    <p>Picture a team whose centre forward keeps walking back to the middle of the pitch (the field) to ask for the ball. The defender who is <dfn>marking</dfn> him, meaning staying close to stop him, has a problem: follow him out of position, or stay put and let him have time on the ball?</p>
+    <p>Some words first. The <dfn>nine</dfn> is the traditional centre-forward, named after the shirt number he wears; he plays high up the pitch, close to the opponents' goal. <dfn>Centre-backs</dfn> are the two central defenders who guard the goal. <dfn>Midfield</dfn> is the middle of the pitch, between defence and attack. To <dfn>link play</dfn> is to receive the ball and pass it on so teammates can attack.</p>
+    <p>The forward in the picture is a <dfn>false nine</dfn>: a player who starts like a nine, up by the centre-backs, but drops into midfield to link play (<a href="https://www.fourfourtwo.com/features/false-nine-football-tactics-explained">FourFourTwo</a>). The role is often judged by the chances he creates for teammates as well as by his own goals.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Team A's forward stands next to the centre-backs all game and waits for crosses. Team B's forward starts there too but keeps dropping into midfield to take passes. Which one is the false nine?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Staying high and waiting for crosses is what a traditional nine does. The false nine is defined by the drop.">Team A's forward, because he stays near defenders</button></li>
+        <li><button type="button" data-correct="true" data-why="He starts like a nine and links play from deeper. The drop is the mark of the role.">Team B's forward, because he drops for passes</button></li>
+        <li><button type="button" data-correct="false" data-why="The starting spot is shared with a true nine, so it cannot tell them apart. The repeated drop does.">Both forwards, because both start by the centre-backs</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Team B's forward. Both start high, but only he drops to link play.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>How the drop makes space <span class="section-time">3 min</span></h2>
+    <p>Think of a shopkeeper who leaves the till to help a customer. Either a colleague covers the till, or the till sits unguarded. Both answers cost something. The drop gives a defender the same problem: every choice has a price.</p>
+    <p>One more word: a <dfn>winger</dfn> is an attacker who plays near the side line, away from the middle.</p>
+
+    <div class="box worked">
+      <span class="label">Worked example: a 4-3-3 (four defenders, three midfielders, three attackers)</span>
+      <ol>
+        <li>The false nine starts next to the two centre-backs, like a normal nine.</li>
+        <li>His team has the ball in midfield.</li>
+        <li>The false nine drops toward midfield, to the <dfn>space between the lines</dfn>: the gap between the opposing midfield and defence.</li>
+        <li>Case 1: a centre-back follows him. That leaves a hole in the defence, and the winger runs into the <dfn>space behind the defence</dfn> (<a href="https://www.soccernews.com/what-is-a-false-nine/406402/">SoccerNews</a>).</li>
+        <li>Case 2: nobody follows. He has time to turn with the ball and face the goal (<a href="https://www.fourfourtwo.com/features/false-nine-football-tactics-explained">FourFourTwo</a>).</li>
+      </ol>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 640 340" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">A false nine drops from beside the centre-backs; a centre-back follows and the winger runs into the gap</title>
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <rect x="10" y="10" width="620" height="320" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="330" y1="150" x2="330" y2="262" marker-end="url(#arrow)" style="stroke: var(--accent)"/>
+          <line x1="250" y1="85" x2="290" y2="205" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+          <line x1="90" y1="190" x2="215" y2="45" marker-end="url(#arrow)" style="stroke: var(--ok)" stroke-dasharray="2 4"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <circle cx="250" cy="85" r="12"/>
+          <circle cx="400" cy="85" r="12"/>
+          <circle cx="330" cy="135" r="14" style="fill: var(--accent)"/>
+          <circle cx="90" cy="190" r="12" style="fill: var(--ok)"/>
+          <text x="20" y="100">Gap left behind</text>
+          <text x="20" y="32">Their goal is at the top</text>
+          <text x="418" y="90">Centre-back</text>
+          <text x="270" y="124" text-anchor="end">False nine</text>
+          <text x="345" y="222" style="fill: var(--accent)">Drops</text>
+          <text x="20" y="224" style="fill: var(--ok)">Winger runs</text>
+          <text x="300" y="305" opacity="0.8">Midfield</text>
+          <text x="205" y="175" opacity="0.8">follows</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. The thick arrow is the false nine's drop. The long dashes show the left centre-back following him. The dotted arrow is the winger running past the defenders, into the space the centre-back left.</figcaption>
+    </figure>
+
+    <div class="check" data-check>
+      <span class="label">Your turn</span>
+      <p>The centre-backs hold their line and a midfielder stays tight on the false nine when he drops. What most likely happens next?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="With a defender tight on him and no gap, he cannot turn, so he links play: he passes to a teammate who has room.">He passes it on to a teammate with more room</button></li>
+        <li><button type="button" data-correct="false" data-why="A defender is tight on him, so he has no room to turn and shoot.">He turns past the midfielder and shoots at goal</button></li>
+        <li><button type="button" data-correct="false" data-why="The gap opens only if a centre-back follows. Here they held their line, so there is no gap yet.">The winger sprints into the gap behind the defence</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>He lays the ball off. Nobody followed, so there is no gap for the winger, and the tight midfielder stops him turning.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>How to spot one <span class="section-time">2.5 min</span></h2>
+    <p>Three signs show the role at work (<a href="https://www.soccernews.com/what-is-a-false-nine/406402/">SoccerNews</a>, <a href="https://www.fourfourtwo.com/features/false-nine-football-tactics-explained">FourFourTwo</a>):</p>
+    <ol>
+      <li>A high, central starting spot, next to the centre-backs.</li>
+      <li>Repeated drops to receive the ball, often turning half-way round as it arrives.</li>
+      <li>Teammates running into the space he leaves, past where he stood.</li>
+    </ol>
+    <p>A tip for watching: look at the centre-backs, not the ball. If they hesitate each time he drops, the role is working.</p>
+    <p>A <dfn>decoy</dfn> is a move meant to pull attention away from where the real danger is. The drop works as a decoy when the defender follows it and a teammate uses the space he left.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>You watch two forwards for ten minutes. Forward X starts by the centre-backs and drops five times to take passes, but no teammate ever runs past him. Forward Y starts by the centre-backs, never drops, and heads in crosses. Which statement fits best?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Y shows only sign 1, the high start. A forward who never drops and waits for crosses is a traditional nine.">Y is the false nine, because he starts by defenders</button></li>
+        <li><button type="button" data-correct="false" data-why="X shows signs 1 and 2, but the role is working only when a teammate uses the space as well. Nobody does yet.">X is a perfect false nine, because he drops often</button></li>
+        <li><button type="button" data-correct="true" data-why="X has the high start and the drops, so he is playing the role; but with no runner using the space, the drops are not paying off. Y is a traditional nine.">X plays the role, but nobody is using his space</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>X plays the role, but nobody is using his space. Signs 1 and 2 are there; sign 3, the runs past him, is missing.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>When it fails <span class="section-time">2 min</span></h2>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"Any forward who plays deep, or any midfielder pushed up front, is a false nine." FourFourTwo says the term is often misused this way (<a href="https://www.fourfourtwo.com/features/false-nine-football-tactics-explained">FourFourTwo</a>).</p>
+      <p>A test, using the three signs. Imagine a striker who simply stays deep all match and never starts by the centre-backs. He has no high start and no drop, so the defenders never face a choice. He is a deep forward, not a false nine. The role is the high start plus the drops that pull defenders out of place.</p>
+    </div>
+    <p>The role also needs the right team around it. It struggles when the team has little possession, when no teammates run into the space, when a compact defence forces him to pass backwards, and when crosses come in with nobody in the box (<a href="https://www.soccernews.com/what-is-a-false-nine/406402/">SoccerNews</a>, <a href="https://www.fourfourtwo.com/features/false-nine-football-tactics-explained">FourFourTwo</a>).</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A team keeps the ball for most of the match and its false nine drops all game. Its wingers stay wide and never run inside. The team creates almost no chances. What is the most likely reason?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The team has the ball most of the match, so a lack of possession is not the problem here.">The false nine gets too little of the ball</button></li>
+        <li><button type="button" data-correct="false" data-why="Defenders can be pulled out of place; the drop itself is not the fault. Space only helps if someone uses it.">The defenders simply ignore his drops all game</button></li>
+        <li><button type="button" data-correct="true" data-why="His drop can open a gap, but with no teammate running into it nobody uses the space, so no chance appears.">No teammate runs into the space his drops open</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>No teammate runs into the space his drops open. The team has the ball, but nobody uses the gap.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">1 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>A false nine starts as a centre-forward, then drops into midfield to link play.</li>
+        <li>The drop is a dilemma: if a defender follows, a winger gets space; if not, he turns with time.</li>
+        <li>Spot him by the high start, the repeated drops and the runs past him; it fails without possession or runners.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> explain to a friend in two sentences what the winger is doing when the false nine drops.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://www.fourfourtwo.com/features/false-nine-football-tactics-explained">FourFourTwo: False nine, football tactics explained</a>, the fuller account of the role and how it gets misused.</p>
+    <ul>
+      <li><a href="https://www.soccernews.com/what-is-a-false-nine/406402/">SoccerNews: What is a false nine?</a> A shorter take on how the role works and where it struggles.</li>
+    </ul>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0001): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

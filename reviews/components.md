@@ -96,3 +96,10 @@ An example of a finished entry:
 - Purpose: Draft the full lesson directly from the planner's section budgets and explanation style rules without padding to hit word counts.
 - With and without: reviews/c3-split.md, Round 2
 - Review: Brought teach tokens down from 2.02M to 1.79M against c2-review and landed lesson length right on target at a
+- Kept in final: yes
+
+### grader
+
+- Kind: subagent
+- Step added: final
+- Kept in final: yes

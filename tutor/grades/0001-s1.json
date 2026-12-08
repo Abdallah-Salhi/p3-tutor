@@ -1,0 +1,37 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, a false nine. The giveaway is the pair of features together: he starts high next to the centre-backs, then drops into midfield to link play. A traditional nine would stay up there."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. When the centre-back follows the drop, he leaves a gap behind the defence. That gap is the whole point of the role, because a winger or other runner can use it."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and you gave both halves: keep possession, and make runs into open space. The drop only pays off if teammates run into the space it opens and the team holds the ball long enough to find them."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: this striker lacks the high start and the drops, so the commentator is wrong. Playing deep alone does not make a false nine. The role is the high start plus the drop that pulls defenders out of place."
+    },
+    {
+      "id": "q5",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "You left this one blank, so it counts as wrong. If no defender follows the drop, the false nine gets time and space to receive the ball, turn and face the goal. Next time, put down your best guess even if you are unsure."
+    }
+  ],
+  "summary": "You have the core of the false nine down: the high start, the drop into midfield, the gap that opens when a defender follows, what the team must do to use it, and that playing deep alone is not enough. You did not fall for the idea that any deep forward is a false nine. The one thing to fix is the other case, when nobody follows the drop: then he is free to turn and face goal. Next step: for a drop, write out both outcomes, defender follows and defender stays, and what each gives the attack."
+}
