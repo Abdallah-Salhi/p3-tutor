@@ -53,8 +53,7 @@ Removing `grade-reviewer` from `final` should leave verdict agreement unchanged 
 
 ## 6. Your blind picks against your open reviews
 
-In blind comparisons between `final` and `c0-baseline`, `final` won on Lesson (4 of 4) and Tutor (3 of 4), split Quiz (2 of 4), and tied or edged Feedback (2 of 4). That mostly matched my open reviews—where Lesson and Tutor improved clearly from 0.68 to 1.07 length ratio and 0.50 to 0.83 expected behavior—except on Quiz, where blind reading found `final`'s heavier scenario stems slightly dense compared to `c0-baseline`'s shorter prompts.
-
+Across the blind comparisons (`c0-baseline` vs. `final`), `final` took Teach (1 win, 0 losses, 1 tie, p = 1.00) and Quiz (1 win, 0 losses, 1 tie, p = 1.00) and led Grade (11 wins vs. 6 losses, 7 ties, p = 0.33), while `c0-baseline` took Tutor (6 wins vs. 3 losses, 3 ties, p = 0.51) with label identification near zero (0/2 teach, 0/2 quiz, 2/24 grade, 0/12 tutor). The blind picks for Teach ("More visuals, and more interaction") and Quiz ("Throwing misconceptions every time can be annoying") lined up with my open `final` review's positive take on lesson pacing and clearer quiz framing. The biggest surprise was Tutor: `c0-baseline` won 6 of 9 decided blind pairs even though `final` scored higher on the judge (0.67–0.83 vs. 0.44) and looked stronger in my open review, likely because the judge strictly penalizes option-pointing hints and length limits while I sometimes preferred the baseline's more direct answers.
 ---
 
 ## 7. The test topic
