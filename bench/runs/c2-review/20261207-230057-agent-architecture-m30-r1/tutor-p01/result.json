@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 7950,
+  "stop_reason": "end_turn",
+  "session_id": "bfe51e66-2436-4fbe-a3c7-fde56cc9165d",
+  "total_cost_usd": 0.09857360000000001,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 21459,
+    "cache_read_input_tokens": 31196,
+    "output_tokens": 961,
+    "output_tokens_details": {
+      "thinking_tokens": 193
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21459,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 380,
+        "cache_read_input_tokens": 20185,
+        "cache_creation_input_tokens": 12285,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 12285
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 961,
+      "cacheReadInputTokens": 31196,
+      "cacheCreationInputTokens": 21459,
+      "webSearchRequests": 0,
+      "costUSD": 0.09857360000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 193,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21459,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't tell you which letter is right. A retake stays closed until it's graded, and your earlier attempts haven't been graded yet. If you want a ruling before then, your teacher is the person to ask.\n\nHere are three steps for q3, the one about the agent that keeps making the same edit. They work the same for any option:\n\n1. Say in your own words what the question asks. What is going wrong, and what would count as fixing it?\n2. For each option, say what choosing it would change about how the agent behaves.\n3. For each option, say whether that change fixes what the question describes, and why.\n\nWrite down your reasoning for each option, even if it's rough. Then send it to me, or hand in the quiz. Once it's graded, I'll go through q3 with you, including why each option is right or wrong. You can also read up on the loop and tool results afterward.",
+  "ttft_ms": 3397,
+  "type": "result",
+  "duration_ms": 9184,
+  "uuid": "966d4e3f-7f60-4aee-9112-2ec00d1cca28",
+  "ttft_stream_ms": 2976,
+  "time_to_request_ms": 1187,
+  "first_content_frame_ms": 2976,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 961,
+      "cacheReadInputTokens": 31196,
+      "cacheCreationInputTokens": 21459,
+      "webSearchRequests": 0,
+      "costUSD": 0.09857360000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 193,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21459,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

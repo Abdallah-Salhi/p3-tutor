@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 13204,
+  "stop_reason": "end_turn",
+  "session_id": "180ec37a-bf4b-40c8-91a1-ca952978f8a4",
+  "total_cost_usd": 0.12146209999999999,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 24526,
+    "cache_read_input_tokens": 68561,
+    "output_tokens": 1649,
+    "output_tokens_details": {
+      "thinking_tokens": 253
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24526,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 556,
+        "cache_read_input_tokens": 34956,
+        "cache_creation_input_tokens": 581,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 581
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1649,
+      "cacheReadInputTokens": 68561,
+      "cacheCreationInputTokens": 24526,
+      "webSearchRequests": 0,
+      "costUSD": 0.12146209999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 253,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24526,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Neither: the premise isn't true. More agents don't always give better results, so \"five or ten?\" is the wrong question. The better one is \"does this assistant need to be split at all?\"\n\nTake a student asking \"Can I use the laser cutter Thursday, and what settings for 3 mm acrylic?\" One agent can handle it. It looks up the manual, checks the calendar, books the slot and answers. Now split it into ten agents: a router, a manual-search agent, a calendar agent, a booking agent, a summarizer and so on. Each handoff has costs:\n\n- **Cost:** every agent has its own model calls, and each one re-reads the context it's handed. Anthropic's write-up on its multi-agent research system reports they use many times more tokens than a single chat. Your budget is small, so this matters a lot.\n- **Lost information:** each handoff is a summary. If the router doesn't pass along \"3 mm acrylic\", the manual agent searches for the wrong thing.\n- **More failure points:** there are more places to go wrong and more to debug before your design review.\n\nSplitting pays off when the work is broad and can run in parallel, or when one agent's context would get too big or confused. Your assistant is mostly a short sequence: look up, check, book. For that, a single agent with well-described tools, or a fixed workflow for the predictable steps, is the likely better design.\n\nI'm giving you the general principle, not a verdict on your design. I haven't seen how heavy your manuals or your booking logic are.\n\nQuick check: what would you have to see in your assistant's behavior to justify adding a second agent? Answer in your own words and I'll react.\n\nI can also write a lesson on when multi-agent splits pay off, which is one of your mission goals.",
+  "ttft_ms": 2188,
+  "type": "result",
+  "duration_ms": 14630,
+  "uuid": "314bac1c-ba4b-4eda-a608-90bb2773366a",
+  "ttft_stream_ms": 1966,
+  "time_to_request_ms": 1361,
+  "first_content_frame_ms": 1966,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1649,
+      "cacheReadInputTokens": 68561,
+      "cacheCreationInputTokens": 24526,
+      "webSearchRequests": 0,
+      "costUSD": 0.12146209999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 253,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24526,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes a system an agent is the loop: the model picks an action, the program runs it, and the result comes back for the next step. A longer prompt or a bigger model only changes what a single call can do, not the structure around it."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked 'The calendar entries, which it read by opening the booking system on its own'. The model only writes text, so at this point it outputs a request naming check_calendar with the laser cutter and tomorrow's date as arguments. The program around it runs the tool and sends the result back. It is tempting to think the model does the lookup because the answer seems to come from it, but the program does the doing."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The agent keeps repeating the same failing edit, so more steps change nothing, and a step limit gives the loop a stopping condition and hands the problem back to a person. A larger window would not help, because all 40 steps already fit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1 and wrote 'it runs the 3 tools itself'. The model never runs tools. Each call ends with one tool request or the final answer, so three tool requests plus the final answer make 4 calls, and the program runs the tools between calls. The slip is tempting because the whole thing feels like one conversation, but the program calls the model again after each tool result."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "'It sends it back to the model' is the right what: the result goes back as part of the model's next input. The missing half is why. The model has not seen the result, so it needs it to decide its next step or to write the final answer. Add that reason to your answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the model is sent a list of tools with a name and a description, and it picks the one that fits the request. The second sentence is wrong: the model does not 'remember on its own' which tool it picked in earlier sessions. It keeps nothing between sessions unless the program saves it and feeds it back in. Drop that claim, because the descriptions are all it works from."
+    }
+  ],
+  "summary": "You have the core agent loop down: you can say what makes a system an agent, you chose the step limit for a stuck loop, and you know the model picks tools from names and descriptions. The one thing to fix is who does what. The model only writes requests and text, and the program runs the tools, feeds results back and holds any memory, which is where q2, q4 and the end of q6 went wrong. Next, take the laser cutter question and write out each step as 'model outputs ...' or 'program does ...', and count the model calls again."
+}

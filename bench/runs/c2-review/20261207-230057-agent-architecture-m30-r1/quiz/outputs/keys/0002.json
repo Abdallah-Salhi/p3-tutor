@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In an agent the model reads what came back and chooses the next tool or the end, with no list written by the code. In a, b and d the program's code lists the steps or the paths, even when model calls take part in them."
+    },
+    {
+      "id": "q2",
+      "answer": "The program's code owns it, because the code fixed the steps and their order and the model only produces text inside each call.",
+      "accepted": [
+        "The code owns it, since the steps and order are fixed in advance and the model does not choose them.",
+        "The program, because it decides the sequence of calls; this is a workflow.",
+        "The developer's code, because the order of the five calls is written in advance."
+      ],
+      "rationale": "Full credit needs the owner (the program's code, not the model) and the reason (the steps and order are fixed in the code; the model chooses none of them). Naming the code without a reason is partial. Saying the model owns it because it is called five times is wrong: using a model in every step does not hand it the control flow."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "All three steps are needed every time, so code can run them in order and only the confirmation needs a model: one call, against at least three for any agent. No route is cheaper than three steps (a), a step limit only caps the agent's calls above one (c), and a larger model still needs one call per step at the same price (d)."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "The model's only output is a label, and each label leads to a procedure the team already wrote, so the program lists every path that can run and owns the control flow: a workflow. Option a overlooks that the model picks only among listed procedures, b gives a reason that is not part of the definition, and c adds a category the definitions do not have."
+    },
+    {
+      "id": "q5",
+      "answer": 500,
+      "tolerance": 0,
+      "rationale": "The workflow costs 2 x $0.01 = $0.02 per request, so $15 covers 750 requests. The agent costs 6 x $0.01 = $0.06, so $15 covers 250. The difference is 500. An answer of 750 or 250 gives only one system's count."
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "Booking has fixed steps, so a workflow is cheapest. Manual questions need a variable number of lookups, and a fixed workflow cannot follow up when more are needed, so that part needs the model to choose. Both as agents (b) pays agent cost for booking, both as workflows (c) fails the follow-up questions, and the reverse split (d) puts the flexibility where it is not needed."
+    }
+  ]
+}

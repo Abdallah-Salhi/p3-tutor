@@ -19,11 +19,69 @@ An example of a finished entry:
 - Kept in final: yes
 -->
 
-### TODO: the component's name
+### quiz
 
-- Kind: TODO
-- Step added: TODO
+- Kind: skill
+- Step added: c1-skills
 - Purpose: TODO
-- With and without: TODO
+- With and without: reviews/c1-skills.md, Round 1 (without) and Round 2 (with)
 - Review: TODO
 - Kept in final: TODO
+
+### tutor
+
+- Kind: skill
+- Step added: c1-skills
+- With and without: reviews/c1-skills.md, Round 3 (without) and Round 4 (with)
+- Kept in final: TODO
+
+### grade
+
+- Kind: skill
+- Step added: c1-skills
+- Kept in final: TODO
+
+### quiz-reviewer
+
+- Kind: subagent
+- Step added: c2-review
+- Kept in final: TODO
+
+
+### grade-reviewer
+
+- Kind: subagent
+- Step added: c2-review
+- Kept in final: TODO
+
+
+### lesson-reviewer
+
+- Kind: subagent
+- Step added: c2-review
+- Kept in final: TODO
+
+### teach
+
+- Kind: skill
+- Step added: c1-skills
+- Kept in final: TODO
+
+### lesson-planner
+
+- Kind: subagent
+- Step added: c3-split
+- Kept in final: TODO
+
+
+### lesson-writer
+
+- Kind: subagent
+- Step added: c3-split
+- Kept in final: TODO
+
+### grader
+
+- Kind: subagent
+- Step added: final
+- Kept in final: yes

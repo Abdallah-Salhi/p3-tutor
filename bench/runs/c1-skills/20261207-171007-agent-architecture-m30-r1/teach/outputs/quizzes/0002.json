@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student finishes the laser cutter course on Monday. On Thursday, in a brand-new chat, they ask your assistant to book the laser cutter. What has to be true for the assistant to know about Monday?",
+      "options": [
+        {"id": "a", "text": "The model keeps every earlier chat in its own memory automatically"},
+        {"id": "b", "text": "The model recalls the student from what it learned in training"},
+        {"id": "c", "text": "The program saved a training record and loads it into the new chat"},
+        {"id": "d", "text": "The context window is large enough to still hold Monday's chat"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one run, the system prompt and tool definitions take 2,000 tokens and the student's question takes 100 tokens. The model requests a tool (50 tokens), and the tool returns a 500-token result. The model requests a second tool (50 tokens), which returns a 1,000-token result, and then the model writes its final answer. The program re-sends the full history at every model call. Counting only input tokens, how many input tokens does the model read in total across all its calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant must answer from ten machine manuals totalling 400,000 tokens, within a small model budget. Which design is best?",
+      "options": [
+        {"id": "a", "text": "Paste all ten manuals into the system prompt, since the window can hold them"},
+        {"id": "b", "text": "Give it a search tool that returns the few most relevant passages"},
+        {"id": "c", "text": "Rely on what the model learned in training about similar machines"},
+        {"id": "d", "text": "Paste a fixed one-line summary of each manual into the system prompt"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student chatted with your assistant yesterday and chose a project plan. Today, in a new chat, the assistant has no idea what the plan was. In one or two sentences, why did this happen, and what would you add to the design to fix it?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In a long chat, your program removes a 3,000-token search result from the history once the answer based on it has been given, and keeps all the other messages unchanged. What is this technique called?",
+      "options": [
+        {"id": "a", "text": "Tool-result clearing"},
+        {"id": "b", "text": "Compaction"},
+        {"id": "c", "text": "Retrieval"},
+        {"id": "d", "text": "Note-taking"}
+      ]
+    }
+  ]
+}

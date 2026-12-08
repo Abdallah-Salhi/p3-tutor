@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In this quiz, \"control flow\" means the choice of which step runs next, and \"the program\" means the code around the model. Which one of these systems leaves that choice to the model rather than to the program?",
+      "options": [
+        {"id": "a", "text": "The program always runs search_manuals first, then makes one model call that writes the answer"},
+        {"id": "b", "text": "The program reads the question, then sends it down one of two paths the team wrote beforehand"},
+        {"id": "c", "text": "The model reads each tool result, then asks for the next tool or decides to give its answer"},
+        {"id": "d", "text": "The program makes five model calls in a set order, passing each output to the next call"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Using \"control flow\" to mean the choice of which step runs next, who owns the control flow in a workflow and who owns it in an agent? Answer in one sentence."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The makerspace assistant must book a machine. Every booking uses the same three steps in the same order: check the calendar for the slot, create the booking if the slot is free, then send a confirmation. Assume an agent needs one model call per step, and a fixed workflow needs one model call only, to write the confirmation text. Which design is the best choice when the criterion is the lowest cost per request?",
+      "options": [
+        {"id": "a", "text": "An agent that picks its own tools, because a model choosing each step costs less than code"},
+        {"id": "b", "text": "A fixed workflow where code runs the three steps in order, and the model only writes the text"},
+        {"id": "c", "text": "An agent with a step limit, because the limit keeps its number of model calls below a workflow's"},
+        {"id": "d", "text": "An agent on a larger model, because it will need fewer steps and so cost less per request"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In a workflow, the program's code fixes which steps can run and in what order. In an agent, the model chooses the steps at run time, with no fixed list. In the assistant, one model call reads the student's message and outputs exactly one label: \"manual\", \"booking\" or \"other\". The program then runs the fixed procedure written for that label, and the model makes no further choice of steps. Under these definitions, what is this part of the assistant?",
+      "options": [
+        {"id": "a", "text": "An agent, because a model call decides what happens next in the program"},
+        {"id": "b", "text": "An agent, because the model reads open-ended language and does not follow rules"},
+        {"id": "c", "text": "Neither, because a model choosing a label makes it a third kind of system"},
+        {"id": "d", "text": "A workflow, because the labels lead only to procedures the team already wrote"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A fixed workflow uses 2 model calls per request. An agent doing the same job averages 6 model calls per request. Assume every model call costs $0.01 whatever its length, tool runs cost nothing, and the assistant gets 500 requests a week. How much less does the workflow cost than the agent per week, in dollars?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which one of these tasks needs an agent rather than a fixed workflow, when the criterion is that the number and order of steps cannot be known before the request arrives? Assume each task is exactly as described.",
+      "options": [
+        {"id": "a", "text": "Finding why a student's 3D print keeps warping, by searching manuals and following up on what each page says"},
+        {"id": "b", "text": "Turning a filled-in booking form into one calendar entry, using the same fields every time"},
+        {"id": "c", "text": "Looking up a student's training status and showing it, using the same lookup every time"},
+        {"id": "d", "text": "Sending each student a reminder 24 hours before their booking, using the same message every time"}
+      ]
+    }
+  ]
+}

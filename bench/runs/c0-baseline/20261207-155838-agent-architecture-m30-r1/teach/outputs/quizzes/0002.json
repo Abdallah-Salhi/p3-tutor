@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student finishes bandsaw training on Monday. On Thursday, in a brand-new chat, the assistant correctly says they are trained. Which explanation is correct?",
+      "options": [
+        {"id": "a", "text": "The model learned it from Monday's chat and kept it in its weights"},
+        {"id": "b", "text": "The program saved a record and loaded it into the new context"},
+        {"id": "c", "text": "Monday's context window stayed open and carried over to Thursday"},
+        {"id": "d", "text": "The model searched its training data for facts about the student"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request starts with a 2,000-token system prompt and tool list plus a 100-token student question. The model makes a 100-token tool request, the tool returns a 500-token result, and the model then writes its final answer on a second call. How many input tokens are sent in total across both model calls?",
+      "unit": "input tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The team has a 400-page set of machine manuals and a small model budget. Which way of answering a student's question about changing a bandsaw blade is the best fit?",
+      "options": [
+        {"id": "a", "text": "Paste all 400 pages into every request so nothing is missed"},
+        {"id": "b", "text": "Let the model answer from what it learned in training"},
+        {"id": "c", "text": "Search the manuals and add only the best few passages"},
+        {"id": "d", "text": "Save the full manuals into a student's record each visit"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "An agent is 50 steps into a long task and its context is nearly full of old tool results. Which move best keeps it working well?",
+      "options": [
+        {"id": "a", "text": "Keep a short summary of progress and drop the stale results"},
+        {"id": "b", "text": "Leave everything in place and let the next call fail first"},
+        {"id": "c", "text": "Remove the tool descriptions so that the model stops calling tools"},
+        {"id": "d", "text": "Raise the step limit so the agent has more room to work"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one or two sentences: why does a long tool result make an agent request more expensive on every later step, not just the step where it arrived?"
+    }
+  ]
+}

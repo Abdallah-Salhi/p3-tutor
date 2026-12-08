@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student told your makerspace assistant yesterday that they prefer morning slots. Today they open a new chat, and the assistant knows nothing about it. Which is the most accurate reason?",
+      "options": [
+        {"id": "a", "text": "The model forgot it overnight because its context window filled up"},
+        {"id": "b", "text": "Nothing saved the preference, so nothing put it into the new context"},
+        {"id": "c", "text": "The model is too small to keep any memory of past chats"},
+        {"id": "d", "text": "The context window is too short to span more than one day"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent makes three model calls for one request; the third call ends with the final answer. The system prompt, tool descriptions and question total 2,000 tokens. After call 1 the model requests a tool (50 tokens) and the result is 1,000 tokens. After call 2 the model requests another tool (50 tokens) and the result is 500 tokens. Each call receives the whole transcript so far. Counting only input tokens, how many input tokens are processed across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate proposes pasting all five machine manuals into the system prompt, because the model's context window is big enough to hold them. What is the best objection?",
+      "options": [
+        {"id": "a", "text": "A model cannot read a system prompt that is that long at all"},
+        {"id": "b", "text": "The model would memorize the manuals and could not unlearn them"},
+        {"id": "c", "text": "Every call would re-send and pay for them, and recall may drop"},
+        {"id": "d", "text": "A system prompt cannot be changed once the assistant is live"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your search_manuals tool returns only the three most relevant passages instead of the whole manual. In one or two sentences, give the main reasons that is better for the assistant."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "After many steps, an agent's context is nearly full of old tool results. The program replaces the transcript with a short summary and continues in a new context. What should the designer check first?",
+      "options": [
+        {"id": "a", "text": "That the summary keeps every decision and open item needed later"},
+        {"id": "b", "text": "That the new context still holds a copy of every raw result"},
+        {"id": "c", "text": "That the model has been retrained on the summary it wrote"},
+        {"id": "d", "text": "That the summary is as long as the transcript it replaced"}
+      ]
+    }
+  ]
+}

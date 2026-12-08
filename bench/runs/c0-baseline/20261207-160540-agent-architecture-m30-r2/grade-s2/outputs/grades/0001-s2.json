@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop (the model picks an action, the program runs it, the result comes back) is the structure that makes a system an agent. A longer prompt or a bigger model only changes what a single call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model only writes a structured request: the tool's name plus its arguments, here the laser cutter and tomorrow's date. The program around it does the actual calendar lookup."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'no change; left to run longer, it will eventually fix the bug'. It is tempting because more attempts sometimes help. Here the agent has made the same edit and got the same failing test 40 times, so nothing new is coming back, and more steps just burn budget. The safeguard is a stopping condition, such as a step limit, that ends the loop and reports back to a person. That matters for your makerspace budget too, since every step is a paid model call."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right: three tool requests plus one final answer. The reasoning is off, though. You wrote that the model 'runs' check_calendar, search_manuals and check_training_record. It does not. Each call ends with the model writing a request, and the program runs the tool and feeds the result back. A safer way to count: the model is called once for the question and once for each of the three tool results, so 4."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right on both parts: the result goes back in as the model's next input, and the model uses it to decide its next step. The group-chat picture works. The model only ever sees what is in front of it, so if the program did not pass the result back, the model would never know it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it, and a clear name like check_calendar does help. But the model relies on the whole tool description the program gives it: the name, what the tool does, and the parameters it takes. A name alone can mislead (what does check_calendar return, and for which machine?). This is why writing good tool descriptions is one of your goals for the makerspace assistant."
+    }
+  ],
+  "summary": "You have the core of the loop down: what makes an agent, what the model outputs when it uses a tool, and why the result is passed back. Two things to work on. First, the model never runs tools; the program does, and you still said otherwise in q4. Second, every loop needs a stopping condition, because an agent that repeats itself will keep spending budget (q3). Next step: trace the laser cutter request again on paper, labelling each step 'model' or 'program', and add where a step limit would stop it. Then we can move on to context and memory, and I will cover what goes into a tool description there."
+}

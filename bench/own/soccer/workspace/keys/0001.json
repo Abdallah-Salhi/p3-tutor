@@ -1,0 +1,29 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Formations are read from the back, so the first number counts the defenders.",
+      "distractors": {
+        "a": "M1",
+        "c": "M2"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 5,
+      "tolerance": 0.5,
+      "rationale": "In 3-5-2 the middle number is the midfield, so 5 players."
+    },
+    {
+      "id": "q3",
+      "answer": "10 outfield players, because the goalkeeper is not counted",
+      "accepted": [
+        "10, the goalkeeper is left out",
+        "ten, since the numbers leave out the goalkeeper"
+      ],
+      "rationale": "A right answer says 10 and that the goalkeeper is not part of the numbers."
+    }
+  ]
+}

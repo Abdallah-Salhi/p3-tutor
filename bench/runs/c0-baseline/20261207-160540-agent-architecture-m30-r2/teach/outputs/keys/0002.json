@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Each call stands alone: the model sees only the text handed to it, so unsaved, unsent history is invisible to it. Option a is the idea that the model remembers conversations; b and d invent a store the model does not have.",
+      "distractors": {"a": "M7", "b": "M7", "d": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The result enters at step 2 and is part of the input of every later call, steps 3 to 10, which is nine calls. It is not sent again for step 2's own call, since it did not exist yet. Answering once or zero shows the idea that the model holds earlier results itself (M7).",
+      "distractors": {"a": "M7", "c": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "A context window holds one session's text and is discarded when the session ends, so it cannot carry facts across sessions; saved notes or records can. A bigger window is not memory (M8).",
+      "distractors": {"a": "M8", "c": "M8", "d": "M8"}
+    },
+    {
+      "id": "q4",
+      "answer": "The manuals are kept outside the context and split into passages; a search tool finds the few passages that match the question and only those are put into the context.",
+      "accepted": [
+        "It searches the manuals for the relevant passages and adds only those to the context instead of whole manuals.",
+        "A search tool returns the best matching sections, so only a few passages enter the context."
+      ],
+      "rationale": "Full credit needs both parts: the manuals stay outside the context, and a search brings in only the matching passages. Saying the model reads or has memorized all the manuals, or that the manuals are saved as notes and all loaded, is wrong (M9)."
+    },
+    {
+      "id": "q5",
+      "answer": "Tomorrow's laser-cutter availability: fetch it live with a calendar tool, because it changes, so a saved note would go stale.",
+      "accepted": [
+        "Availability, because it changes and a note would be out of date.",
+        "The laser cutter availability; a saved copy would become outdated."
+      ],
+      "rationale": "Availability changes constantly, so it is fetched at the moment it is needed. Training status is a lasting fact to save or keep in a record, and the nylon steps are long text to retrieve from the manual. Choosing training or the manual steps is wrong; naming availability without the reason that it changes is partial."
+    }
+  ]
+}

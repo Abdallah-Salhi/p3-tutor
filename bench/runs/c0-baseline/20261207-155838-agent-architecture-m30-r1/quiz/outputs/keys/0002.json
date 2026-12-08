@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The difference is who owns the control flow: in a workflow the code fixes the path through the steps, in an agent the model decides the next step at run time. Both may call models and use tools, so (a) and (d) separate them on the wrong feature; (c) reverses the roles."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The steps and their order are known in advance, so the code can run them in sequence, and enforce that training is checked before booking. An agent adds model calls and the risk of skipping or reordering a step for no gain. Using several tools (a) does not require an agent, a model does not learn the order during a run (b), and a workflow is not cheaper for any task (d): the reason must be that the path is known."
+    },
+    {
+      "id": "q3",
+      "answer": 600,
+      "tolerance": 0,
+      "rationale": "The difference per question is 5 - 2 = 3 calls, and 3 x 200 = 600. An answer of 1000 or 400 is the total for one design, not the difference."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "An agent pays off when the path cannot be predicted: here, the next step depends on what the previous result shows, so the model has to choose it. Needing a model (a) is true of workflows too, a one-page lookup (b) is a fixed workflow case, and a short message (c) says nothing about how many steps the work takes."
+    },
+    {
+      "id": "q5",
+      "answer": "Fixed steps mean fewer, predictable model calls, so it costs less and is easier to test and trust.",
+      "accepted": [
+        "It is cheaper because there are fewer model calls",
+        "It is cheaper",
+        "It is more predictable and reliable because the code controls the order",
+        "The path is known, so an agent's flexibility would be wasted cost",
+        "Lower cost and more predictable behaviour",
+        "Fewer model calls and no risk of the model skipping a step"
+      ],
+      "rationale": "Any one of these is enough: when the steps are known, the code can run them directly, so there are fewer model calls (lower cost) and a predictable, testable path. An answer that says an agent cannot do the task is wrong: it could, just at higher cost and with less predictability."
+    },
+    {
+      "id": "q6",
+      "answer": "Calling a model several times is not what makes an agent; it is an agent only if the model decides the next step, whereas if the code fixes the sequence of calls it is a workflow.",
+      "accepted": [
+        "It's about who controls the flow: if the code fixes the steps it's a workflow even with many model calls; if the model chooses the steps it's an agent",
+        "Multiple model calls can be a fixed workflow; an agent is when the model decides what to do next",
+        "Several calls in a fixed order chosen by the code is a workflow, not an agent"
+      ],
+      "rationale": "Full credit needs the correction (many calls does not make an agent) and the real test (the model, not the code, chooses the next step). Saying only that it is wrong, or only restating the definition without addressing the multiple calls, is partial."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In this quiz, \"control flow\" means the decision about which steps run and in what order, and \"the program\" means the code around the model. The program owns the control flow when it only lets the model pick among options the code lists, and the model owns it when it can choose steps the code did not list. Which one of these systems leaves the control flow to the model?",
+      "options": [
+        {"id": "a", "text": "The program always runs search_manuals first, then makes one model call that writes the answer"},
+        {"id": "b", "text": "The program checks the question for a keyword, then follows one of two paths the team wrote"},
+        {"id": "c", "text": "The model reads each tool result, then asks for any tool it likes next or decides to answer"},
+        {"id": "d", "text": "The program makes five model calls in a set order, passing each output to the next call"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A system's code calls the model five times in a fixed order, and passes each call's output into the next call's prompt. Using \"control flow\" to mean the decision about which steps run and in what order, who owns the control flow, and why? Answer in one sentence."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The makerspace assistant must book a machine. Every request needs the same three steps in the same order: check the calendar, create the booking, send a confirmation. Assume an agent needs at least one model call per step, a fixed workflow needs one model call in total, and every model call costs the same whatever the model. Which design is the best choice when the criterion is the lowest cost per request?",
+      "options": [
+        {"id": "a", "text": "An agent, because choosing its own tools lets it find a cheaper route"},
+        {"id": "b", "text": "A workflow, because the steps are known and need only one model call"},
+        {"id": "c", "text": "An agent with a step limit, because the limit keeps its cost below a workflow's"},
+        {"id": "d", "text": "An agent on a larger model, because stronger models take fewer steps than weaker ones"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In this item, a workflow is a system where the program's code lists every step that can run and their order, and an agent is a system where the model can choose steps the code did not list. A model call reads the student's message and outputs one label: \"manual\", \"booking\" or \"other\". The program's code holds three written procedures, one per label, and runs the one that matches. The model chooses nothing else. What is this part of the assistant?",
+      "options": [
+        {"id": "a", "text": "An agent, because a model call decides which procedure runs"},
+        {"id": "b", "text": "An agent, because the model reads open-ended language and no rule"},
+        {"id": "c", "text": "Neither, because a model choosing a label makes it a third kind"},
+        {"id": "d", "text": "A workflow, because every procedure it can run was written by the team"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "The sponsor gives the assistant a model budget of $15 per week. A fixed workflow uses 2 model calls per request and an agent doing the same job averages 6 model calls per request. Assume every model call costs $0.01 whatever its length, and tool runs cost nothing. How many more requests per week can the budget cover with the workflow than with the agent?",
+      "unit": "requests"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The assistant has two parts. Booking always needs the same three steps. Manual questions sometimes need one lookup and sometimes several follow-up lookups, and nobody can tell beforehand which. Assume a fixed workflow does the same number of lookups every time. Which design is the best choice when the criterion is the lowest average cost per request while still answering every manual question?",
+      "options": [
+        {"id": "a", "text": "Booking as a fixed workflow, and manual questions as an agent"},
+        {"id": "b", "text": "Both parts as agents, so one design handles every request"},
+        {"id": "c", "text": "Both parts as fixed workflows, so every request costs the least"},
+        {"id": "d", "text": "Booking as an agent, and manual questions as a fixed workflow"}
+      ]
+    }
+  ]
+}

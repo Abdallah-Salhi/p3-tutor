@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "What separates a workflow from an agent is who decides the next step. Here the code fixes the order (search, one model call, print), so it is a workflow, even though it uses a model and a search. Using a model call or a tool does not make a system an agent."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "In an agent the model owns the control flow: at each step it chooses the next tool or decides to finish, based on the results so far. The program only carries out the requests and keeps the loop going. Choosing a means believing that a loop with tools is still a pre-written sequence."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "The booking steps are the same every time and the order is known in advance, so code can fix them: this is the case where a workflow is cheaper, faster and more predictable. The other three tasks need steps that depend on what turns up along the way, which is where an agent's flexibility pays off."
+    },
+    {
+      "id": "q4",
+      "answer": 8,
+      "tolerance": 0.01,
+      "rationale": "The agent makes 6 - 2 = 4 extra calls per request. 4 calls x $0.002 = $0.008 per request, and x 1,000 requests = $8. This is why cost per request matters for a small budget: an agent's open-ended loop typically uses more model calls."
+    },
+    {
+      "id": "q5",
+      "answer": "predictability",
+      "accepted": [
+        "predictable",
+        "consistency",
+        "consistent",
+        "reliability",
+        "reliable",
+        "lower latency",
+        "faster",
+        "speed",
+        "easier to test",
+        "easier to debug",
+        "testability"
+      ],
+      "rationale": "When the steps never change, code can fix them, so the system behaves the same way each time: it is predictable and consistent, easier to test and debug, and usually faster. Any of these is correct; cost is excluded by the stem."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "Use a fixed workflow where the steps are known (booking), because it is cheaper and more predictable, and an agent only where the path cannot be planned (manual questions). Option a pays for a loop even on predictable booking; b cannot handle the varied questions; c reverses the logic by putting the flexible loop on the fixed task."
+    }
+  ]
+}

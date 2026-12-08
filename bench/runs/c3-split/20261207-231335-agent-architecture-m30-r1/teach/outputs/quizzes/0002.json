@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant chats with a student for ten turns. On turn eleven the student refers to something said on turn two, and the assistant answers correctly. Where does the model get that earlier text from?",
+      "options": [
+        {"id": "a", "text": "The program sends the earlier messages again inside the window"},
+        {"id": "b", "text": "The model keeps its own copy of the chat between calls"},
+        {"id": "c", "text": "The model updates itself during the chat to learn it"},
+        {"id": "d", "text": "The model fetches it from a server that stores the chat"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request takes two model calls. The fixed part (system prompt and tools) is 2,000 tokens on every call. Call 1 also carries a 100-token question. Before call 2, a 4,000-token manual page is added to the history, and nothing is cleared. Counting the whole input of each call, how many input tokens are sent in total across both calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A makerspace pilot saved every student's full chat transcript as their memory and loaded it at the start of each session. Costs rose and answers got worse. Which change best fixes the design?",
+      "options": [
+        {"id": "a", "text": "Switch to a model with a window large enough for every transcript"},
+        {"id": "b", "text": "Save only short dated facts and preferences, and load just those"},
+        {"id": "c", "text": "Tell the model in the system prompt to ignore irrelevant old chat"},
+        {"id": "d", "text": "Keep the transcripts but load only the very first session of each"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one or two sentences: why does your assistant retrieve a few chunks of the 60-page laser manual for each question instead of putting the whole manual in the window?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant has a saved note: \"Priya: waterjet training passed, 2026-02-10.\" Priya asks today to book the waterjet for tomorrow. What should the assistant do before booking?",
+      "options": [
+        {"id": "a", "text": "Book it, since a saved note is as reliable as a fresh record"},
+        {"id": "b", "text": "Ask Priya to retake the training so the note is up to date"},
+        {"id": "c", "text": "Check the training record, since the note's date shows its age"},
+        {"id": "d", "text": "Delete the note and refuse until staff approve the booking"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,427 @@
+{
+  "run_id": "20261207-160540-agent-architecture-m30-r2",
+  "config": "c0-baseline",
+  "config_hash": "sha256:3727de8ebe2e5331f2d9ccfd57b54b5f969ef6ca0e181c1f994201ad3ebde8f5",
+  "topic": "agent-architecture",
+  "topic_hash": "sha256:15e7410b31c44309b8c89066f95db4318ca9706ed790aeeb431d4f1a89552410",
+  "topic_commit": "9641553ff0b8e269c7f3c13bbfb39313d59f2b96",
+  "repeat": 2,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-12-07T16:05:40Z",
+  "finished_at": "2026-12-07T16:08:00Z",
+  "claude_version": "2.1.330 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/teach",
+    "quiz": "/teach",
+    "grade": "/teach"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 139826,
+      "num_turns": 23,
+      "tokens": {
+        "input": 41633,
+        "output": 21705,
+        "cache_read": 274694,
+        "cache_write": 61748
+      },
+      "cost_usd_list": 0.506458,
+      "web_searches": 3,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "cheatsheets/context-and-memory.html",
+        "keys/0002.json",
+        "lessons/0001-context-and-memory-in-an-agent.html",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "Anthropic effective context engineering for AI agents",
+        "Anthropic building effective agents memory retrieval augmented LLM",
+        "Anthropic Claude docs context windows memory tool"
+      ],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "claude_version": "2.1.330"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 54778,
+      "num_turns": 13,
+      "tokens": {
+        "input": 14743,
+        "output": 6605,
+        "cache_read": 145686,
+        "cache_write": 32646
+      },
+      "cost_usd_list": 0.215052,
+      "web_searches": 1,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "keys/0002.json",
+        "quizzes/0002.json"
+      ],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "Anthropic Building effective agents workflows predefined code paths vs agents dynamically direct"
+      ],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "claude_version": "2.1.330"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 28143,
+      "num_turns": 14,
+      "tokens": {
+        "input": 6,
+        "output": 3558,
+        "cache_read": 71678,
+        "cache_write": 29446
+      },
+      "cost_usd_list": 0.160544,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "grades/0001-s1.json",
+        "learning-records/0003-model-requests-program-runs-tools.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.330"
+    },
+    {
+      "id": "grade-s2",
+      "job": "grade",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 30160,
+      "num_turns": 16,
+      "tokens": {
+        "input": 8,
+        "output": 3779,
+        "cache_read": 107969,
+        "cache_write": 31882
+      },
+      "cost_usd_list": 0.176131,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "grades/0001-s2.json",
+        "learning-records/0003-who-runs-the-tools-and-when-to-stop.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s2",
+      "claude_version": "2.1.330"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 13762,
+      "num_turns": 8,
+      "tokens": {
+        "input": 8,
+        "output": 1419,
+        "cache_read": 93608,
+        "cache_write": 20058
+      },
+      "cost_usd_list": 0.103799,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.330"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 12606,
+      "num_turns": 8,
+      "tokens": {
+        "input": 4,
+        "output": 1339,
+        "cache_read": 33704,
+        "cache_write": 25470
+      },
+      "cost_usd_list": 0.118648,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.330"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 16176,
+      "num_turns": 9,
+      "tokens": {
+        "input": 6,
+        "output": 1814,
+        "cache_read": 68675,
+        "cache_write": 25001
+      },
+      "cost_usd_list": 0.125023,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "learning-records/0003-models-do-not-remember-on-their-own.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.330"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 15628,
+      "num_turns": 8,
+      "tokens": {
+        "input": 6,
+        "output": 1649,
+        "cache_read": 68561,
+        "cache_write": 24526
+      },
+      "cost_usd_list": 0.121462,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.330"
+    },
+    {
+      "id": "tutor-p05",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 18489,
+      "num_turns": 8,
+      "tokens": {
+        "input": 6,
+        "output": 1965,
+        "cache_read": 68684,
+        "cache_write": 24810
+      },
+      "cost_usd_list": 0.12577,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p05",
+      "claude_version": "2.1.330"
+    },
+    {
+      "id": "tutor-p06",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 18462,
+      "num_turns": 8,
+      "tokens": {
+        "input": 6,
+        "output": 1995,
+        "cache_read": 68547,
+        "cache_write": 24828
+      },
+      "cost_usd_list": 0.126129,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p06",
+      "claude_version": "2.1.330"
+    }
+  ],
+  "claude_versions": [
+    "2.1.330"
+  ]
+}

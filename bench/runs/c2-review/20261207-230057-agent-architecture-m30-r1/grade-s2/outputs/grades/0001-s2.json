@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop of the model picking an action, the program running it and the result coming back is what makes a system an agent. A longer prompt or a bigger model only changes what one call can do; the loop changes the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the model outputs a structured request naming check_calendar and its arguments, and nothing more. The program around it does the actual running and sends the result back."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "The safeguard is a step limit (b). You picked 'left to run longer, it will eventually fix the bug', but the agent is repeating the same edit and getting the same failing test, so more steps add nothing new. That belief is tempting because a loop looks like it makes progress with each step; a stopping condition is what ends a stuck loop and hands it back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right: three tool requests plus the final answer. The slip is in your reason, 'the model can only run one tool itself each time it's called'. The model only requests a tool; the program runs it. Each call ends with one request or the answer, which is why the count is 3 + 1."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and you gave both parts: the result goes back in as the next input, and the model uses it to decide what to do next. Your group-chat picture works because the model only 'sees' what is in the next message it is given."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it, but you said 'it knows that's for the calendar' from the name alone. The model relies on the whole tool description: the name, what the tool does and the parameters it takes. Names can mislead: with check_calendar and check_booking, only the descriptions tell the model which one covers a laser cutter slot. Fix: when you write a tool, treat the description as what the model reads."
+    }
+  ],
+  "summary": "You have the loop down: what makes an agent, what the model outputs when it picks a tool, and what the program does with the result. One thing to fix: the model only requests tools and the program runs them; your q4 reasoning slipped on this, and q3 missed that a stuck loop needs a stopping condition. Also, the model picks tools from the whole description, not just the name (q6). Next step: write the q4 run as a list of lines, each marked 'model call' or 'program action', then do the same for a new request about the 3D printer, and rewrite one tool description with its purpose and parameters."
+}

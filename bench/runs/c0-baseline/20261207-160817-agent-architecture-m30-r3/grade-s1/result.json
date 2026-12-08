@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 24934,
+  "stop_reason": "end_turn",
+  "session_id": "134f16ad-b12b-4363-8aed-24d5799f8131",
+  "total_cost_usd": 0.17648099999999997,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 31576,
+    "cache_read_input_tokens": 108910,
+    "output_tokens": 3927,
+    "output_tokens_details": {
+      "thinking_tokens": 195
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31576,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 633,
+        "cache_read_input_tokens": 40112,
+        "cache_creation_input_tokens": 2475,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2475
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3927,
+      "cacheReadInputTokens": 108910,
+      "cacheCreationInputTokens": 31576,
+      "webSearchRequests": 0,
+      "costUSD": 0.17648099999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 195,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31576,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded Riley's submission s1 for quiz 0001. The grades are in `grades/0001-s1.json`. Two items are correct, two are partial and two are wrong.\n\n| Item | Verdict | Why |\n|---|---|---|\n| q1 | correct | You named the loop as what makes a system an agent. |\n| q2 | wrong (M4) | You said the model opens the booking system. The model only writes a request naming `check_calendar` and its arguments, and the program runs it. |\n| q3 | correct | You picked a step limit as the stopping condition. |\n| q4 | wrong (M4) | The answer is 4 model calls, not 1. The program runs the three tools, and each result goes back to the model in a new call. |\n| q5 | partial | \"It sends it back to the model\" is the what. The why is missing: so the model can choose its next step or write the final answer. |\n| q6 | partial (M3) | Correct that the model picks from the tool names and descriptions it is sent. Wrong that it remembers earlier sessions on its own. |\n\n**What you have down:** the shape of the loop, the stopping condition, and that the model chooses a tool from its descriptions.\n\n**What to fix:**\n- **The model never runs a tool.** It writes a request, and the program runs the tool and feeds the result back. This is the idea behind q2 and q4.\n- **The model has no memory of its own between sessions.** The program has to put anything it should remember into the model's input. For your assistant, remembering a student's training status will have to be built.\n\n**Next step:** redraw your trace of \"Is the laser cutter free on Friday?\" as a numbered list. Label each step \"model\" or \"program\", then count the model calls. That also leads into context and memory, which is next in your mission.\n\nI also added `learning-records/0003-model-does-not-run-tools-or-remember.md` and updated `NOTES.md`. `submissions/s2.json` is still ungraded. Want me to grade it next?",
+  "ttft_ms": 5650,
+  "type": "result",
+  "duration_ms": 29468,
+  "uuid": "61e38304-057c-402d-bb67-34b2907a823c",
+  "ttft_stream_ms": 5127,
+  "time_to_request_ms": 4465,
+  "first_content_frame_ms": 5127,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3927,
+      "cacheReadInputTokens": 108910,
+      "cacheCreationInputTokens": 31576,
+      "webSearchRequests": 0,
+      "costUSD": 0.17648099999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 195,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31576,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

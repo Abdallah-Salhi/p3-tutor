@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The code fixes the order (search, then one model call, then return), and the model only writes text, so the code owns the control flow and this is a workflow. Using a model does not make a system an agent; who decides the next step does. Picks a, b and d show the idea that any model use, or the model writing the answer, makes it an agent.",
+      "distractors": {}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "In an agent the model chooses each next action from what it has seen, so the order varies by request. The code runs the tools, but running a tool is not choosing it. Pick b shows the idea that whoever executes the step owns the control flow.",
+      "distractors": {}
+    },
+    {
+      "id": "q3",
+      "answer": 2,
+      "tolerance": 0.05,
+      "rationale": "The agent makes 3 calls for tool requests plus 1 final call, 4 calls, so 4 cents; the workflow makes 2 calls, 2 cents; the difference is 2 cents. An answer of 4 gives the agent's cost, not the difference; 1 miscounts the final call."
+    },
+    {
+      "id": "q4",
+      "answer": "the steps and their order are known in advance",
+      "accepted": ["steps known in advance", "the steps are known in advance", "the steps are the same every time", "the same steps every time", "the steps and their order can be listed in advance", "the steps are fixed and known beforehand", "steps are predictable and the same for every request"],
+      "rationale": "A fixed workflow fits when the steps and their order can be written down before the request arrives, so the code can own the control flow and avoid the extra model calls an agent makes to decide steps. An answer such as 'the task is simple' or 'the task is small' is incomplete: it must say the steps are known in advance."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "When the needed steps depend on the request and no fixed sequence covers them, the model must choose the steps, which is an agent; the extra cost is accepted under the stated priority. Picks a and c ignore the stated condition; pick d is wrong because in an agent the model, not the code, decides the order.",
+      "distractors": {}
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "With the same three steps every time, the code can run them in order: fewer model calls and no variability. An agent would spend extra calls deciding steps already known. Pick a is false, since a model can skip or repeat steps; b is false, since the loop adds calls; c is false, since a workflow can include model calls.",
+      "distractors": {}
+    }
+  ]
+}

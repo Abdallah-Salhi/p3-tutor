@@ -1,0 +1,36 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between calls and sessions, and a window ends with its session. Continuity across sessions comes from the program saving a record outside the model and loading it into the new context. Choosing a, c or d shows the idea that memory comes automatically with the model.",
+      "distractors": {"a": "M3", "c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 4800,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 2,000 + 100 = 2,100. Call 2 sends everything so far: 2,100 + 100 (tool request) + 500 (result) = 2,700. Total 2,100 + 2,700 = 4,800. Answering 2,700 or 2,600 forgets that call 1's input is paid for too; 3,200 counts the new text once and misses that the history is resent."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Retrieval puts only the few relevant passages into the context, keeping cost and context rot down while using the real manual text. Pasting everything (a) is costly and may not fit; the model's training (b) knows nothing about this makerspace's manuals; a student's record (d) is for facts about the student, not a place to copy manuals."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Summarising or notes plus clearing stale results keeps the facts that matter and frees room. Waiting for failure (b) wastes tokens and recall, deleting tool descriptions (c) breaks the agent, and a higher step limit (d) adds more history, not less."
+    },
+    {
+      "id": "q5",
+      "answer": "Because the model keeps nothing between calls, the program resends the whole history on every call, so the result is processed and billed again each time.",
+      "accepted": [
+        "The whole history, including that result, is sent as input on every later call, so it is paid for again each time.",
+        "Each model call is stateless, so earlier results are resent in the context and billed at every step."
+      ],
+      "rationale": "Full credit needs the idea that the entire history, including the result, is resent as input on every call. Saying only that it is a long text, or that the model must think harder about it, is partial or wrong."
+    }
+  ]
+}

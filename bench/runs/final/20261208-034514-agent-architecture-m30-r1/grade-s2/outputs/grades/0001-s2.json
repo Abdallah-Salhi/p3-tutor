@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: an agent is defined by the loop of choose an action, run it, feed the result back. A longer prompt or a bigger model only changes what a single call can do, not the structure of the system."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the model's output is only a request naming check_calendar with its arguments. The program around it runs the tool, which is why the model never needs access to the booking system itself."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'No change; left to run longer, it will eventually fix the bug'. That is tempting because more tries often help a person, but this agent is getting the same failing test back every time, so more steps add nothing. The fix is a stopping condition such as a step limit, which ends the loop and hands the problem to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right: three tool requests plus the final answer. But your reason, 'the model can only run one tool itself each time it's called', is wrong. The model only requests a tool, and the program runs it. The count works because each call ends in one request or the final answer, so 3 + 1 = 4."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the result goes back in as the model's next input, and the model uses it to decide its next step. Your group-chat comparison fits, with one addition: the program is what posts the reply and calls the model again."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You wrote 'By the name. If it's called check_calendar it knows that's for the calendar'. A good name is a real clue, which is why this feels like enough, but it is only part of what the model sees. The model is given each tool's whole description: name, what it does and its parameters, and it matches the request to that. A name alone can mislead, for example when two tools have similar names."
+    }
+  ],
+  "summary": "You have the agent loop down: you identified it in q1, and in q2 you picked the right output for a tool call, a request and not the tool's result. Two things to fix. First, your q4 reasoning says the model runs tools itself, so that idea is not settled yet; the program runs them. Second, in q3 you assumed an agent will get there in the end, but a loop needs a stopping condition. Also in q6, the model reads the whole tool description, not just the name. Next step: take 'Is the laser cutter free tomorrow?' and write out each step, marking what the model does (output a request) and what the program does (run the tool, return the result, stop at a step limit)."
+}

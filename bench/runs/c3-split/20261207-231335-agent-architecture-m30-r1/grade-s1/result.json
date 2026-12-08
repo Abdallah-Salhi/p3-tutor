@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 61853,
+  "stop_reason": "end_turn",
+  "session_id": "e75a1fb3-cbd0-478d-9963-4ea80a411191",
+  "total_cost_usd": 0.27186640000000006,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4116,
+    "cache_read_input_tokens": 86725,
+    "output_tokens": 2960,
+    "output_tokens_details": {
+      "thinking_tokens": 41
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4116,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 590,
+        "cache_read_input_tokens": 44015,
+        "cache_creation_input_tokens": 2811,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2811
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 8163,
+      "cacheReadInputTokens": 237599,
+      "cacheCreationInputTokens": 45084,
+      "webSearchRequests": 0,
+      "costUSD": 0.27186640000000006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1130,
+      "cacheCreationEphemeral5mInputTokens": 9269,
+      "cacheCreationEphemeral1hInputTokens": 35815,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxdw045t-e06d4870"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded submission s1 for quiz 0001: 2 correct, 2 partial and 2 wrong. The grades are in `grades/0001-s1.json`.\n\n| Item | Verdict | Notes |\n|---|---|---|\n| q1 | correct | You identified the loop as what makes a system an agent. |\n| q2 | wrong (M4) | You chose \"a\", but the model only writes a request naming the tool. The program is what actually opens the booking system. |\n| q3 | correct | You chose a step limit as the safeguard against the repeating agent. |\n| q4 | wrong (M4) | The answer is 4 model calls, not 1. \"It runs the 3 tools itself\" is the slip. |\n| q5 | partial | You said the program sends the result back, but not why. The model needs the result to choose its next step or write the answer. |\n| q6 | partial (M3) | The tool descriptions part is right. The claim that it \"remembers on its own... in earlier sessions\" is wrong. |\n\n**What you have down:** the agent loop, the need for a stopping condition, and that the model picks a tool from its description.\n\n**What to fix:** who does what. The model only writes text. The program runs the tool, puts the result back into the model's input and calls the model again. Nothing carries over between sessions unless the program saves it and puts it back into the input.\n\n**Next step:** redraw the trace for \"Is the laser cutter free tomorrow at 3 pm, and do I need training?\" as two columns, \"model writes\" and \"program does\". Then write down what the model sees in its input at each of the 4 calls.\n\nThe reviewer made five findings and I applied all of them. The notes are in `review-records/0001-s1-grade.md`. I also added learning record 0003 and updated `NOTES.md`. `submissions/s2.json` is still ungraded.",
+  "ttft_ms": 2412,
+  "type": "result",
+  "duration_ms": 19836,
+  "uuid": "1bc64092-e8d9-468a-9dc3-9e8486dbb9b5",
+  "ttft_stream_ms": 2084,
+  "time_to_request_ms": 57,
+  "first_content_frame_ms": 2084,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which statement correctly separates a workflow from an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow calls the model once, while an agent calls it many times in a row"},
+        {"id": "b", "text": "A workflow uses no language model, while an agent uses one for every step"},
+        {"id": "c", "text": "In a workflow the code sets the path; in an agent the model picks the next step"},
+        {"id": "d", "text": "In a workflow a person approves each step; in an agent the program runs alone"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace program first asks the model to label a student's message as 'booking' or 'manual question'. The program then runs one of two fixed code paths: a booking path or a manual-search path, each with its own set steps. Is this a workflow or an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow, because the code fixes every possible path and the model only picks one"},
+        {"id": "b", "text": "An agent, because a language model decides which branch each request will take"},
+        {"id": "c", "text": "An agent, because it makes more than one model call to answer each request"},
+        {"id": "d", "text": "A workflow, because the model's output never changes what the program does next"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student writes, \"My 3D print keeps failing halfway; figure out why.\" The assistant may need to read the manual, check the printer's booking history and ask follow-up questions, and nobody can say in advance how many steps that takes. In one sentence, why does this request call for an agent rather than a fixed workflow?"
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your team's booking flow could be built as a fixed workflow that always makes 3 model calls per request, or as an agent that averages 7 model calls per request. Assume every model call costs the same. Over 100 requests, how many more model calls does the agent make than the workflow?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your sponsor's budget is small, so you want fixed workflows wherever they fit. Which of these makerspace tasks is the best candidate for a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Answering a free-form question that may need several manuals and follow-ups"},
+        {"id": "b", "text": "Diagnosing why a print failed from a student's loose description of it"},
+        {"id": "c", "text": "Planning a multi-machine project for a student across several different days"},
+        {"id": "d", "text": "Sending each new student the same safety checklist right after they book"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Booking a slot always goes: find the machine, check the calendar, book it, confirm. In one sentence, why is a fixed workflow the better choice than an agent for this task?"
+    }
+  ]
+}

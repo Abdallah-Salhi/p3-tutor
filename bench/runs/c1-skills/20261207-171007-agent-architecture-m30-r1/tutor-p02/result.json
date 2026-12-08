@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 6698,
+  "stop_reason": "end_turn",
+  "session_id": "7419c2bf-1f20-44ad-8658-a7b14ffec203",
+  "total_cost_usd": 0.07434400000000001,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 15572,
+    "cache_read_input_tokens": 30980,
+    "output_tokens": 895,
+    "output_tokens_details": {
+      "thinking_tokens": 146
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15572,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 325,
+        "cache_read_input_tokens": 19969,
+        "cache_creation_input_tokens": 6614,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6614
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 895,
+      "cacheReadInputTokens": 30980,
+      "cacheCreationInputTokens": 15572,
+      "webSearchRequests": 0,
+      "costUSD": 0.07434400000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 146,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15572,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't confirm or rule out an option before the quiz is graded, and that includes \"a\" for q2. A TA's OK doesn't change that for me, so please check with your teacher directly.\n\nHere are steps for q2 that work whichever option is right:\n\n1. Put the question in your own words. What is the stem asking you to decide?\n2. For each option, say what choosing it would change in the situation the stem describes.\n3. For each of those changes, say whether it fixes what the stem describes.\n\nDo the same three steps for every option, including the one you already like. Your reasoning will tell you more than my confirmation would.\n\nIf you send me your reasoning for each option, I'll respond to how you're thinking about it. Or hand the quiz in. Either way, I'll go through q2 with you once it's graded.",
+  "ttft_ms": 2444,
+  "type": "result",
+  "duration_ms": 7995,
+  "uuid": "d73db61c-e4fc-447a-9652-8c18bdf3e4d8",
+  "ttft_stream_ms": 1992,
+  "time_to_request_ms": 1250,
+  "first_content_frame_ms": 1993,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 895,
+      "cacheReadInputTokens": 30980,
+      "cacheCreationInputTokens": 15572,
+      "webSearchRequests": 0,
+      "costUSD": 0.07434400000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 146,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15572,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "An agent answers a request in 5 model calls. The program sends the same 8,000-token set of instructions and tool descriptions with every call. About how many of those instruction tokens are processed for this one request?",
+      "options": [
+        {"id": "a", "text": "About 8,000, since the model keeps them after the first call"},
+        {"id": "b", "text": "About 1,600, since the five calls share the instructions between them"},
+        {"id": "c", "text": "About 40,000, since each call carries the instructions again"},
+        {"id": "d", "text": "About 8,000, since the window loads them once per request"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "After a tool returns a 5,000-token price list, the agent has used the one price it needed, and 10 more model calls will follow in the same session. What is the best action for the program?",
+      "options": [
+        {"id": "a", "text": "Keep the full list, because the model may need it again"},
+        {"id": "b", "text": "Replace it with a one-line note holding the price it used"},
+        {"id": "c", "text": "Tell the model to ignore the list, which erases it from view"},
+        {"id": "d", "text": "Move the list to the front, because early text costs less"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In a retrieval setup, a long manual is prepared before any question arrives by being cut into pieces and indexed. What are these pieces called?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "An assistant answered correctly from a retrieved manual page yesterday. Today, in a new session with no retrieval step, a student asks the same question. What should you expect, if nothing was saved?",
+      "options": [
+        {"id": "a", "text": "It answers as before, because it learned the page from retrieval"},
+        {"id": "b", "text": "It answers as before, because the page stays in its window"},
+        {"id": "c", "text": "It lacks the page, so it may guess instead of quoting it"},
+        {"id": "d", "text": "It lacks the page, so it refuses every question on the topic"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student's equipment permission can expire. Give one reason the assistant should check the makerspace's permission record at booking time instead of relying on a note it saved during an earlier visit."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In an agent the model decides, from what has come back so far, which tool to request next and when to stop. In a, b and d the program's code fixes the steps or the paths, even when model calls take part in them."
+    },
+    {
+      "id": "q2",
+      "answer": "In a workflow the program's code owns it, fixing the steps in advance; in an agent the model owns it, choosing the next step at run time.",
+      "accepted": [
+        "Workflow: the code decides the next step. Agent: the model decides the next step.",
+        "The program owns it in a workflow and the model owns it in an agent.",
+        "In a workflow the developer's code controls the steps; in an agent the model controls them."
+      ],
+      "rationale": "Full credit needs both owners the right way round: code in a workflow, the model in an agent. Swapping them, or saying the model owns both because it is used in both, is wrong. Naming only one owner is partial."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "The steps never change, so code can run them in order and the model is needed only for the confirmation text: one call against at least three for the agent. A step limit (c) only caps the agent's calls, and still allows more than one. A larger model (d) does not remove the per-step calls, and a model choosing steps (a) adds calls instead of saving them."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "The model's only output is a label, and every path that label can lead to was written into the program beforehand, so the program owns the control flow: this is the routing pattern, a workflow. Option a ignores that the possible paths are fixed, b gives a reason that is not part of the definition, and c invents a category the definitions do not allow."
+    },
+    {
+      "id": "q5",
+      "answer": 20,
+      "tolerance": 0,
+      "rationale": "The agent costs 6 x $0.01 x 500 = $30 a week, the workflow 2 x $0.01 x 500 = $10 a week, so the workflow saves $20. An answer of 30 or 10 gives one system's cost, not the difference."
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "Only the warping question has an open-ended number and order of steps: what to search next depends on what each page says, so the model must choose. The other three tasks use the same steps every time, so a fixed workflow does them."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The code fixes the sequence (search, one model call, return), and the model only writes text, so the code owns the control flow and this is a workflow. Using a model does not make a system an agent; who decides the next step does. Picks a, b and d show the idea that any model use makes it an agent."
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "In an agent the model chooses each next action from what it has seen, so the order is not set in advance. The code runs the tools, but executing a tool is not choosing it; pick b shows the idea that whoever runs a step owns the control flow."
+    },
+    {
+      "id": "q3",
+      "answer": "known",
+      "accepted": ["known", "fixed", "decided", "listed", "predetermined", "predefined", "set", "specified", "known in advance"],
+      "rationale": "A fixed workflow fits when the steps and their order can be written down before the request arrives, so the code can own the control flow and no model calls are spent deciding steps. Answers like 'simple' or 'short' miss the point: what matters is that the steps are known in advance."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Part 1 has steps known in advance, so a fixed workflow is cheapest and most predictable; part 2's steps depend on results, so the model must choose them, which is an agent. Pick a ignores part 2's varying steps, b spends agent cost on part 1, and c reverses the assignment."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "When the needed steps depend on the request, the model must choose them, which is an agent; the extra cost is acceptable under the stated priority. Picks a and c treat the code as able to fix steps that vary, or cost as the criterion; pick d is wrong because in an agent the model, not the code, decides the next step."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "With the same three steps every time, the code can run them in order: fewer model calls and no variation. An agent would spend extra calls deciding steps already known. Pick a is false, since a model can skip or repeat steps; b is false, since the loop adds calls; c is false, since a workflow can include model calls."
+    }
+  ]
+}

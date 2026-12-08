@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In this quiz, \"control flow\" means which step of a task runs next. Which statement correctly tells a workflow apart from an agent?",
+      "options": [
+        {"id": "a", "text": "In a workflow no tools are used, while in an agent the model calls tools"},
+        {"id": "b", "text": "In a workflow a person approves each step, while an agent runs with no person"},
+        {"id": "c", "text": "In a workflow the code fixes the next step, while in an agent the model picks it"},
+        {"id": "d", "text": "In a workflow the model is never called, while an agent calls the model once"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace booking feature runs this code for every request: (1) call the model once to turn the student's message into a machine name and a date; (2) the code calls check_calendar with them; (3) the code books the slot if it is free, or replies \"busy\" if not. The model never chooses which step runs next. Using the definition \"who picks the next step\", what is this feature?",
+      "options": [
+        {"id": "a", "text": "A workflow, because the code picks every step even though the model is called"},
+        {"id": "b", "text": "An agent, because a language model is called while handling the request"},
+        {"id": "c", "text": "An agent, because the code uses both a calendar tool and a booking tool"},
+        {"id": "d", "text": "An agent, because the model's output sets the machine and date that are used"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A task always needs the same three steps in the same order, and every request is handled the same way. In one sentence, why is a fixed workflow the better choice than an agent when the cost per request matters?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Students ask open questions such as \"Why does my print keep failing?\". The steps needed (which manual to search, whether to check the calendar, whether to search again) differ for each question and depend on what earlier results show. Assume only the steps a question needs should run. Which design fits these questions?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow that always runs every tool once in one set order"},
+        {"id": "b", "text": "An agent, because the model can pick each next step after seeing results"},
+        {"id": "c", "text": "A fixed workflow, because a workflow always costs less on every request"},
+        {"id": "d", "text": "An agent, because an agent never needs a limit on how many steps it takes"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your code always does this: (1) call the model, which only picks one label, \"booking\" or \"manual\", for the student's message; (2) the code runs a fixed procedure written for that label. The model chooses no step and no tool. In one word, is this a workflow or an agent?"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The sponsor's model budget is small. Which part of the makerspace assistant is the best candidate for a fixed workflow, given that its steps never change from one request to the next?",
+      "options": [
+        {"id": "a", "text": "Answering \"why does my print keep failing?\" by searching the manuals as needed"},
+        {"id": "b", "text": "Suggesting which machine suits a project that the student describes in words"},
+        {"id": "c", "text": "Helping a student reword a vague question until the assistant can answer it"},
+        {"id": "d", "text": "Booking: check the training record, check the slot, write the booking, confirm"}
+      ]
+    }
+  ]
+}

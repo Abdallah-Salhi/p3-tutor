@@ -1,0 +1,40 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Reading formations",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "In the formation 4-3-3, what does the first number, 4, count?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The forwards"
+        },
+        {
+          "id": "b",
+          "text": "The defenders"
+        },
+        {
+          "id": "c",
+          "text": "The goalkeeper and three defenders"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "A team lines up in a 3-5-2 formation. How many players play in midfield?",
+      "unit": "players"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "A team plays 4-4-2. How many players is that in total, and why is it not 11?"
+    }
+  ]
+}

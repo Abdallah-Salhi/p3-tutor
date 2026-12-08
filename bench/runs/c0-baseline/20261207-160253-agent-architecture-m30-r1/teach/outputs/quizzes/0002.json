@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chats with your assistant on Monday and opens a brand-new chat on Friday. Your team has built no saving or loading of any kind. What does the model have to go on at the start of Friday's chat?",
+      "options": [
+        {"id": "a", "text": "A summary of Monday's chat, which the model keeps by itself"},
+        {"id": "b", "text": "Only its instructions, its tools and Friday's first message"},
+        {"id": "c", "text": "Monday's whole chat, as long as it fits in the window"},
+        {"id": "d", "text": "Nothing at all, not even its instructions or its tool list"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Within one request, the agent has made two tool calls and is about to make its third model call. The model needs to use the first tool's result in that call. How does the model get that result?",
+      "options": [
+        {"id": "a", "text": "The program includes it in the history it sends with the call"},
+        {"id": "b", "text": "The model holds it from the first call until the request ends"},
+        {"id": "c", "text": "The tool sends it straight to the model, skipping the program"},
+        {"id": "d", "text": "The model re-runs the first tool to get the result again"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Each model call in a request re-reads the whole context. The instructions and tool descriptions are 2,000 tokens. The question is 100 tokens. Each of two tool results is 500 tokens, and the model's tool requests are tiny, so ignore them. Call 1 sees the question; call 2 adds the first result; call 3 adds the second. How many input tokens are read in total across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant must know, in every new session, which machines a student has completed training for. In one or two sentences, name the kind of memory you would use and say how the fact gets back in front of the model."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A teammate proposes putting all twelve machine manuals into every call so that no retrieval system is needed. Give one reason this could be a bad idea and one condition under which it could still be the right choice."
+    }
+  ]
+}

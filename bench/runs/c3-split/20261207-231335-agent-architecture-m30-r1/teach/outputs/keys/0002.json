@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "The model has no memory between calls; the program resends the earlier messages as part of the window. Options b, c and d imagine memory inside or beside the model.",
+      "distractors": {"b": "M3", "c": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 8100,
+      "tolerance": 0,
+      "rationale": "Call 1 is 2,000 + 100 = 2,100. Call 2 carries the same 2,100 plus the 4,000-token page = 6,100. The total is 2,100 + 6,100 = 8,100. An answer of 6,100 counts only the final call; 4,100 forgets that the fixed part is resent."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Memory should be small, dated facts that outlive the session and are loaded cheaply. A bigger window (a) still pays for every token and does not fix rot; an instruction to ignore (c) leaves the tokens in place; loading only the first session (d) loses the useful recent facts.",
+      "distractors": {"a": "M4", "c": "M4", "d": "M5"}
+    },
+    {
+      "id": "q4",
+      "answer": "Every token in the window is paid for on every call, so retrieving only the few relevant chunks costs far less than resending the whole manual.",
+      "accepted": [
+        "it is cheaper: only the relevant chunks go in the window",
+        "the whole manual would be paid for on every call, so only the best chunks are put in",
+        "to save tokens and cost, and keep the window small so the model recalls better"
+      ],
+      "rationale": "The core is cost per call (and recall degrading as the window grows). An answer saying that retrieval makes the model learn the manual shows M6."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "A saved note can be stale; it carries a date so the assistant can see its age, and the training record is the system of record for a booking. Trusting it (a) ignores staleness, retraining (b) and deleting (d) are heavy-handed and unnecessary.",
+      "distractors": {"a": "M5"}
+    }
+  ]
+}

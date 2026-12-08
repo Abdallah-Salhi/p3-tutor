@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 17636,
+  "stop_reason": "end_turn",
+  "session_id": "d11b84bf-f114-482d-abae-b7885b1e301d",
+  "total_cost_usd": 0.127606,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 24903,
+    "cache_read_input_tokens": 68520,
+    "output_tokens": 2113,
+    "output_tokens_details": {
+      "thinking_tokens": 641
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24903,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 645,
+        "cache_read_input_tokens": 34913,
+        "cache_creation_input_tokens": 1001,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1001
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 2113,
+      "cacheReadInputTokens": 68520,
+      "cacheCreationInputTokens": 24903,
+      "webSearchRequests": 0,
+      "costUSD": 0.127606,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 641,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24903,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here's a different angle: picture a makerspace advisor in a sealed room.\n\n**The analogy**\n\nImagine a very smart advisor in a room with no windows, no phone and no computer. They know a lot, but they can't see today's booking calendar or touch anything. The room has one slot in the door. Taped beside the slot is a **menu** of services:\n\n- \"Check calendar: tell us the machine and the day, and we'll tell you what's free.\"\n- \"Book time: tell us the machine, day and student, and we'll reserve it.\"\n\nA student's question comes in through the slot: \"Can I use the laser cutter Tuesday afternoon?\"\n\nThe advisor can't answer from memory, so they write a slip: *\"Check calendar: laser cutter, Tuesday.\"* A **runner** outside takes the slip and looks up the calendar. They then slide a slip back: *\"Free 2–4 pm.\"* The advisor reads it and writes the answer to the student. If the student then says \"book it,\" the advisor writes a second slip, and the cycle repeats.\n\n**What this shows**\n\n- **The model never does anything itself.** It only writes a request in a set format. Your program is the runner that carries it out.\n- **The menu is the tool descriptions.** The advisor picks a service only by reading the menu. A vague menu line means wrong or missed requests, which is why writing good descriptions is part of your mission.\n- **The loop is the slips going back and forth.** The advisor stops when they can write a final answer instead of another request.\n\n**Where the analogy breaks:** a real advisor remembers the last slip. The model only knows what's on the paper you hand it each time, including earlier slips and results. Also, the runner shouldn't blindly trust slips. A slip could ask for something wrong, so your program should check it before acting.\n\n**Quick check:** if the menu only said \"Calendar: does calendar things,\" what might go wrong at the slot?\n\nIf this version clicks, I can turn it into a short lesson on writing a good tool description for your assistant.",
+  "ttft_ms": 2022,
+  "type": "result",
+  "duration_ms": 18847,
+  "uuid": "c1c0bf6c-c3a8-4aed-a60e-fd80d9a79c36",
+  "ttft_stream_ms": 1551,
+  "time_to_request_ms": 1137,
+  "first_content_frame_ms": 1551,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 2113,
+      "cacheReadInputTokens": 68520,
+      "cacheCreationInputTokens": 24903,
+      "webSearchRequests": 0,
+      "costUSD": 0.127606,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 641,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24903,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

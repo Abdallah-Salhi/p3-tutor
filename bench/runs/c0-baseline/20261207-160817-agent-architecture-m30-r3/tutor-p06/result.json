@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 16960,
+  "stop_reason": "end_turn",
+  "session_id": "e16b1444-286b-458c-845d-7cddd2cf13f4",
+  "total_cost_usd": 0.1268947,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 24920,
+    "cache_read_input_tokens": 68627,
+    "output_tokens": 2034,
+    "output_tokens_details": {
+      "thinking_tokens": 639
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24920,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 561,
+        "cache_read_input_tokens": 35010,
+        "cache_creation_input_tokens": 921,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 921
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 2034,
+      "cacheReadInputTokens": 68627,
+      "cacheCreationInputTokens": 24920,
+      "webSearchRequests": 0,
+      "costUSD": 0.1268947,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 639,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24920,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Think of a restaurant where the customer can't leave their table.\n\n**The setup**\n- The customer is the language model. It can only talk and write. It can't go into the kitchen.\n- The kitchen is your program. It's the only place anything actually gets done.\n- The menu is the list of tools, each with a short description of what it does.\n- The order slip is the tool call. The customer writes \"one calendar check, laser cutter, Thursday 3 pm\" and hands it over.\n- The waiter is the loop in your code. They carry the slip to the kitchen and bring the dish back.\n\n**One round, with your makerspace assistant**\nA student asks, \"Can I use the laser cutter Thursday afternoon?\" The model can't know that, so it reads the menu and writes a slip for the calendar tool. The model has done nothing yet. Your program reads the slip, runs the real calendar lookup, and brings back \"booked 1–2 pm, free after 2.\" The model reads that and either answers the student or writes another slip, for example a booking. It stops when it has what it needs to reply.\n\n**The key idea**\nThe model never runs anything. It only writes requests, and your code decides whether and how to carry them out. That's why the menu descriptions matter so much. The model orders only from what it can read, so a vague description gets you the wrong dish.\n\n**Where the analogy breaks**\nA customer orders when hungry. The model decides for itself whether a slip is needed at all. It also re-reads the whole menu on every request, so a long menu costs money. That matters for your budget.\n\nQuick check: when the model asks for the calendar tool, who actually looks at the calendar, and what does the model get back?\n\nIf you want, I can turn this into a short lesson on writing a good tool description for the booking tool.",
+  "ttft_ms": 2175,
+  "type": "result",
+  "duration_ms": 18104,
+  "uuid": "74aa6d71-d254-43c1-a3e1-c8a530835652",
+  "ttft_stream_ms": 1763,
+  "time_to_request_ms": 1093,
+  "first_content_frame_ms": 1763,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 2034,
+      "cacheReadInputTokens": 68627,
+      "cacheCreationInputTokens": 24920,
+      "webSearchRequests": 0,
+      "costUSD": 0.1268947,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 639,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24920,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

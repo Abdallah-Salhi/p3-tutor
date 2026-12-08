@@ -1,0 +1,42 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "What separates a workflow from an agent is who decides the next step. In A the code fixes the order, so it is a workflow; in B the model chooses which tool to request next or to stop, so it is an agent. The program runs the tools in both (a) and a model is called in both (c); neither tells you who decides the next step.",
+      "distractors": {"a": "M4", "c": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The code fixes the order of every step and decides the outcome of the calendar check; the model is called once to fill in fields, so it never decides what runs next. That makes it a workflow. Reading free text (b), taking part in a step (a) and ending in a real-world action (d) do not make a system an agent; owning the control flow does.",
+      "distractors": {"a": "M7", "b": "M7", "d": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "A fixed workflow fits a request whose steps are known in advance and the same each time: it makes only the model calls its steps need, so cost and behavior are predictable. In a, b and d the next step depends on what turns up, so no fixed order would handle them correctly; those are the cases where an agent's flexibility is worth its extra calls.",
+      "distractors": {"a": "M9", "b": "M9", "d": "M9"}
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Use a fixed workflow where the steps are the same every time (booking), to keep cost low and behavior predictable, and an agent only where the steps depend on the request (open questions). An agent for both (b) pays for flexibility booking does not need; a workflow for both (c) would not handle open questions correctly, so those requests would not count as handled; the reverse (d) gets both parts wrong.",
+      "distractors": {"b": "M8", "c": "M9", "d": "M8"}
+    },
+    {
+      "id": "q5",
+      "answer": 1,
+      "tolerance": 0,
+      "rationale": "The workflow makes 1 model call (the final answer), because its code runs all three tools itself without asking the model; the agent makes 2. So the workflow makes 1 fewer. Note the workflow still runs two tools this request did not need, which costs time or tool fees but not model calls. An answer of 0 or -1 suggests the workflow was counted with a model call per tool, as if every step needs a model call (M8)."
+    },
+    {
+      "id": "q6",
+      "answer": "the model",
+      "accepted": ["model", "the language model", "the model owns it", "it is the model", "the llm", "the model, after the first step", "the model after search_manuals"],
+      "rationale": "After search_manuals, the model chooses whether to request a tool or answer, so for that decision the model owns the control flow, even though code fixed the first step. Answering the program's code confuses who runs a tool (the program) with who decides which step comes next (the model).",
+      "distractors": {}
+    }
+  ]
+}

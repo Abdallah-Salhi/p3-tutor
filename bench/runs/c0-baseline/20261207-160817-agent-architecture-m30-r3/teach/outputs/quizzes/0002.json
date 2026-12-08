@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student finishes laser-cutter training on Monday and chats with your assistant. On Thursday the student opens a new chat, and the assistant has no idea about the training. Nothing was saved. What explains this?",
+      "options": [
+        {"id": "a", "text": "The model forgets facts after a few days, so the training was lost"},
+        {"id": "b", "text": "The model was too small to hold the Monday chat for three days"},
+        {"id": "c", "text": "The Monday context ended with that session, and nothing carried it over"},
+        {"id": "d", "text": "The Monday chat was kept, but the model chose to ignore it"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team has twenty machine manuals totalling about 600 pages, and each student question needs only one or two paragraphs. Which design is best for a small model budget?",
+      "options": [
+        {"id": "a", "text": "A search tool returns the few best-matching paragraphs for each question"},
+        {"id": "b", "text": "All twenty manuals are placed in every request, since the window is large"},
+        {"id": "c", "text": "The model memorizes the manuals once, and later requests reuse that memory"},
+        {"id": "d", "text": "The student picks the right manual and pastes the whole text into the chat"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "The instructions and tool descriptions take 1,500 tokens and the student's question takes 100. The model's first call ends with a 50-token request for one tool. The tool's result is 1,000 tokens, and the model's second call then writes the final answer. Assume the whole history is re-sent at each call and there is no caching. How many input tokens are read across the two calls in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A long agent run is close to the context window limit. In one sentence, what does compaction do?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant writes a note, \"Maya: prefers morning slots\", to a file with a save_note tool. Where does the note live, and how does the model get to use it in a later session?",
+      "options": [
+        {"id": "a", "text": "Inside the model, which recalls it whenever Maya is mentioned again"},
+        {"id": "b", "text": "In the model's context, which stays on between all later sessions"},
+        {"id": "c", "text": "In the file, and the model sees it as soon as the file is saved"},
+        {"id": "d", "text": "In the file, and the model uses it once the program loads it in"}
+      ]
+    }
+  ]
+}

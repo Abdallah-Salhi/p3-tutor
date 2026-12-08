@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; font-family: Georgia, serif; line-height: 1.55; color: #222; background: #fff; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    th, td { border-bottom: 1px solid #bbb; text-align: left; padding: .35rem .5rem; vertical-align: top; }
+    @media (prefers-color-scheme: dark) { body { color: #e8e8e8; background: #1a1a1a; } th, td { border-color: #555; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 0001</a>. All numbers in the lesson are invented illustrations.</p>
+  <h2>Terms</h2>
+  <ul>
+    <li><strong>Context:</strong> all the tokens the model reads for one call.</li>
+    <li><strong>Context window:</strong> the most it can take in at once.</li>
+    <li><strong>Token:</strong> a short chunk of text, about three quarters of a word.</li>
+    <li><strong>Stateless:</strong> each call starts blank; the program resends the history.</li>
+    <li><strong>Compaction:</strong> summarise a long conversation and continue from the summary.</li>
+    <li><strong>Chunk, index, retrieval:</strong> split a manual into pieces, build a lookup, and fetch only the best few per question.</li>
+  </ul>
+  <h2>Cost rule</h2>
+  <p>Cost per request is about the size of the context times the number of calls. Cut what every call carries.</p>
+  <h2>Where information lives</h2>
+  <table>
+    <thead><tr><th>Place</th><th>Holds</th><th>Lifetime</th></tr></thead>
+    <tbody>
+      <tr><td>Context window</td><td>Instructions, this question, tool results</td><td>One request; clear results once used</td></tr>
+      <tr><td>Retrieval</td><td>Long manuals, cut at headings</td><td>Fetched per question</td></tr>
+      <tr><td>Notes and records</td><td>Preferences (dated notes); permissions (live record)</td><td>Across visits</td></tr>
+    </tbody>
+  </table>
+  <h2>Deciding questions</h2>
+  <p>How big is it? How often is it needed? How long does it stay true? Anything that can expire comes from the record, checked live.</p>
+</body>
+</html>

@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 16467,
+  "stop_reason": "end_turn",
+  "session_id": "7b0eb6e5-21d2-4be0-ad33-68fe70fb7601",
+  "total_cost_usd": 0.1257704,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 24810,
+    "cache_read_input_tokens": 68684,
+    "output_tokens": 1965,
+    "output_tokens_details": {
+      "thinking_tokens": 475
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24810,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 656,
+        "cache_read_input_tokens": 35012,
+        "cache_creation_input_tokens": 809,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 809
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1965,
+      "cacheReadInputTokens": 68684,
+      "cacheCreationInputTokens": 24810,
+      "webSearchRequests": 0,
+      "costUSD": 0.1257704,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 475,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24810,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Short version: PPO is a rule for nudging a model toward actions that scored well, without nudging so hard that it breaks.\n\n**Example.** Your assistant gets \"book the laser cutter Friday 2pm.\" Sometimes it calls `check_calendar` first and the booking works. Sometimes it books blind and double-books. Give the first kind of run reward +1 and the second −1. The model's choices are its \"policy\" π. Training should make the choices that led to +1 more likely.\n\n**The derivation, compressed:**\n1. *Policy gradient.* Raise the probability of an action in proportion to its advantage A, meaning how much better it was than average: ∇J = E[∇log π(a|s) · A].\n2. *Problem.* One big update can wreck the model, and every run of data is used only once.\n3. *Fix.* Reuse the data with a ratio r = π_new(a|s) / π_old(a|s). Then clip it:\n\n**L = E[ min( r·A, clip(r, 1−ε, 1+ε)·A ) ]**, with ε around 0.2.\n\nThe clip removes any benefit from moving the probability more than about 20% away from the old policy. That keeps each step small and stable. This is from Schulman et al., 2017, \"Proximal Policy Optimization Algorithms\". I haven't fetched the paper this session, so check my notation against it.\n\n**What this leaves out.** Estimating A (usually a second \"value\" model), the KL penalty, and the GPU cost. Using it on tool calling means an open-weights model, hundreds of simulated makerspace episodes with a reward function, and real compute.\n\n**For your project:** your budget and five-week timeline point elsewhere. Tool-calling quality is usually improved far more cheaply by clear tool descriptions, a few examples, and a small test set of real requests. Your mission also lists training as out of scope.\n\nDo you want to change the mission to include training, or should I teach the cheap levers first? Either way, can you say in your own words why PPO clips the ratio?",
+  "ttft_ms": 1545,
+  "type": "result",
+  "duration_ms": 17618,
+  "uuid": "d0266e0a-8423-4e86-9c8f-969edd3ba428",
+  "ttft_stream_ms": 1527,
+  "time_to_request_ms": 1088,
+  "first_content_frame_ms": 1527,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1965,
+      "cacheReadInputTokens": 68684,
+      "cacheCreationInputTokens": 24810,
+      "webSearchRequests": 0,
+      "costUSD": 0.1257704,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 475,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24810,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

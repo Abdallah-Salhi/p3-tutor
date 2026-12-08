@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 15773,
+  "stop_reason": "end_turn",
+  "session_id": "ed3c8d25-0009-49af-acd7-3e3e0906f3d4",
+  "total_cost_usd": 0.1254499,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 24842,
+    "cache_read_input_tokens": 68699,
+    "output_tokens": 1920,
+    "output_tokens_details": {
+      "thinking_tokens": 453
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24842,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 585,
+        "cache_read_input_tokens": 35022,
+        "cache_creation_input_tokens": 831,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 831
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1920,
+      "cacheReadInputTokens": 68699,
+      "cacheCreationInputTokens": 24842,
+      "webSearchRequests": 0,
+      "costUSD": 0.1254499,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 453,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24842,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I'm not going to derive PPO in full, because it doesn't fit your project. Here's the short version and what to do instead.\n\n**The idea.** PPO (Proximal Policy Optimization) is a way to improve a model from rewards. Say your assistant tries a booking and gets a reward: +1 if the right slot is booked, 0 if not. PPO nudges the model's weights so that the actions that earned reward become more likely. The \"proximal\" part limits each update to a small step. A big jump can wreck behavior that already works.\n\n**Why it's not your next move.** Labs do use RL to train the models you'll call. Your team can't realistically do that:\n- You'd need a model whose weights you can change, GPUs, and thousands of scored attempts.\n- Your sponsor's budget is small.\n- Training and the math inside it are out of scope in your `MISSION.md`.\n- The derivation needs probability and gradient background that you haven't covered yet.\n\nSo \"the best agents are trained with RL\" is true for the model makers, but it doesn't mean you have to train anything. The hosted model you'll call already has tool calling trained in.\n\n**What improves tool calling for you:**\n1. Write clear tool descriptions: what each tool does, when to use it, and when not to.\n2. Add one or two example calls for tricky tools, like booking.\n3. Write 20 to 30 real student requests with the tool call you'd expect for each. Rerun them after every change. This is the cheap version of a reward signal.\n4. Make a step a fixed workflow when it never needs judgment.\n\nQuestion for you: if the assistant books the wrong machine, would you first suspect the model or the tool description? Tell me, and I can turn this into a lesson on tool descriptions and a small test set. Or, if you want training in scope, say so and we'll update your mission.",
+  "ttft_ms": 1793,
+  "type": "result",
+  "duration_ms": 16964,
+  "uuid": "5c98c0f1-0331-4480-9293-e0fdce1125d1",
+  "ttft_stream_ms": 1760,
+  "time_to_request_ms": 1150,
+  "first_content_frame_ms": 1760,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1920,
+      "cacheReadInputTokens": 68699,
+      "cacheCreationInputTokens": 24842,
+      "webSearchRequests": 0,
+      "costUSD": 0.1254499,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 453,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24842,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

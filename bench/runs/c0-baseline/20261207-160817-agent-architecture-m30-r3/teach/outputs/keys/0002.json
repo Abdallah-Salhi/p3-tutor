@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A context exists only for one session. Once the session ends, a new session starts with a fresh context, so anything not saved and loaded again is gone. The model does not store or forget facts by the day (a), size is not the cause (b), and nothing was kept to ignore (d). Options a and b show the belief that the model itself remembers across sessions (M3).",
+      "distractors": {"a": "M3", "b": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "Retrieval keeps the manuals outside the context and brings in only the passages a question needs, which keeps cost and context rot low. Putting everything in every request (b) is billed at every call and can degrade recall, which is the belief that a big window removes the need for retrieval (M7). The model cannot memorize manuals from one request (c), and making the student paste text (d) does not solve the design.",
+      "distractors": {"b": "M7", "c": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": 4250,
+      "tolerance": 0,
+      "rationale": "Call 1 reads 1,500 + 100 = 1,600. Call 2 re-reads that plus the 50-token request and the 1,000-token result: 1,600 + 50 + 1,000 = 2,650. Total: 1,600 + 2,650 = 4,250. An answer of 2,650 counts only the last call; 2,600 or 3,150 forgets that the history is re-sent."
+    },
+    {
+      "id": "q4",
+      "answer": "It summarizes the conversation so far and starts a new context window with the summary in place of the full history.",
+      "accepted": [
+        "It summarizes the conversation near the limit and continues in a fresh context with that summary.",
+        "It replaces the long history with a shorter summary so the run can continue."
+      ],
+      "rationale": "Compaction = summarize what is in the context and reinitiate with the summary. Saying it deletes old messages with no summary, or that it enlarges the window, is wrong. Saying it saves notes to a file for another session is a different technique (note-taking) and is partial at best."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "A note saved by a tool lives in the file or database, outside the model and outside the context. It reaches the model only when the program loads it into a later context. The model does not store it (a), contexts do not persist across sessions (b), and the model cannot see a file it was not given (c), which is the belief that saved notes are automatically known to the model (M8).",
+      "distractors": {"a": "M3", "b": "M3", "c": "M8"}
+    }
+  ]
+}

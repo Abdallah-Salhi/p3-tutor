@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes an agent is the loop: the model picks an action, the program runs it, and the result comes back for the next step. A longer prompt or a bigger model only changes what one call can do, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model's whole output is a request: the tool's name plus arguments (laser cutter, tomorrow's date). The program around it runs check_calendar. That is why the model never needs to see the tool's code or touch the booking system."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "The best safeguard is b, a step limit that stops the loop and reports back. You chose c, that it will eventually fix the bug if left to run. That is tempting because each step looks like progress, but the agent is repeating the same edit and getting the same failing test, so more steps add nothing new. An agent needs a stopping condition because it cannot reliably tell when it is stuck."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your 4 is right: three tool requests plus the final answer is four model calls. The reason is off, though. You wrote that the model 'runs' each tool itself, but the model only writes a request, and the program runs the tool. That is why the count works: each call ends in one request or the answer, and the three tool runs are not model calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and you gave both parts: the result goes back in as the next input, and the model takes its next turn with it in front of it so it can decide what to do next. Your group-chat comparison fits: the model only knows what is in the conversation it is handed."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it, and the model does use it. But the model is given the whole tool description: the name, what the tool does and the parameters it takes. A name alone can mislead; a tool called check_calendar could be about bookings or about holidays, and the description settles it. Your first attempt mentioned the description, so bring that back."
+    }
+  ],
+  "summary": "You have the loop itself down: what defines an agent, that the model outputs a request naming a tool, and that the result goes back as the next input. Two things to fix. First, the model only writes requests and the program runs the tools; your q4 answer slipped back into 'the model runs them'. Second, an agent needs a stopping condition because repeated steps can fail the same way forever. Next step: redraw one trace, such as the laser cutter question, with two columns, 'model writes' and 'program does', and mark every model call. Then retake q3 and q4 from memory."
+}

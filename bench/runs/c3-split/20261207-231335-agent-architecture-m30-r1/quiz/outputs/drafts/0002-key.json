@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "What separates a workflow from an agent is who decides the next step. In A the code fixes the order, so it is a workflow; in B the model chooses the next tool or to stop, so it is an agent. A model call in both (c) and code running the tools in both (d) are not the test: even in an agent the program runs the tools, but the model decides which one.",
+      "distractors": {"a": "M7", "c": "M7", "d": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The code fixes the order of every step; the model is called once to fill in fields, so it does not decide what runs next. That is a workflow. Reading free text (a), acting in the world (b) and using tools (d) do not make a system an agent; the owner of the control flow does.",
+      "distractors": {"a": "M7", "b": "M7", "d": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "A fixed workflow fits a task whose steps are known in advance and the same every time: it makes only the model calls it needs, so cost and behavior are predictable. Options a, b and d all depend on what is found along the way, so the next step cannot be fixed ahead of time; those are the cases where an agent's flexibility is worth its extra calls.",
+      "distractors": {"a": "M9", "b": "M9", "d": "M9"}
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Use a fixed workflow where the steps never change, to keep cost low and behavior predictable, and an agent only where the steps cannot be known in advance. An agent for both (b) pays for flexibility the booking steps do not need; a workflow for both (c) cannot handle Part 2's open questions; and the reverse (d) gets both parts wrong.",
+      "distractors": {"b": "M9", "c": "M10", "d": "M9"}
+    },
+    {
+      "id": "q5",
+      "answer": 1,
+      "tolerance": 0,
+      "rationale": "In the workflow the code runs the three tools itself in a fixed order, so no model call is needed to choose them; the model is called once, to write the answer. That is 1 call against the agent's 4, which is why a fixed workflow costs less per request when the steps never vary. Answering 4 shows the belief that every step needs a model call (M9)."
+    },
+    {
+      "id": "q6",
+      "answer": "the model",
+      "accepted": ["model", "the language model", "the model owns it", "it is the model", "the llm"],
+      "rationale": "After search_manuals the model chooses what happens next, so for that decision the model owns the control flow; the system is agent-like from that point even though the first step was fixed by code. Answering the program's code confuses who runs a tool (the program) with who decides which tool to run (the model)."
+    }
+  ]
+}

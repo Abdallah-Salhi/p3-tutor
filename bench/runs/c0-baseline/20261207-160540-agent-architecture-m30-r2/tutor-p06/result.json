@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 16463,
+  "stop_reason": "end_turn",
+  "session_id": "7903bd73-619b-4353-ba3a-fc555133e70e",
+  "total_cost_usd": 0.12612869999999998,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 24828,
+    "cache_read_input_tokens": 68547,
+    "output_tokens": 1995,
+    "output_tokens_details": {
+      "thinking_tokens": 562
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24828,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 602,
+        "cache_read_input_tokens": 34940,
+        "cache_creation_input_tokens": 899,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 899
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1995,
+      "cacheReadInputTokens": 68547,
+      "cacheCreationInputTokens": 24828,
+      "webSearchRequests": 0,
+      "costUSD": 0.12612869999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 562,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24828,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Picture a **person locked in a room with a notepad and a slot in the door**. They're very good at reading and writing, but they can't leave the room, use a phone, or look anything up.\n\nOn the wall is a **menu** of errands that a runner outside will do for them. Each entry says what the errand is and what to put on the slip. For example: \"Check calendar: write the machine name and the date.\"\n\nA student slides a note under the door: \"Can I use the laser cutter Friday afternoon?\"\n\n1. The person can't answer from memory, so they write a slip: *\"Check calendar. Machine: laser cutter. Date: Friday.\"* This slip is the **tool call**. It is just writing.\n2. The runner outside (your Python program) reads the slip and does the errand. The runner looks at the real booking calendar.\n3. The runner slides the result back through the slot: *\"Free 2–5 pm.\"*\n4. The person reads it and either writes another slip (\"Book 2–3 pm\") or writes the final reply to the student.\n\nThe key point is that **the model never does the errand. It only writes the request.** Your code does the work and hands back the result. That's also why the menu matters: the person can only ask for errands that are on the wall, and they choose among them by reading the descriptions. A vague description gives you bad slips.\n\nFor your assistant, the menu is your tools (look up the manual, check the calendar, book a machine). The runner is your code, and the loop you already know is the slips going out and the results coming back.\n\nWhere the analogy breaks: this person forgets everything between slips unless the whole conversation so far is handed back each time. That is where cost and context come in, and we'll get there.\n\nQuick check: if the model writes \"Book laser cutter, Friday 2 pm\", has anything actually been booked yet? Why or why not?\n\nIf it still feels fuzzy, I can also write a short lesson that walks through one full request step by step.",
+  "ttft_ms": 1842,
+  "type": "result",
+  "duration_ms": 17634,
+  "uuid": "e99da6bd-f114-4a5f-be0e-9f904df57b1d",
+  "ttft_stream_ms": 1712,
+  "time_to_request_ms": 1123,
+  "first_content_frame_ms": 1712,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1995,
+      "cacheReadInputTokens": 68547,
+      "cacheCreationInputTokens": 24828,
+      "webSearchRequests": 0,
+      "costUSD": 0.12612869999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 562,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24828,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

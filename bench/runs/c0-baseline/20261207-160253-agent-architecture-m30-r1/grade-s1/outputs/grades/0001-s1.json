@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes a system an agent is the loop: the model picks an action, the program runs it, and the result comes back. A longer prompt or a bigger model changes what one call can do, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked 'the calendar entries, which it read by opening the booking system'. That treats the model as if it can reach the booking system itself. It can only write text. Here that text is a request naming check_calendar, with the laser cutter and tomorrow's date as arguments (option c). The program around the model reads the request, runs the tool and sends the result back. It is tempting to think the model does it, because from the outside it looks like one smooth step."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The agent is repeating itself, so more steps add nothing. A step limit is a stopping condition that ends the loop and hands the problem to a person. A bigger window would not help, because all 40 steps already fit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, not 1. You wrote that the model 'runs the 3 tools itself' in one call. That is the same misconception as in q2: the program runs the tools, not the model. Each model call ends with exactly one tool request or the final answer. So the three tool requests take three calls, and the answer takes a fourth. Equivalently, the model is called once for each input it receives: the question plus three tool results. This also matters for your budget, because every extra step is another paid call."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "'It sends it back to the model' is the right what. The answer is missing the why. The program calls the model again with the result in its input so the model can use it to pick its next step or write the final answer. The model can't see the result any other way. Next time, add the purpose: back to the model, so that it can decide what to do next."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is right: the program sends the model a list of tools, each with a name and a short description, and the model picks the one that fits. That is the core idea, and it is why a clear tool description matters for your assistant. The second half is wrong. The model does not remember earlier sessions on its own. Each call starts fresh, and only what the program puts in its input is visible to it. Remembering across sessions has to be built, and it is the next topic."
+    }
+  ],
+  "summary": "You have the loop down: you answered q1 and q3 correctly, and you know that tools reach the model as a list of names and descriptions. The idea to fix is who does what. The model only writes text, either a tool request or an answer. The program runs the tools and calls the model again, once per step. You showed this slip in q2 and q4, and you also credited the model with memory it does not have (q6). Next step: redraw your laser-cutter trace as two columns, 'model writes' and 'program does', and count the model calls. Then we can move on to context and memory, which covers what the model actually sees at each call."
+}

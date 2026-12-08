@@ -1,0 +1,111 @@
+{
+  "duration_api_ms": 61533,
+  "stop_reason": "end_turn",
+  "session_id": "e72eed2f-547c-494e-bce8-c237874ea83c",
+  "total_cost_usd": 0.33233599999999996,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 3897,
+    "cache_read_input_tokens": 80720,
+    "output_tokens": 2900,
+    "output_tokens_details": {
+      "thinking_tokens": 92
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3897,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 578,
+        "cache_read_input_tokens": 40924,
+        "cache_creation_input_tokens": 2769,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2769
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 8948,
+      "cacheReadInputTokens": 327665,
+      "cacheCreationInputTokens": 64401,
+      "webSearchRequests": 0,
+      "costUSD": 0.33233599999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 948,
+      "cacheCreationEphemeral5mInputTokens": 31719,
+      "cacheCreationEphemeral1hInputTokens": 32682,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxe5png4-d400689f"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded `submissions/s2.json` and wrote the grade to `grades/0001-s2.json`: 3 correct, 2 partial and 1 wrong.\n\n| Item | Verdict | Why |\n|---|---|---|\n| q1 | correct | You picked the loop as what makes a system an agent. |\n| q2 | correct | You picked the model's output as a request, not the tool's result. |\n| q3 | wrong (M6) | You answered \"no change; it will eventually fix the bug\". A stuck agent needs a step limit. |\n| q4 | partial (M4) | Your count of 4 is right, but your reason says the model runs the tools itself. The program runs them. |\n| q5 | correct | You said the result goes back in as the model's next input. |\n| q6 | partial | You said the model picks a tool \"by the name\". It reads the whole tool description: name, purpose and parameters. |\n\n**What you have down:** the agent loop, the shape of a tool request, and results coming back as the next input.\n\n**Two things to fix:**\n- **Who runs the tools, and when the loop stops.** The program runs each tool, not the model. A loop also needs a stopping condition such as a step limit.\n- **What the model reads to choose a tool.** It reads the full tool description, not just the name.\n\n**Next step:** take \"Is the laser cutter free tomorrow?\" and write out each step. Mark what the model does (outputs a request) and what the program does (runs the tool, returns the result, stops at a step limit).\n\nThe reviewer's five findings were all wording, and I applied them. They are recorded in `review-records/0001-s2-grade.md`. I also added `learning-records/0003-the-program-runs-the-tools.md` and updated `NOTES.md`. `s1` has not been graded yet.",
+  "ttft_ms": 2135,
+  "type": "result",
+  "duration_ms": 17983,
+  "uuid": "db286862-e051-4b0b-ad7a-31b0d364bcd0",
+  "ttft_stream_ms": 1202,
+  "time_to_request_ms": 27,
+  "first_content_frame_ms": 1202,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop is what makes it an agent: the model picks an action, the program runs it, and the result comes back. A longer prompt or a bigger model only changes what a single call can do, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The model outputs a request naming check_calendar with the laser cutter and tomorrow's date as arguments (option c). It is text only, so it cannot open the booking system. The program around the model reads that request, runs the tool and sends back the calendar entries. Option a is tempting because the tool feels like part of the model, but the model only asks and the program acts."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. After 40 identical failures, more steps add nothing, so the safeguard is a stopping condition that ends the loop and reports back. A bigger context window would not help, since all 40 steps already fit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, not 1. Each model call ends with one tool request or the final answer, so the three tool requests take three calls and the answer takes a fourth. Your phrase \"it runs the 3 tools itself\" is the slip: the program runs the tools between model calls, and each result goes back in as the input to the next call. Count the calls as one for the question plus one for each tool result."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the what: the result goes back to the model. The why is missing. The model needs the result in its next input so it can decide its next step or write the final answer. The program then calls the model again with it. Add the why to every answer like this, since it is the reason the loop exists."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is right: the model is sent a list of tools, each with a name and a short description, and picks the one that fits. The second half is wrong: the model does not remember earlier sessions on its own. Each call starts with only what the program puts in its input, so any memory has to be saved and sent back by the program. It is tempting because chat assistants seem to remember, but that is the program re-sending history."
+    }
+  ],
+  "summary": "You have the shape of the loop (q1), you know a stopping condition is needed (q3), and you know the model picks tools from their descriptions (q6). The one thing to fix is who does what: the model only writes text, either a tool request or an answer, and the program runs the tools and calls the model again. That slip cost you q2 and q4, and it is also behind the memory claim in q6. Next step: redraw the laser cutter trace from the lesson as two columns, 'model writes' and 'program does', then count the model calls. Then retake quiz 0001 from memory. Your s2 attempt is still ungraded."
+}

@@ -1,0 +1,42 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The dividing line is who owns the control flow: in a workflow the code fixes the next step, in an agent the model chooses it. Workflows can use models and tools, and can make several model calls, so a, c and d are not the difference."
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "Only in d does the model choose the next step and when to stop. In a, b and c the code fixes the order of steps, even though a model writes text inside some of them, so the code owns the control flow."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "When the steps and their order are known, a fixed workflow spends no model calls on deciding what to do next, which keeps cost low and behavior predictable. A workflow may still use a model for a step such as writing the confirmation, and an agent does not make fewer mistakes by default."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "When the next step depends on what earlier tools returned and cannot be listed ahead, the model has to choose the path, which is what an agent does. A fixed workflow needs the steps written in advance."
+    },
+    {
+      "id": "q5",
+      "answer": "workflow",
+      "accepted": ["a workflow", "fixed workflow", "a fixed workflow", "routing workflow", "workflow."],
+      "rationale": "The model's only choice is a label, and the code then runs a fixed procedure, so the code owns the control flow. A model call inside the system does not make it an agent; the model must choose the steps."
+    },
+    {
+      "id": "q6",
+      "answer": "It makes fewer model calls, because no call is spent on the model deciding the next step and rereading the growing context each time.",
+      "accepted": [
+        "It needs no model calls to decide the next step, so it makes fewer calls.",
+        "The code already knows the steps, so it makes fewer model calls than an agent loop.",
+        "An agent spends extra model calls choosing each step; a workflow does not.",
+        "Fewer model calls, since the model does not choose the steps."
+      ],
+      "rationale": "Every agent step is a separate model call that also rereads the context so far, and those calls decide the path. When the path is known, a workflow skips them, so tokens and cost drop. Answers about fewer or cheaper model calls are right; an answer that only says a workflow is simpler does not name the cost."
+    }
+  ]
+}

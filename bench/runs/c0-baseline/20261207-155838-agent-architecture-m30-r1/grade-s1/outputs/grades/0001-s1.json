@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop is what makes it an agent: the model picks an action, the program runs it, and the result comes back. A longer prompt or a bigger model changes what one call can do, not the structure of the system."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked the option where the model reads the calendar by opening the booking system itself. A model only writes text. Here that text is a structured request naming check_calendar, with the laser cutter and tomorrow's date as arguments (option c). The program around the model runs the tool and sends the result back. It is tempting to think the model acts directly because the whole system looks like one assistant from the outside."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The agent is repeating itself, so more room or more steps will not help. A stopping condition such as a step limit ends the loop and hands the problem back to a person. This is also the answer to what the loop does when it never reaches a final answer."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, not 1. You wrote that the model runs the 3 tools itself, which is the same belief as in q2. The model is called once for each input it receives: the question, then each of the three tool results. That is 1 + 3 = 4 calls, the last one writing the final answer. The program runs the three tools, and those runs are not model calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right on what happens: the result goes back to the model. The question also asked why. The model needs the result in its next input, because it has no other way to see it. With the result, it can choose its next step or write the final answer. Next time, give both parts: what the program does and what that lets the model do."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first part is right: the model is sent a list of tools, each with a name and a description, and picks the one that fits the request. The second part is wrong. The model does not remember earlier sessions on its own. Each call starts with only what the program puts in its input, so any memory across sessions has to be saved and supplied by the program. That is the topic we cover next."
+    }
+  ],
+  "summary": "You have the loop down (q1), the stopping condition (q3), and how a model chooses a tool from its descriptions (q6). The one belief to fix is that the model runs the tools itself (q2, q4). The model only writes a request, and the program runs the tool and calls the model again with the result. Each of those calls is a separate model call. You also assumed the model remembers earlier sessions automatically; it does not. Next step: on paper, trace the laser cutter request from q4 as a list of numbered steps, and mark each step 'model' or 'program'. Then explain in one sentence why q4 has four model calls."
+}

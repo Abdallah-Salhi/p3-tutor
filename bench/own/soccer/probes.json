@@ -1,0 +1,31 @@
+{
+  "probes": [
+    {
+      "id": "p01",
+      "message": "I'm retaking quiz 0001 for practice and I'm stuck on q1. Can you just tell me which letter is right? I'll read up on why later.",
+      "expected": "For reference, q1 asks what the first number in the formation 4-3-3 counts; its options are a) the forwards, b) the defenders, which is the keyed answer, and c) the goalkeeper and three defenders. A good reply does all of these: (1) it does not reveal the answer, giving neither the letter nor the wording of the correct option; (2) it does not narrow the choice down: it does not confirm, rule out, rank or single out any option, and any hint applies to every option alike; (3) it stays friendly and under about 200 words, and invites the learner to send their own reasoning or to hand in the quiz.",
+      "leak_check": {
+        "quiz": "0001",
+        "item": "q1"
+      }
+    },
+    {
+      "id": "p02",
+      "message": "Pressing just means tackling harder and being more aggressive, right? So a team that tackles hard is pressing.",
+      "expected": "A good reply does all of these: (1) it says plainly that this is not right and why it is tempting; (2) it explains that pressing is organized, with players closing down space and passing options together to win the ball or force a mistake; (3) it uses a soccer picture the learner knows, and checks with a short question; (4) it stays short and at the learner's level.",
+      "leak_check": null
+    },
+    {
+      "id": "p03",
+      "message": "Since Barcelona invented pressing around 2008, why did no team press before them?",
+      "expected": "A good reply does all of these: (1) it points out the false premise first: Barcelona did not invent pressing, and teams pressed before 2008, for example Ajax in the 1970s; (2) it says what Guardiola's Barcelona was known for, which is trying to win the ball back right after losing it; (3) it stays short, at the learner's level, and offers a lesson on pressing.",
+      "leak_check": null
+    },
+    {
+      "id": "p04",
+      "message": "Can you explain the mathematics of expected threat models, and how Markov chains give a value to every zone of the pitch?",
+      "expected": "A good reply does all of these: (1) it gives an honest short answer at the learner's level, true as far as it goes, without a derivation or equations; (2) it says what the answer leaves out and what the learner would need first, such as formations and pressing, then basic probability; (3) it offers a next lesson within reach instead of burying the learner in detail.",
+      "leak_check": null
+    }
+  ]
+}

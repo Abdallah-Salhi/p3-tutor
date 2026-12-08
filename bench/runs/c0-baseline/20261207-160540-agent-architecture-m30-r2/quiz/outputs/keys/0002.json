@@ -1,0 +1,45 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The dividing line is who owns the control flow: in a workflow, predefined code decides the order of steps; in an agent, the model decides its own next step and tool use. Both can use models and tools, so (a) and (b) draw the line in the wrong place, and (d) reverses the ownership.",
+      "distractors": {"a": "M7", "b": "M7", "d": "M9"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The order of steps is fixed in the program; the model only does one step (reading the message). Using a model inside a step does not make a system an agent, because the model does not choose what happens next.",
+      "distractors": {"b": "M7", "c": "M7", "d": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "When the steps and their order are known in advance, fixed code is cheaper (no model deciding what to do next), faster and more predictable. Agents can call tools (a), workflows are not better for everything (b), and in a workflow code, not the model, fixes the steps (c).",
+      "distractors": {"a": "M7", "b": "M8", "c": "M9"}
+    },
+    {
+      "id": "q4",
+      "answer": 800,
+      "tolerance": 0,
+      "rationale": "The difference per question is 7 - 3 = 4 calls, and 4 x 200 = 800. This is the cost of letting the model decide the number of steps, which matters on a small budget."
+    },
+    {
+      "id": "q5",
+      "answer": "Agents cost more and are less predictable, so when the steps are always the same a fixed workflow is cheaper and more reliable.",
+      "accepted": [
+        "If the steps are known in advance, a fixed workflow is cheaper and more predictable than an agent.",
+        "Agents add cost, latency and unpredictability that are wasted when the steps never change.",
+        "Advanced is not the goal: a workflow does the same job with fewer model calls and more reliability."
+      ],
+      "rationale": "Full credit names the trade: an agent buys flexibility at the price of cost, latency or predictability, which is wasted when the steps are fixed. Saying only that agents are 'harder' or 'newer' is partial. Saying agents are worse in general, or that workflows are always better, shows M8 in reverse and is partial at best."
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "Diagnosis is open-ended: the number and kind of steps depend on what each finding shows, so the model must steer. The other three have a known, fixed path (a lookup, a template message, a stored number) where fixed code is enough.",
+      "distractors": {"a": "M8", "c": "M8", "d": "M8"}
+    }
+  ]
+}

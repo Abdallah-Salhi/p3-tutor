@@ -1,0 +1,36 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between calls or sessions; memory exists only if the program writes the information outside the context and reads it back into the next one. Options a and d treat memory as something the context window or the model holds automatically, which is M3. Option c blames model size, but memory is built by the program, not by a bigger model.",
+      "distractors": {"a": "M3", "c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 8650,
+      "tolerance": 0,
+      "rationale": "Call 1 reads 2,000. Call 2 reads 2,000 + 50 + 1,000 = 3,050. Call 3 reads 3,050 + 50 + 500 = 3,600. Total 2,000 + 3,050 + 3,600 = 8,650. Answering 3,500 adds only the new pieces (2,000 + 1,000 + 500) and forgets that every call re-reads the whole transcript."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Everything in the system prompt is part of every call's context, so it is paid for each time, and recall degrades as the context grows (context rot). Retrieval fetches only the needed passages. Options a, b and d are false: long prompts can be read, a call does not change the model, and a system prompt can be edited."
+    },
+    {
+      "id": "q4",
+      "answer": "A small result keeps the context short, so each call costs fewer tokens and the model recalls the relevant passage better, while still giving it the passages that answer the question.",
+      "accepted": [
+        "It saves tokens and cost on every call and avoids context rot, because only the relevant text is in the context.",
+        "Less text in the context is cheaper and easier for the model to use accurately, and the relevant passages are still included."
+      ],
+      "rationale": "Full credit names at least one real reason (lower cost or fewer tokens re-sent each call, or better accuracy because of less context rot, or fitting in the window) and implies the relevant text is still supplied. Saying only that it is faster, or that the model cannot read a manual, is partial or wrong."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Compaction trades detail for space, so the first check is that the summary keeps what the agent will still need: decisions, unresolved problems and key facts. Keeping every raw result (b) or a summary as long as the original (d) defeats the purpose, and the model is not retrained by writing a summary (c)."
+    }
+  ]
+}

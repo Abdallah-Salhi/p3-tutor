@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes a system an agent is the loop: the model picks an action, the program runs it, and the result comes back for the next step. A longer prompt or a bigger model changes what one call can do, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model only outputs a structured request naming check_calendar with its arguments (laser cutter, tomorrow's date). The program around it runs the tool. Keep this in mind when you write tool descriptions: the model only ever sees the text, never the code."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Running longer won't help here. The agent is getting the same failing result each time, so more steps just repeat the same mistake, and every extra step costs tokens from your small budget. The safeguard is a stopping condition, such as a step limit, that ends the loop and reports back to a person. Option (b) is the one to pick: an agent needs a way to stop that does not depend on it succeeding."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right: three tool requests plus the final answer, one model call each. But your reason says the model runs the tools itself. It doesn't. In each call the model only writes a request for one tool; the program runs the tool and sends the result back, and that starts the next call. Count one model call per input it receives: the question, then three tool results."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, you gave both parts: the result goes back to the model as part of its next input, and the model uses it to decide its next step. The group-chat comparison fits well: each result is a new message the model reads before its next turn. Because every result is re-sent on later calls, long results also add to cost."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name matters, but it isn't the whole story. The model is given each tool's name, a description of what it does and the parameters it takes, and it picks the tool whose description fits the request. A name alone can mislead: with two tools named check_calendar and check_schedule, only the descriptions tell the model which is which. This is why writing clear descriptions is one of your mission goals."
+    }
+  ],
+  "summary": "You have the loop down: you got q1, q2 and q5 right, and you reached the right count in q4. Two things to work on. First, the program, not the model, runs each tool: in q4 you still wrote that the model runs the tools itself. Second, a loop needs a stopping condition; in q3 you chose to let it run longer, and that would burn your budget on repeated failures. For q6, the model uses the whole tool description, not just the name. Next step: for the check_calendar tool, write the name, a one-sentence description and the parameters, then trace one request showing which steps are the model's and which are the program's."
+}

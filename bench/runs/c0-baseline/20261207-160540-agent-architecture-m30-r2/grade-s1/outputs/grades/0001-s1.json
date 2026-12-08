@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes a system an agent is the loop: the model picks an action, the program runs it, and the result comes back for the next step. A longer prompt or a bigger model changes what one call can do, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked the option where the model reads the calendar by opening the booking system itself. The model only writes text. Here that text is a request naming check_calendar with the laser cutter and tomorrow's date, and the program around the model runs the tool. It is tempting because the answer seems to come straight from the model, but there is always a program in between."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The agent is repeating itself, so more room or more effort will not help. A step limit is a stopping condition that ends the loop and hands the problem to a person. For your budget, it also caps the cost of a runaway loop."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, not 1. You wrote that the model runs the 3 tools itself, which is the same belief as in q2. The model only requests a tool, and the program runs it. Each request ends one model call, and each result starts the next call. That gives 3 requests plus 1 final answer, so 4 calls. Each extra call costs tokens, which matters for your budget."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "'It sends it back to the model' is the right what. The answer also needs the why: the model gets the result in its next input so it can use it to choose its next step or write the final answer. Next time, add the reason in one clause."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is right: the program gives the model each tool's name and description, and the model picks the one that fits. The second half is wrong. The model does not remember its earlier choices between sessions. Unless the program saves and resends that information, each session starts blank. Only the descriptions in the current input guide the choice, which is why a clear description matters for your own tools."
+    }
+  ],
+  "summary": "You have the agent loop down: you recognized the loop as what defines an agent (q1), chose a step limit as the safeguard (q3), and know that the model picks tools from their descriptions (q6, first half). The idea to fix is who runs the tools: the program runs them, and the model only writes a request (q2, q4). Related to that, the model has no automatic memory between sessions (q6). Next step: for the laser cutter question, write out the loop on paper, marking each step as 'model writes' or 'program does'. Then redo q2 and q4 from memory."
+}

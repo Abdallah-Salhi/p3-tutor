@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; font-family: Charter, Georgia, serif; line-height: 1.5; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  th, td { text-align: left; vertical-align: top; padding: 0.4rem; border-bottom: 1px solid #ccc; }
+</style>
+</head>
+<body>
+<h1>Context and memory: what goes where</h1>
+<p>From <a href="../lessons/0001-context-and-memory.html">the lesson</a>. Token counts are illustrative.</p>
+<table>
+<thead><tr><th>Kind</th><th>Where it lives</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Standing rules, tool definitions</td><td>In every request</td><td>System prompt, 2,000 tokens</td></tr>
+<tr><td>Long reference text</td><td>Retrieved in a few chunks</td><td>3 chunks of 400 tokens, not a 36,000-token manual</td></tr>
+<tr><td>Things that change</td><td>Looked up each time</td><td>Calendar availability</td></tr>
+<tr><td>Exact facts and soft notes about a student</td><td>Saved by the program, loaded at session start</td><td>Training date, preferred slots</td></tr>
+</tbody>
+</table>
+<h2>Rules</h2>
+<ul>
+<li>The model sees only what is in the request. Tokens (about three-quarters of a word) set the window and the bill.</li>
+<li>Between steps the program resends the whole history, so a run costs the sum of growing requests.</li>
+<li>Trim, lightest first: leave it out; clear old results you can fetch again; compact into a summary that keeps the goal and confirmations.</li>
+<li>Retrieval: chunk, embed, store, search. Embeddings match meaning; keyword search (BM25) matches exact terms; use both.</li>
+<li>Memory between sessions is a file the program writes and reloads. Save exact facts and pointers, not copies of things that change.</li>
+</ul>
+</body>
+</html>

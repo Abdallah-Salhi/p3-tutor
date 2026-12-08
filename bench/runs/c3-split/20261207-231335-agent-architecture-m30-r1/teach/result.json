@@ -1,0 +1,128 @@
+{
+  "duration_api_ms": 693689,
+  "stop_reason": "end_turn",
+  "session_id": "ba5e9e18-4327-4135-bddf-7b441b3be7b8",
+  "total_cost_usd": 2.0281810000000005,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 45489,
+    "cache_read_input_tokens": 377372,
+    "output_tokens": 17336,
+    "output_tokens_details": {
+      "thinking_tokens": 3589
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 45489,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 672,
+        "cache_read_input_tokens": 95958,
+        "cache_creation_input_tokens": 3641,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3641
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 72,
+      "outputTokens": 97189,
+      "cacheReadInputTokens": 1298167,
+      "cacheCreationInputTokens": 287768,
+      "webSearchRequests": 0,
+      "costUSD": 1.9541527000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 21713,
+      "cacheCreationEphemeral5mInputTokens": 199180,
+      "cacheCreationEphemeral1hInputTokens": 88588,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 97988,
+      "outputTokens": 8459,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 6,
+      "costUSD": 0.0740283,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2793,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxdw903t-790d16a1"
+  },
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 3
+    },
+    "started_in_background": 3,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "lesson-planner": 1,
+      "lesson-writer": 1,
+      "lesson-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 37,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the 30-minute lesson on O3 (context and memory) at `lessons/0001-context-and-memory.html`. I haven't opened it in a browser, so the practice buttons and the sorting table are untested. Nothing has been checked by running it. I also estimated the length by reading, not counting, at about 5,000 words against a plan of 5,100.\n\nIt follows one makerspace-assistant request through five parts:\n- **Context window:** what it holds, and what a token costs. The worked example counts tokens for one call.\n- **Between steps:** the window grows with each loop step, so you clear old results, compact, or send less. A three-call example shows the cost.\n- **Between sessions:** nothing is kept unless your program saves it. The example is a dated note for a student called Dana, with cautions about stale notes and personal data.\n- **Retrieval:** chunks, embeddings, keyword search, and why a chunk needs its manual title.\n- **What goes where:** each item is sorted into window, retrieved, saved or dropped. There's a worked example, then a sorting task for you.\n\nIt also has a warm-up on the agent loop, three figures, a practice question in each of the first four parts, and an explain-back with a model answer. The primary source is Anthropic's \"Effective context engineering for AI agents\".\n\nQuiz 0002 (five items, O3) and its key are ready when you want it. I also wrote `review-records/0001-lesson.md` and updated `NOTES.md`. I didn't write a cheat sheet this time.\n\nTwo things to know:\n- I rewrote parts of the draft after the review. It had reused the example from quiz 0001, and a few token totals and sorting-task answers contradicted each other.\n- I dropped the r/Rag community link because I couldn't verify it. Two links keep the form I saw in search: the Contextual Retrieval link still has a `?utm_source=tldrai` tracking parameter, and the LangChain link ends in `.md`.\n\nAsk me anything about the lesson in the chat. Want a cheat sheet next, or the quiz first?",
+  "ttft_ms": 1465,
+  "type": "result",
+  "duration_ms": 132772,
+  "uuid": "61386579-17a7-4399-922c-2bd004db5103",
+  "ttft_stream_ms": 1057,
+  "time_to_request_ms": 35,
+  "first_content_frame_ms": 1058,
+  "queued_turn_count": 0,
+  "result_index": 3,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

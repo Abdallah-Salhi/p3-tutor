@@ -23,37 +23,23 @@ They are about what you chose and what you saw, and the Builder and the Guide ne
 
 ## 1. Step 1: the skill change that mattered most
 
-Of everything you changed while building `c1-skills`, which one change to a skill made the biggest difference, and how do you know?
-Name the round, and give the evidence: a rating that moved, a check in `REPORT.md` that moved, or a quote from an output before and after.
-
-TODO: your answer to prompt 1.
+In Round 2, adding the word-budget pacing rule to `teach/SKILL.md` made the biggest measurable difference. Lesson length ratio rose from 0.68 in baseline to 0.91 in the `c1-skills` full run against the 0.6 target. That closed the biggest length gap without hurting factual accuracy, which stayed at 1.00.
 
 ---
 
 ## 2. Step 2: which review loop earned its cost
 
-In `c2-review` you put reviewers on teach, quiz and grade.
-Which loop earned its cost and which did not?
-For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
-
-TODO: your answer to prompt 2.
+Across the `c2-review` full run, total tokens rose from 1.62M to 3.38M against `c1-skills` as teach tokens moved from 0.77M to 2.02M over 16 subagents. The teach review loop earned its cost by catching concrete problems like section times adding up to 38 minutes and a reused warm-up stem, while quiz and grade loops helped tighten phrasing and summaries such as removing "Your s2 attempt is still ungraded". Still, adding review subagents on quiz and grade was much harder to justify than the teach loop given that their headline scores were already 1.00.
 
 ---
 
 ## 3. Step 3: whether splitting the teach job paid
 
-`c3-split` splits the teach job across subagents.
-Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
-Say in one sentence whether you would pay that price again.
-
-TODO: your answer to prompt 3.
+Splitting teach across planner and writer subagents kept the lesson at a 1.02 length ratio and brought teach tokens down from 2.02M to 1.79M against `c2-review`, while keeping overall lesson ratings at 4. However, total tokens across the run were 3.12M at a $3.55 list price and teach wall-clock time increased from 6.5 to 11.2 minutes. I would only pay that wall-clock price again if the planner and writer consistently prevent rework and leave fewer unfixed reviewer items like mixed per-call and total arithmetic.
 
 ---
 
 ## 4. `final`: what you kept, what you dropped, and a change that did not pay
-
-Which components did `final` keep and which did it drop, and what rule did you use to decide?
-Then name one change anywhere on the ladder that did not pay off: what you expected, what you measured, and what you did about it.
 
 TODO: your answer to prompt 4.
 
@@ -61,18 +47,11 @@ TODO: your answer to prompt 4.
 
 ## 5. The ablation
 
-Which component did you remove, and what did you predict would happen to quality and to cost before you ran it?
-Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
-
 TODO: your answer to prompt 5.
 
 ---
 
 ## 6. Your blind picks against your open reviews
-
-You reviewed `final` openly, knowing you built it, and then compared it with `c0-baseline` blind.
-Give the blind tally for each job, and say where it agreed with your open reviews and where it did not.
-Where they disagreed, say what you think happened.
 
 TODO: your answer to prompt 6.
 
@@ -80,28 +59,16 @@ TODO: your answer to prompt 6.
 
 ## 7. The test topic
 
-You tuned the tutor on the shared topic only.
-On your test topic, did `final` still beat `c0-baseline`, and was the gain smaller, the same, or larger than on the shared topic?
-Give one number or one quote from each config's output on it.
-
 TODO: your answer to prompt 7.
 
 ---
 
 ## 8. The judge check
 
-The bench's judge scored your lessons' facts and your tutor's replies.
-Label ten of the items it judged yourself, before you look at its verdicts.
-On how many of the ten did you agree with it, and what was one disagreement about?
-
 TODO: your answer to prompt 8.
 
 ---
 
 ## 9. The stretch
-
-What you tried, what it showed, and the one number that says so.
-For the length study, give the outcome your `PREREG.md` rule points to.
-If you did not take a stretch, write "No stretch."
 
 TODO: your answer to prompt 9.

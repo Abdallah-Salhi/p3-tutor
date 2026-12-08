@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop of action, result, next action is what makes a system an agent. A longer prompt or a bigger model only changes what a single call can do, not the structure around it."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the model outputs a request naming check_calendar with the machine and date as arguments, and the program does the actual calling. Think of the model as writing an order slip, not cooking the meal."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "The best safeguard is a step limit (b). The agent is repeating the same edit and getting the same failing test, so another 40 steps will give it the same feedback and the same result. Believing it will eventually fix the bug is tempting because more attempts often help, but here nothing changes between attempts; a stopping condition ends the loop and hands the problem to a person. You picked c, 'left to run longer, it will eventually fix the bug', which is exactly that belief."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right: three tool requests plus the final answer. Your reason has a slip, though: you wrote that the model 'runs check_calendar, then search_manuals...' itself. The model only requests a tool; the program runs it and sends the result back, and that return is what triggers the next model call. Count calls as one for the question plus one for each tool result: 1 + 3 = 4."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right on both parts: the result goes back in as the next input (what happens), and the model takes its next turn with it in front of it so it can decide what to do next (why). Your group-chat picture fits: the model only 'sees' the result because it was added to the conversation."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Using the tool's name is part of it: check_calendar does hint at calendars. But the model relies on the whole description the program gives it: the name, what the tool does, and the parameters it takes. A name alone can mislead, for example a tool called 'lookup' could mean anything. Add that the model reads these descriptions and picks the one that fits."
+    }
+  ],
+  "summary": "You have the agent loop down, you know the model only outputs a request for a tool, and you explained what happens to a tool result and why. The one thing to fix is the belief that the model runs the tools itself, which showed up in your q4 reasoning and ties into when a loop needs a stopping condition (q3). Next step: redraw the laser-cutter trace from q4 on paper with two columns, 'model' and 'program', and mark who does each step. Then retake quiz 0001 from memory."
+}

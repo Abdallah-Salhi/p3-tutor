@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem; font-family: Charter, Georgia, serif; line-height: 1.5; color: #1f1d1a; background: #fffdf8; }
+    @media (prefers-color-scheme: dark) { body { color: #e9e5dc; background: #171614; } th, td { border-color: #36332e !important; } }
+    h1 { font-size: 1.5rem; } table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem; border-bottom: 1px solid #e4dfd4; }
+  </style>
+</head>
+<body>
+<h1>Context and memory: where does each thing live?</h1>
+<table>
+  <tr><th>Kind of information</th><th>Place</th><th>Makerspace example</th></tr>
+  <tr><td>Needed for this step only</td><td>Context (kept small)</td><td>The question, the latest tool result</td></tr>
+  <tr><td>Changes often</td><td>Fetch live with a tool</td><td>Calendar availability</td></tr>
+  <tr><td>Lasting fact about a person</td><td>Saved note or record, loaded at session start</td><td>Training status, preferred language</td></tr>
+  <tr><td>Long documents</td><td>Retrieve passages with a search tool</td><td>Machine manuals</td></tr>
+</table>
+<h2>Rules of thumb</h2>
+<ul>
+  <li>The model keeps nothing between calls; the program resends the context each time.</li>
+  <li>Every token in context is paid for on every later call and can dilute recall.</li>
+  <li>Shrink tool results first; then clear stale ones; summarize last, and never summarize exact facts.</li>
+  <li>A bigger window is not memory: it is emptied when the session ends.</li>
+  <li>Retrieval brings in a few passages; check they answer the question.</li>
+</ul>
+<p>Lesson: <a href="../lessons/0001-context-and-memory-in-an-agent.html">Context and memory in an agent</a></p>
+</body>
+</html>

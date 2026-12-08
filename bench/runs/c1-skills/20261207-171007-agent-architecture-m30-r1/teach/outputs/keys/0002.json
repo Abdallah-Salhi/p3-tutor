@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A new chat starts with an empty window, so only what the program saved earlier and loads again can reach the model. The model has no automatic memory of past chats (a, M3), has not seen this student in training (b, M8), and a larger window does not carry content over between sessions (d, M7).",
+      "distractors": {"a": "M3", "b": "M8", "d": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": 8450,
+      "tolerance": 0,
+      "rationale": "There are three model calls. Call 1 reads 2,000 + 100 = 2,100. Call 2 reads 2,100 + 50 + 500 = 2,650. Call 3 reads 2,650 + 50 + 1,000 = 3,700. Total: 2,100 + 2,650 + 3,700 = 8,450. An answer of 3,700 counts only the last window and shows the idea that the model keeps earlier steps itself and does not re-read them (M9)."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Retrieval puts only the few relevant passages in the window, which keeps cost and context rot down while answering from your own manuals. Pasting everything (a) is paid for at every call and degrades recall even if it fits (M7). Training knowledge (c) does not include your manuals (M8). A one-line summary (d) throws away the details students ask about.",
+      "distractors": {"a": "M7", "c": "M8"}
+    },
+    {
+      "id": "q4",
+      "answer": "A new chat starts with an empty context window, and nothing was saved; add notes or a record that the program saves and loads at the start of the next session.",
+      "accepted": [
+        "The model keeps nothing between sessions; save the plan in storage such as a file or database and load it into the next chat.",
+        "Each session starts with a fresh window; store the plan as a saved note and read it back next time."
+      ],
+      "rationale": "Full credit needs both the reason (the window is empty at a new session and the model has no memory of its own) and a fix that saves information outside the window and loads it later. Only a reason, or only a fix, is partial. Answering that the context window was too small, or suggesting a bigger window, shows M7 and M3."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Deleting old tool results while leaving the rest of the history is tool-result clearing. Compaction (b) replaces the history with a summary, retrieval (c) is fetching passages into the window, and note-taking (d) is saving information outside the window."
+    }
+  ]
+}

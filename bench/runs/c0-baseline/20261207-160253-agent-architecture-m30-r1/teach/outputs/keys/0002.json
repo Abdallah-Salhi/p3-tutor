@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A new session starts with a new history: the program supplies the instructions and tools and the new message, and nothing from Monday unless it is saved and loaded. The model does not keep summaries by itself (a) or retain earlier chats (c); believing it does is the misconception that memory between sessions is automatic.",
+      "distractors": {"a": "M3", "c": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The model keeps nothing between calls. The program resends the history, with the earlier request and result, on each call. The tool talks to the program, never directly to the model (c), and the model does not run tools (d).",
+      "distractors": {"b": "M3", "d": "M4"}
+    },
+    {
+      "id": "q3",
+      "answer": 7800,
+      "tolerance": 0,
+      "rationale": "Call 1: 2,000 + 100 = 2,100. Call 2: 2,100 + 500 = 2,600. Call 3: 2,600 + 500 = 3,100. Total 2,100 + 2,600 + 3,100 = 7,800. An answer of 3,100 counts only the last call and misses that every call re-reads the context, which shows the history is not seen as resent."
+    },
+    {
+      "id": "q4",
+      "answer": "A note: save the training status in storage outside the context, and have the program (or a tool) read it at the start of each session and add it to the context.",
+      "accepted": [
+        "A saved note or record in a database or file, loaded into the context at the start of the session.",
+        "Notes: store it outside the model and put it back into the context when a new session begins."
+      ],
+      "rationale": "Full credit needs both parts: a stored note or record (not the model remembering) and how it returns, by being read and put into the context. Saying the model remembers, or saving the whole transcript, is wrong or partial. Retrieval alone is partial: it suits long shared documents, though a lookup of a record by student is acceptable if the stored fact and loading step are stated."
+    },
+    {
+      "id": "q5",
+      "answer": "Reason: it costs tokens on every call and long contexts hurt recall (context rot). Condition: it can be right if the manuals are small enough, for example under about 200,000 tokens, ideally with prompt caching.",
+      "accepted": [
+        "Expensive on every call and the model may miss details; fine if the manuals are short enough to fit comfortably.",
+        "Too many tokens each call, worse accuracy; acceptable when the total size is small."
+      ],
+      "rationale": "Full credit needs one valid reason (cost per call, recall getting worse as context grows, or exceeding the window) and one valid condition (the manuals are small enough). Only a reason is partial. Saying the model would forget the manuals between steps is wrong: the program resends them."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Each call resends the history: 1,000 + 1,500 + 2,000 = 4,500 input tokens. Option b assumes each call costs the same as the first; option a counts only the last request.",
+      "distractors": {"a": "M3", "b": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The model keeps nothing between calls; it sees only what the program sends. If the system prompt is left out, the rule is not in the request and the model may break it.",
+      "distractors": {"a": "M4", "d": "M4"}
+    },
+    {
+      "id": "q3",
+      "answer": "keyword search",
+      "accepted": ["keyword", "keyword matching", "bm25", "exact match", "exact word search", "exact-match search", "lexical search", "keyword search (bm25)"],
+      "rationale": "Keyword search such as BM25 ranks chunks by shared exact words, so identifiers and error codes are caught; embeddings match meaning and can miss exact terms."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Memory between sessions is a file or record the program writes and reloads; nothing is stored in the model, and the context is dropped when a session ends.",
+      "distractors": {"a": "M5", "c": "M4", "d": "M6"}
+    },
+    {
+      "id": "q5",
+      "answer": "A larger window only moves the limit: accuracy still falls and every call still bills the whole growing context, so the context must be trimmed.",
+      "accepted": ["accuracy falls and cost rises as the context grows, whatever the window size", "the problem is the amount of text in the context, not the window size, so you must trim it", "context rot and resending the whole history still happen with a bigger window"],
+      "rationale": "Context rot and per-call resending both grow with the number of tokens in use, not with the window's limit. A learner who says a bigger window gives the model more memory shows M7.",
+      "distractors": {}
+    }
+  ]
+}

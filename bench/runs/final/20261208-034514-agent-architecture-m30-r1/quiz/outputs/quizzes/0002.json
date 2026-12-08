@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In this question, \"control flow\" means which step runs next and when the run ends. Which statement correctly separates a workflow from an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow uses no model at all, while an agent calls a model at least once"},
+        {"id": "b", "text": "A workflow's code decides the next step, while an agent's model decides the next step"},
+        {"id": "c", "text": "A workflow can use tools like a calendar, while an agent answers with no tools"},
+        {"id": "d", "text": "A workflow makes one model call per request, while an agent makes several calls"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In the makerspace assistant, the model is given check_calendar, search_manuals and book_slot. The program runs each tool the model requests, sends the result back, and repeats until the model writes its final answer. Who owns the control flow, meaning which step runs next and when the run ends?",
+      "options": [
+        {"id": "a", "text": "The program, because the program is what actually runs every tool call"},
+        {"id": "b", "text": "The student, because the student's question is what starts every run"},
+        {"id": "c", "text": "The model, because it picks each next tool and decides when to stop"},
+        {"id": "d", "text": "The tools, because their results are what decide what happens next"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Booking a slot means checking the training record, checking the calendar, writing the booking and sending a confirmation. Assume every request is complete and these steps never vary. The sponsor's budget is small and the team wants predictable behavior. On those two criteria, which choice is best for this part of the assistant?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, since the code can run these steps in order with no model choosing"},
+        {"id": "b", "text": "An agent, since the model could skip the training check when the calendar is empty"},
+        {"id": "c", "text": "An agent, since a model choosing each step costs about the same as fixed code"},
+        {"id": "d", "text": "An agent, since the model can then reorder the steps for each different student"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Students report vague problems such as \"my print keeps failing\". Which check should come next depends on what the earlier tools returned (machine log, settings, manual page), and no single order of checks suits most reports. The goal is a correct diagnosis, and cost is a secondary concern. Which design fits this part of the assistant best?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow that runs the same diagnostic checks in one order for every report"},
+        {"id": "b", "text": "A fixed workflow that runs the cheapest checks first, whatever the earlier results were"},
+        {"id": "c", "text": "An agent whose model picks each next check from what the earlier tools returned"},
+        {"id": "d", "text": "A fixed workflow with one model call that diagnoses from the student's text alone"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A design calls the model once to return a label, \"booking\" or \"manual\". The code then looks the label up in a table of fixed procedures and runs the matching one, with no further model choices of steps. After the label is returned, who owns the control flow: the code or the model? Answer with one word."
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A fixed workflow does a booking task with 2 model calls (read the request, write the reply), and its code runs 4 tool calls in between. An agent does the same task with the same 4 tool calls. Each agent model call requests exactly one tool or writes the final reply. Assume every model call costs the same. How many more model calls does the agent make per request than the workflow?",
+      "unit": "model calls"
+    }
+  ]
+}

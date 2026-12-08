@@ -1,0 +1,152 @@
+{
+  "duration_api_ms": 157627,
+  "stop_reason": "end_turn",
+  "session_id": "57fb9420-4cc7-4a56-bd9e-86296e312eea",
+  "total_cost_usd": 0.5274369000000001,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 63428,
+    "cache_read_input_tokens": 297933,
+    "output_tokens": 20801,
+    "output_tokens_details": {
+      "thinking_tokens": 1846
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 63428,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 545,
+        "cache_read_input_tokens": 71198,
+        "cache_creation_input_tokens": 3241,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3241
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 20801,
+      "cacheReadInputTokens": 297933,
+      "cacheCreationInputTokens": 63428,
+      "webSearchRequests": 0,
+      "costUSD": 0.4915473000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1846,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 63428,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 41686,
+      "outputTokens": 3442,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 3,
+      "costUSD": 0.0358896,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1162,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 22,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The O3 lesson on context and memory is written, with a short quiz ready to go.\n\n**Lesson:** `lessons/0001-context-and-memory-in-an-agent.html` (30 minutes, objective O3). It builds on your agent-loop knowledge and covers:\n- **The context window:** the model sees only what your program puts in it, and keeps nothing between calls.\n- **Between steps:** every step resends the whole history, so a long tool result is billed again on each later call. There is a worked token-cost example using invented numbers, plus a faded practice task.\n- **When the window fills:** context rot, and ways to trim (summarise, clear old results, notes, sub-agents).\n- **Between sessions:** saved notes and records that the program loads at sign-in, like a student's training status.\n- **Retrieval:** searching the manuals and adding only the best few chunks, with each chunk labelled by machine and section.\n\nThe win is that you can say where each piece of the makerspace assistant's information lives and why. The lesson includes practice checks with instant feedback, three figures and a \"where does it live\" table.\n\n**Quiz:** quiz 0002 (5 items) and its key are ready. Ask me for it whenever you want to check what stuck. Ask me anything about the lesson too.\n\n**Files and sources:**\n- `RESOURCES.md` now lists the Anthropic and Claude docs sources I read.\n- `NOTES.md` is updated.\n- I did not write a cheat sheet for this lesson.\n- Quiz 0001 is still ungraded; I can grade it next if you like.\n\n**Question for you:** do you want a cheat sheet that puts the \"where does it live\" table on one page?",
+  "ttft_ms": 2399,
+  "type": "result",
+  "duration_ms": 147171,
+  "uuid": "b626df3d-2517-42bc-998c-47816c397502",
+  "ttft_stream_ms": 1956,
+  "time_to_request_ms": 1331,
+  "first_content_frame_ms": 1957,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 20801,
+      "cacheReadInputTokens": 297933,
+      "cacheCreationInputTokens": 63428,
+      "webSearchRequests": 0,
+      "costUSD": 0.4915473000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1846,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 63428,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 41686,
+      "outputTokens": 3442,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 3,
+      "costUSD": 0.0358896,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1162,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

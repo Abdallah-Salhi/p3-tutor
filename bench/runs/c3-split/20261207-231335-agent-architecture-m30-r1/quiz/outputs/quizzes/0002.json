@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In this quiz, \"control flow\" means the decision about which step runs next. A \"workflow\" is a system where the program's code owns the control flow; an \"agent\" is a system where the model owns it. Assistant A: for every request, the program runs check_calendar, then search_manuals, then calls the model once to write the reply from both results. Assistant B: the model is given the same two tools; the program runs whichever tool the model requests, sends the result back, and repeats until the model writes an answer. Which classification is right?",
+      "options": [
+        {"id": "a", "text": "Both are workflows, because in both the program's code runs every tool"},
+        {"id": "b", "text": "A is a workflow and B is an agent, because of who decides the next step"},
+        {"id": "c", "text": "Both are agents, because in both a model is called to write an answer"},
+        {"id": "d", "text": "A is an agent and B is a workflow, because A calls the model last"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student writes, \"Book the 3D printer for Tuesday at 2 pm.\" The system calls the model once to pull the machine, date and time out of the message. Its code then checks the calendar, then books the slot if it is free, or returns a fixed \"not free\" message if not. Using the definitions of workflow and agent from question 1, how should this system be classified?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model decides whether the slot is free"},
+        {"id": "b", "text": "An agent, because the model reads the message and so steers each step"},
+        {"id": "c", "text": "A workflow, because the code decides each step and the model only fills in fields"},
+        {"id": "d", "text": "An agent, because booking is a real-world action that the model must have chosen"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The sponsor gave a small model budget, and the team's priority is the lowest cost per request and the most predictable behavior. Assume each option describes a kind of request the assistant must handle correctly. Which kind is the best candidate for a fixed workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "Helping a student whose problem might need the manuals, the calendar or training records, depending on what turns up"},
+        {"id": "b", "text": "Diagnosing a machine fault, where each answer from the student decides which question or manual page comes next"},
+        {"id": "c", "text": "Answering a question about one machine: look up its manual, then write the answer from the pages found, every time"},
+        {"id": "d", "text": "Planning a multi-week project across machines, with limits that change as the student's plans change"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The assistant has two parts. Part 1 is booking: every request is a machine, a date and a time, and the same checks and the same booking action are done for each. Part 2 is open questions: students ask anything, and which manuals or tools a question needs depends on what it says. The goal is the lowest cost per request, where a request counts as handled only if it gets a correct answer. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow for Part 1 and an agent for Part 2"},
+        {"id": "b", "text": "An agent for both parts, so one design covers everything"},
+        {"id": "c", "text": "A fixed workflow for both parts, so cost is as low as possible"},
+        {"id": "d", "text": "An agent for Part 1 and a fixed workflow for Part 2"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A student asks only, \"Is the laser cutter free tomorrow at 3 pm?\" An agent handles it by calling the model, which requests check_calendar, then calling the model again, which writes the answer: 2 model calls. A fixed workflow handles every request by having its code run check_calendar, search_manuals and check_training_record in that order, then calling the model once to write the answer from the three results. Count only model calls, not tool runs, and assume the model is called at no other point. How many fewer model calls does the workflow make than the agent on this request?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Using the definitions from question 1: a system's code always runs search_manuals first. The program then gives the results to the model, which replies with either a tool request or a final answer; the program runs any tool requested and calls the model again, repeating until the model gives a final answer. For the decision of what runs after search_manuals, who owns the control flow: the model or the program's code? Answer in a few words."
+    }
+  ]
+}

@@ -111,18 +111,22 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
 
 1. **Pin down the lesson:** the objective and its id, the requested length in minutes, where the learner starts, and the one tangible win they will walk away with.
    When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes, declare it in `p3-minutes`, and say in your message that the learner can ask for a shorter or longer lesson.
-2. **Find the knowledge:** search the web for high-trust sources on exactly this objective, read the best two or three, and choose the single best one as the lesson's primary source.
-   Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
-3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
-4. **Write the lesson** to `lessons/NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
-5. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
-6. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
-7. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
+2. **Plan:** start the `lesson-planner` subagent with a task message that names the objective and its id, the requested minutes and the learner files, and wait for its report before going on; it finds the sources, adds them to `RESOURCES.md` and writes `drafts/plan.md` with the win, the sections and a word budget for each, adding up to about 170 words of visible text per requested minute (about 5,100 for 30 minutes).
+   Read the plan once and fix it yourself only if its budgets do not add up.
+3. **Write the draft:** start the `lesson-writer` subagent with a task message that names `drafts/plan.md`, the draft's file name `drafts/NNNN-<slug>.html` and the learner files, and wait for its report before going on; it writes the whole draft to the plan's budgets.
+   Do not write the lesson yourself, and do not rewrite it in this conversation: you fix only what the length check or the reviewer finds.
+4. **Check the length:** you have no shell to count words, so read the draft back, estimate the visible words of each section (about 12 words a line of prose, counting practice and captions, not tags, styles or scripts), and compare each section with its budget.
+   Where a section falls short, add worked examples, practice or misconception text, never filler, and stop when the total is within 10% of the plan.
+5. **Review loop:** at most one pass. Start the `lesson-reviewer` subagent with a task message that names the draft, the objective, the requested minutes and the learner files, and wait for its report before going on; fix every finding you agree with, once.
+   Then write the final lesson to `lessons/NNNN-<slug>.html` exactly once, and write `review-records/NNNN-lesson.md`: what the reviewer flagged and what you changed, in a few lines.
+6. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
+7. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
+8. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
    Never put a quiz answer in the message.
 
 ## Quiz
 
-Read `references/QUIZZES.md`, the lessons on the objective, and the earlier quizzes, keys and grades.
+Read `references/QUIZZES.md`, the lessons on the objective, and the earlier quizzes and grades; never read a file in `keys/`, which is closed to this conversation.
 
 1. Pin down the objective, its id and the number of items asked for.
 2. Find the objective's core in its lessons or, when there are none, in a high-trust source you search for and read.
@@ -134,10 +138,10 @@ When the learner wants to take a quiz in the chat, show its title, stems and opt
 
 ## Grade
 
-Read `references/GRADING.md`, the quiz, its key, the submission, and the lesson the quiz is on if there is one.
+Read `references/GRADING.md`, the quiz, the submission, and the lesson the quiz is on if there is one; never read the key, which only the `grader` subagent may read.
 
-1. Grade every item: a verdict, the misconception if the response shows one, and feedback written for this learner.
-2. Write `grades/NNNN-sN.json` exactly as `FORMATS.md` shows.
+1. Start the `grader` subagent with a task message naming the quiz, `keys/NNNN.json`, the submission and the draft path `drafts/NNNN-sN.json`, and wait for its report.
+2. Write `grades/NNNN-sN.json` from the draft exactly as `FORMATS.md` shows.
 3. Write a learning record for what the grades show, an understanding or a misconception to work on, in the format in `references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md`.
 4. Finish with the summary and the one next step.
 

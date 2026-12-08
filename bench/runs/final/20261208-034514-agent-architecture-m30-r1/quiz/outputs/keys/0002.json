@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The dividing line is who owns the control flow: in a workflow the code fixes the next step, in an agent the model chooses it. Workflows can use models and tools and can make several model calls, so a, c and d are not the difference."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The model requests each next tool and decides when to answer, so it owns the control flow, even though the program carries out each tool run. Picking a (the program runs the tools) confuses running an action with choosing it."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "When the steps are known and never vary, code can run them in order with no model calls spent choosing, which keeps cost low and behavior predictable. An agent's flexibility (b, d) is not needed here and would hurt predictability, and its extra model calls cost more, not the same (c)."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "When the right next check depends on earlier results and no one order works, the model has to choose the path, which is what an agent does. Options a, b and d fix the path or skip the tools, so they cannot adapt to what the tools return."
+    },
+    {
+      "id": "q5",
+      "answer": "code",
+      "accepted": ["the code", "program", "the program", "code."],
+      "rationale": "The model only supplies a label; the code maps it to a fixed procedure and runs it, so the code owns the control flow. This is a workflow. A model call inside a system does not make it an agent."
+    },
+    {
+      "id": "q6",
+      "answer": 3,
+      "tolerance": 0,
+      "rationale": "The agent needs one model call per tool request (4) plus one for the final reply, so 5 calls, against 2 for the workflow: 3 more. A wrong answer of 4 forgets the final reply; 5 forgets to subtract the workflow's calls. Each of these extra calls is a cost when the steps were known in advance."
+    }
+  ]
+}

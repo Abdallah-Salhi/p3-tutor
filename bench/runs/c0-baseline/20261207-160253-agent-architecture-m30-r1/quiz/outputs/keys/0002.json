@@ -1,0 +1,46 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The dividing line is who owns the control flow: in a workflow, predefined code decides the sequence of steps; in an agent, the model decides its next step and tool use. The number of model calls (a), whether a model is used at all (b) and human approval (d) do not separate the two."
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "This is a routing workflow: the model makes a choice, but every path it can take was written in code beforehand. The model picks a branch; it does not decide its own steps. Making several model calls (c) or having the model make a choice (b) does not make a system an agent, and the model's label does change what the program does next (d), so that reason is false."
+    },
+    {
+      "id": "q3",
+      "answer": "The steps cannot be known in advance, so the model has to decide what to do next from what each result shows, which a fixed code path cannot do.",
+      "accepted": [
+        "The number and order of steps is unpredictable, so the model must choose its own next step",
+        "Because the steps are open-ended and can't be written in advance, the model needs to direct the process itself",
+        "The path depends on what it finds along the way, so the model has to decide the next step"
+      ],
+      "rationale": "An agent fits open-ended problems where the steps cannot be predicted or hard-coded, because the model must choose each next step based on what comes back. A weaker answer such as 'it is a harder question' gives no reason tied to who owns the control flow."
+    },
+    {
+      "id": "q4",
+      "answer": 400,
+      "tolerance": 0,
+      "rationale": "The agent makes 7 x 100 = 700 calls and the workflow 3 x 100 = 300 calls, so the agent makes 700 - 300 = 400 more. An answer of 4 is the per-request difference, not the difference over 100 requests."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Sending the same checklist after every booking has known steps and the same outcome each time, so a fixed workflow does it cheaply and predictably. The other three tasks are open-ended, with a number of steps that depends on what is found along the way, which suits an agent."
+    },
+    {
+      "id": "q6",
+      "answer": "The steps are known in advance and always the same, so code can run them in order with fewer model calls, which is cheaper, faster and more predictable.",
+      "accepted": [
+        "The steps are fixed and known ahead of time, so there is no need for the model to decide them, and a workflow is cheaper and more reliable",
+        "Because the sequence never changes, code can run it directly, which costs less and is easier to test than an agent",
+        "The task is predictable, so a workflow gives lower cost and more consistent results"
+      ],
+      "rationale": "When the steps are predictable, a fixed workflow keeps the control flow in code, so it uses fewer model calls and behaves the same each time, with no need for the model to choose steps. Answers that mention only cost or only predictability are still correct; an answer that says an agent could not do the task is wrong, since it could, at higher cost and with less predictability."
+    }
+  ]
+}

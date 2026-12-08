@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between calls, so the program resends the instructions on every call: 5 x 8,000 = 40,000 tokens. Answers a and d treat the window as a memory that loads once; b imagines the calls dividing the text."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Only the program controls what is sent. A one-line note keeps the needed fact and removes 5,000 tokens from each of the 10 later calls. Keeping the list (a) pays for it on every call, the model cannot erase text itself (c), and position does not change the price (d)."
+    },
+    {
+      "id": "q3",
+      "answer": "chunks",
+      "accepted": ["chunk", "the chunks", "text chunks", "document chunks", "passages"],
+      "rationale": "The manual is split into chunks, ideally cut at headings so each makes sense alone, and each chunk is indexed for search."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Retrieved pages are in the context for that request only; nothing is learned and nothing carries into the next session unless it is saved. Without the page the model may answer from guesswork (c). It does not learn the page (a), keep it in the window (b), or refuse everything (d)."
+    },
+    {
+      "id": "q5",
+      "answer": "the note can be stale: the permission may have expired since it was saved, and the record is the source of truth",
+      "accepted": ["the note may be out of date", "the permission may have expired", "notes go stale", "the record is the source of truth", "the note could be outdated", "the training may have expired since the note was saved"],
+      "rationale": "A saved note is true as of the day it was written, while a permission can expire; the makerspace's record is the source of truth and a live check keeps a safety rule intact."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes a system an agent is the loop: the model picks an action, the program runs it, and the result comes back for the next step. A longer prompt or a bigger model only changes what a single call can do, not the structure around it."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model's output is only a request that names check_calendar and gives the machine and date as arguments. The program around it does the actual calling and sends the result back."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "A step limit that stops the loop and reports back is the right safeguard (option b). You picked 'left to run longer, it will eventually fix the bug', which assumes an agent needs no stopping condition because it will get there on its own. That is tempting because the agent keeps trying, but after 40 identical edits and identical failures, step 41 will be the same. More steps add nothing new, so the program needs a limit that stops the loop and hands the problem to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right: three tool requests plus the final answer. Your reason has a wrong belief in it, though: \"The model can only run one tool itself each time it's called, so it runs check_calendar...\". The model never runs tools. Each call ends with a request, the program runs the tool, and the result goes into the next call. So the count is 4 because the model gets four inputs: the question and three tool results."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. You covered both parts: the result goes back in as the model's next input, and the model uses it to decide what to do next. Your group-chat comparison fits, because the model only ever sees what is put in front of it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You said \"By the name\", and the name does help: check_calendar suggests calendars. But the model relies on the whole tool description the program gives it: the name, what the tool does, and the parameters it takes. A name alone can mislead. A tool named run_job could start a laser-cutter job or a print job, and only its description says which. Add that the model picks the tool whose description fits the request."
+    }
+  ],
+  "summary": "You have the agent loop down: you identified it, you know the model only outputs a request, and you can explain why the result is fed back to the model. Two things to fix. In q4 you said the model runs the tools (M4), but the program runs them. In q3 you assumed an agent needs no stopping condition (M6), but a stuck loop only ends if the program ends it. q6 was partial because you named only the tool's name, not its description. Next, redraw the q4 makerspace question as a trace and mark each step as model output or program action, then add where a step limit would cut in. After that, write a tool description for check_calendar with its name, purpose and parameters."
+}

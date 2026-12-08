@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. What makes it an agent is the structure: the model picks an action, the program runs it, and the result comes back for the next step. A longer prompt or a bigger model only changes what a single call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The model writes something like check_calendar(laser cutter, tomorrow), which is option c, and only the program touches the booking system. You chose a, which assumes the model reaches out and reads the calendar itself. That is tempting because the final answer does contain calendar data, but the model only produces text; the program runs the tool and passes the entries back."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The agent repeats the same failing step, so more time or more context adds nothing; a step limit ends the loop and hands the problem back to a person. Every agent program needs a stopping condition besides 'the model says it is done'."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, not 1. Each model call ends with one tool request or the final answer, so three tool requests plus the final answer is four calls. Your words 'it runs the 3 tools itself' are the slip. From outside it looks like one question and one answer, which makes one call feel natural, but the program runs each tool between calls and feeds the result back as new input."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the what: the program sends the result back to the model. The why is missing: the model needs the result in its next input so it can decide its next step or write the final answer. Add that reason, and say the program calls the model again with the result."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is right: the program sends the model a list of tools with names and short descriptions, and the model picks the one that fits. The slip is 'it also remembers on its own which tool it picked ... in earlier sessions'. Chatbots feel like they remember because the app resends past messages, but the model only sees the text in its current input. For example, the program would have to save 'Riley: training done' and paste it into the next input."
+    }
+  ],
+  "summary": "You have the loop and the stopping condition down (q1, q3), and you know the model picks tools from their descriptions (q6, first half). Two things to fix, both about what the model actually sees: the model only writes a request while the program runs the tool and calls the model again (q2, q4, and the missing why in q5), and the model remembers nothing between sessions unless the program puts it back in the input (q6). Next step: redraw the trace for 'Is the laser cutter free tomorrow at 3 pm, and do I need training?' as two columns, 'model writes' and 'program does', and write down what the model sees in its input at each of the 4 calls."
+}

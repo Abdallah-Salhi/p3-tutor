@@ -1,0 +1,65 @@
+{
+  "id": "soccer",
+  "title": "Soccer formations and pressing",
+  "learner_summary": "Alex has played soccer since age three and watches it all the time, so the rules and how a match is played are familiar. Alex has not studied tactics: how teams are set up and how they defend as a unit are new, and so is the history behind teams like FC Barcelona.",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Read a formation such as 4-3-3 and say how many players it puts in defense, midfield and attack."
+    },
+    {
+      "id": "O2",
+      "text": "Explain what pressing is in soccer, and tell a high press from a low block."
+    },
+    {
+      "id": "O3",
+      "text": "Explain how a counterattack differs from building an attack through patient passing and possession."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "Pressing is a team defending by closing down the opponent with the ball and the nearby passing options, as a coordinated group, to win the ball back or force a mistake."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "A high press tries to win the ball far up the pitch, in the opponent's half and close to their goal."
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "A low block defends deep, close to its own goal, with compact lines that leave little space between and behind them."
+    },
+    {
+      "id": "F2.4",
+      "objective": "O2",
+      "text": "Pep Guardiola's FC Barcelona teams, from 2008 to 2012, were known for trying to win the ball back right after losing it."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "The first number in a formation such as 4-3-3 counts the forwards.",
+      "correction": "Formations are read from the back: the first number counts the defenders, then the midfielders, then the forwards."
+    },
+    {
+      "id": "M2",
+      "text": "The numbers in a formation add up to 11, because they include the goalkeeper.",
+      "correction": "The goalkeeper is left out, so the numbers add up to 10, the outfield players."
+    },
+    {
+      "id": "M3",
+      "text": "Pressing just means tackling harder or playing more aggressively.",
+      "correction": "Pressing is organized: players close down space and passing options together, so the opponent makes a mistake, and it works through positioning and timing as much as tackling."
+    }
+  ]
+}

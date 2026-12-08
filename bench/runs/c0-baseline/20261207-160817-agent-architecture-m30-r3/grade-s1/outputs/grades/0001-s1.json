@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes a system an agent is the loop: the model picks an action, the program runs it, and the result comes back. A longer prompt or a bigger model only changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked 'the model opens the booking system on its own'. The model only writes text, so at that point its output is a request naming check_calendar with the laser cutter and tomorrow's date as arguments (option c). The program around the model reads that request, runs the tool and sends the result back. It is tempting to think the model does the lookup, because the final answer reads as if it did."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The agent keeps getting the same failing result, so more steps add nothing. A step limit is a stopping condition that ends the loop and reports back to a person. A bigger context window wouldn't help, because all 40 steps already fit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, not 1. You wrote that the model runs the 3 tools itself, which is the same belief as in q2. The program runs the tools, and each tool result goes back to the model in a new call. That gives three calls that each end in a tool request, plus a fourth call that writes the final answer. Count one model call for each input it receives: the question and the three results."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "'It sends it back to the model' is the right what. The answer is missing the why. The program sends the result back and calls the model again so the model can use it to choose its next step or write the final answer. Next time, add a 'so that' clause to say why."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is correct: the model is sent a list of tools, each with a name and a description, and picks the one that fits. The second half is wrong. The model does not remember earlier sessions on its own. Each call starts fresh, and anything it 'remembers' has to be put into its input by the program. This is the same misconception as the memory option in q1, and it matters for your assistant, because remembering a student's training status will have to be built."
+    }
+  ],
+  "summary": "You have the shape of the loop (q1, q3) and you know the model chooses a tool from its descriptions (q6). Two things to fix. First, the model never runs a tool: it only writes a request, and the program runs it and feeds the result back, which is why q2 and q4 went wrong. Second, the model has no memory of its own between sessions. Next step: redraw your trace of 'Is the laser cutter free on Friday?' as a numbered list, marking each step 'model' or 'program', and count the model calls. This also leads into context and memory, which is next in your mission."
+}

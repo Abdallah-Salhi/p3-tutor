@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace script always does the same three things in the same order: it searches the manuals for the student's question, makes one model call to write an answer from the passages found, and prints the answer. Which description fits?",
+      "options": [
+        {"id": "a", "text": "A workflow: the code fixes the order of steps"},
+        {"id": "b", "text": "An agent: the program makes a model call"},
+        {"id": "c", "text": "An agent: the program uses a search tool"},
+        {"id": "d", "text": "A workflow: the model chooses the order here"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A program gives the model three tools (search_manual, check_calendar, book_slot) and repeatedly calls it, running whichever tool the model requests, until the model writes a final answer. Who owns the control flow, meaning the choice of which step happens next?",
+      "options": [
+        {"id": "a", "text": "The programmer, who wrote the order of calls in advance"},
+        {"id": "b", "text": "The student, who picks each tool during the chat"},
+        {"id": "c", "text": "The model, which picks the next step from results so far"},
+        {"id": "d", "text": "The tools, which trigger one another in a set sequence"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these makerspace tasks is the best fit for a fixed workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "Working out why a student's print keeps failing, where each check depends on the last"},
+        {"id": "b", "text": "Handling an approved booking: confirm the slot is free, reserve it, email the confirmation"},
+        {"id": "c", "text": "Answering vague questions that might need several manuals, or none of them"},
+        {"id": "d", "text": "Planning a project that uses several machines under changing deadlines"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A fixed workflow makes exactly 2 model calls per request. An agent doing the same job averages 6 model calls per request. Assume every model call costs $0.002. How many more dollars does the agent cost than the workflow over 1,000 requests?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Besides lower cost, name one other benefit of a fixed workflow over an agent for a task whose steps are always the same. Answer with a word or a short phrase."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Booking a machine always follows the same steps, but manual questions vary widely and cannot be planned in advance. The team has a small model budget. Which design is best argued?",
+      "options": [
+        {"id": "a", "text": "One agent with every tool, for both booking and manual questions"},
+        {"id": "b", "text": "One fixed workflow for both booking and manual questions"},
+        {"id": "c", "text": "An agent for the booking steps, a fixed workflow for manual questions"},
+        {"id": "d", "text": "A fixed workflow for the booking steps, an agent for manual questions"}
+      ]
+    }
+  ]
+}

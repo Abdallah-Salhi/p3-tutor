@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: an agent is a loop where the model picks an action, the program runs it, and the result comes back. A longer prompt or a bigger model only changes what a single call can do; the loop is what changes the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The model outputs a request naming check_calendar, with the laser cutter and tomorrow's date as arguments (option c). You picked a, that the model reads the calendar by opening the booking system itself. That is tempting because the answer seems to appear out of nowhere, but a model only writes text; the program around it runs check_calendar and sends the entries back."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The agent is repeating itself on the same failure, so more steps or more context add nothing; a step limit ends the loop and hands the problem back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4: the model is called once per input it receives, which is the question plus three tool results, and each call ends with one tool request or the final answer. Your words \"it runs the 3 tools itself\" and \"gets the question once\" are the slip: the program runs the tools, and each result starts a new model call. Redraw the trace as model, program, model, program, model, program, model."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "\"It sends it back to the model\" is the right what. The answer is missing the why: the program calls the model again with the result in its input so the model can decide its next step or write the final answer. Without that, the model never sees what the tool found."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the model is sent a list of tools, each with a name and a description, and picks the one that fits the request. Your second sentence is wrong: the model does not remember tool choices from earlier sessions. Each call starts with only the text it is given, and memory between sessions has to be built into the program. That claim is what turns a correct answer into a partial one."
+    }
+  ],
+  "summary": "You have the shape of the agent loop (q1), the idea of a stopping condition (q3), and you know the model chooses tools from descriptions (q6). The one thing to fix is who does what: the model only writes a request, and the program runs the tool and calls the model again, so a request with three tools is four separate model calls. Next, redraw the laser-cutter trace from q4 from memory, marking which steps are the model and which are the program, then retake the quiz."
+}

@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In this question, \"control flow\" means which step runs next and when the run ends. Which statement correctly separates a workflow from an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow uses no model at all, while an agent calls a model at least once"},
+        {"id": "b", "text": "A workflow's code decides the next step, while an agent's model decides the next step"},
+        {"id": "c", "text": "A workflow can use tools like a calendar, while an agent answers with no tools"},
+        {"id": "d", "text": "A workflow makes one model call per request, while an agent makes several calls"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which makerspace design leaves the control flow with the model, meaning the model chooses each next step and when the run ends?",
+      "options": [
+        {"id": "a", "text": "Code always runs search_manuals first, then one model call writes the answer"},
+        {"id": "b", "text": "Code always runs check_training_record, then check_calendar, then a model drafts a reminder"},
+        {"id": "c", "text": "Code splits each question into three fixed parts, a model answers each, and code joins them"},
+        {"id": "d", "text": "The model is given three tools and picks tool calls one at a time until it writes the answer"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Booking a slot always takes the same four steps in the same order: check the training record, check the calendar, write the booking, send the confirmation. The sponsor's budget is small and the team wants predictable behavior. On those two criteria, which choice is best for this part of the assistant?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because the steps and their order are known ahead of time"},
+        {"id": "b", "text": "An agent, because only a model choosing steps can call several different tools"},
+        {"id": "c", "text": "An agent, because a model choosing its own steps always makes fewer mistakes"},
+        {"id": "d", "text": "A fixed workflow, because a workflow can never include a call to a language model"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Students sometimes report vague problems such as \"my print keeps failing\". Which tool to try next depends on what each earlier tool returned, so the steps cannot be listed ahead of time. Ignoring cost, which design fits this part of the assistant best?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because every vague report can get the same steps in order"},
+        {"id": "b", "text": "A fixed workflow, because a workflow always gives better answers than an agent"},
+        {"id": "c", "text": "An agent, because the model can choose each next step from the earlier results"},
+        {"id": "d", "text": "An agent, because an agent needs no tools to look up the machine details"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A design calls the model once to label each question \"booking\" or \"manual\", and then the code runs a fixed procedure for that label. Assume the model only picks the label and never chooses any later step. Is this a workflow or an agent? Answer with one word."
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Assume a task's steps are known in advance and are the same every time. In one sentence, why does a fixed workflow usually cost less per request than an agent doing the same task?"
+    }
+  ]
+}

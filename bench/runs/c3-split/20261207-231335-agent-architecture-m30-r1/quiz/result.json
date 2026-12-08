@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 125813,
+  "stop_reason": "end_turn",
+  "session_id": "035272f7-b37b-4c29-97f3-fce07ebb5cfd",
+  "total_cost_usd": 0.37791060000000004,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 7640,
+    "cache_read_input_tokens": 94321,
+    "output_tokens": 5214,
+    "output_tokens_details": {
+      "thinking_tokens": 1371
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7640,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 352,
+        "cache_read_input_tokens": 48389,
+        "cache_creation_input_tokens": 5183,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5183
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 16148,
+      "cacheReadInputTokens": 250041,
+      "cacheCreationInputTokens": 51018,
+      "webSearchRequests": 0,
+      "costUSD": 0.37791060000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5647,
+      "cacheCreationEphemeral5mInputTokens": 8457,
+      "cacheCreationEphemeral1hInputTokens": 42561,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxdw14ki-3ec934f6"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 on O4 is ready, with its key in `keys/0002.json` and the review notes in `review-records/0002-quiz.md`.\n\n- **Items:** There are six: four multiple-choice, one numeric and one short answer. They use the makerspace assistant and cover both halves of the objective. Three items classify who owns the control flow, and three decide when a fixed workflow is the better choice.\n- **Ahead of the lessons:** There is no lesson on O4 yet, so I wrote the quiz from the objective's wording.\n- **Rewrites:** I rewrote all six items after the second-reader check and the reviewer's report. Those fixes removed answer-giving phrases, defined \"workflow\" and \"agent\" in q1, stated the criterion and scope in each stem, and gave each distractor a distinct misconception.\n- **New misconception ids:** I added M7, M8 and M9 to the key, because the workspace had no ids for these misconceptions.\n- **Not added:** I did not add a separate item on a hybrid design. q6 covers the one borderline case.",
+  "ttft_ms": 12656,
+  "type": "result",
+  "duration_ms": 37012,
+  "uuid": "80a99261-f057-40ac-9174-4c840152438a",
+  "ttft_stream_ms": 1031,
+  "time_to_request_ms": 24,
+  "first_content_frame_ms": 1032,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

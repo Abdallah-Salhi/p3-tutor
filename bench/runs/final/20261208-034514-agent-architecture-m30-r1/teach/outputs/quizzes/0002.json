@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student's run has three model calls. Call 1 reads 1,000 tokens. Call 2 reads those 1,000 plus 500 new tokens. Call 3 reads everything from call 2 plus 500 more. How many input tokens are billed across the three calls?",
+      "options": [
+        {"id": "a", "text": "2,000 tokens, the size of the final request"},
+        {"id": "b", "text": "3,000 tokens, three times the first request"},
+        {"id": "c", "text": "4,500 tokens, the three requests added up"},
+        {"id": "d", "text": "5,000 tokens, the requests plus extra output"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant's system prompt says it must never book the band saw for an untrained student. In a later call within the same run, the program sends only the new messages and leaves the system prompt out, because the model already read it. What most likely happens?",
+      "options": [
+        {"id": "a", "text": "The model follows the rule, since it remembers the prompt"},
+        {"id": "b", "text": "The model has no sight of the rule, so it may break it"},
+        {"id": "c", "text": "The model asks the program to send the prompt again"},
+        {"id": "d", "text": "The model follows the rule, since training included it"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student types 'error E-47' into the assistant, and the manual's matching chunk contains exactly that code but few words of the student's phrasing. Name the kind of search that is best at catching an exact code like this."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The team wants the assistant to greet returning students by name and to know which machines they are signed off on. Where should that information live between visits?",
+      "options": [
+        {"id": "a", "text": "In the model, which learns each student during chats"},
+        {"id": "b", "text": "In a file the program saves, then loads at session start"},
+        {"id": "c", "text": "In the context window, which stays open between visits"},
+        {"id": "d", "text": "In the manual chunks, which are searched at each visit"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one sentence, explain why moving the assistant to a model with a window twice as large does not fix a long run whose answers are getting worse and whose cost per call keeps rising."
+    }
+  ]
+}

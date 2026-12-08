@@ -1,0 +1,73 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Here, \"control flow\" means which step runs next. A makerspace program takes the student's question, runs search_manuals on it, makes one model call whose only output is the answer text written from the pages found, and returns that text. Who owns the control flow, and what is this program?",
+      "options": [
+        {"id": "a", "text": "The model owns it, so this is an agent, because a model writes the answer"},
+        {"id": "b", "text": "The code owns it, so this is an agent, because it calls a model at all"},
+        {"id": "c", "text": "The code owns it, so this is a workflow, because it decides each next step"},
+        {"id": "d", "text": "The model owns it, so this is a workflow, because it reads the pages found"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace program gives a model three tools (check_calendar, search_manuals, book_slot) and repeats this until the model replies without requesting a tool: call the model, run the tool it requests, add the result to the context. Here \"control flow\" means which tool runs next. Which statement is correct?",
+      "options": [
+        {"id": "a", "text": "The model chooses each next tool, so the order is not set in advance"},
+        {"id": "b", "text": "The code executes each tool, so the code decides which tool comes next"},
+        {"id": "c", "text": "The tool descriptions list the tools in sequence, so each request follows it"},
+        {"id": "d", "text": "The loop tries each tool once in turn, so each request uses one set order"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Complete the sentence with one word: for a fixed workflow to be a better choice than an agent, the task's steps and their order must be ____ before the request arrives."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The assistant has two parts. Part 1 sends each student with a booking tomorrow a reminder: the same steps run every night. Part 2 diagnoses a machine problem from a student's description: which manuals to search, and how many times, depends on what each search finds. The team's budget is small and it wants predictable behavior wherever the task allows. Which assignment is best for that goal?",
+      "options": [
+        {"id": "a", "text": "Both parts as fixed workflows, because a fixed workflow always costs less"},
+        {"id": "b", "text": "Both parts as agents, because an agent handles every kind of request"},
+        {"id": "c", "text": "Part 1 as an agent and part 2 as a fixed workflow, because reminders need choices"},
+        {"id": "d", "text": "Part 1 as a fixed workflow and part 2 as an agent, because only part 2's steps vary"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Assume the team's priority is correct answers, not low cost or predictable behavior. Student requests are sometimes answered by one manual lookup, sometimes need several lookups across manuals, and sometimes need a calendar check first. Which design fits, and why?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because code can run the same lookups for every request"},
+        {"id": "b", "text": "An agent, because the model can choose the lookups each request needs"},
+        {"id": "c", "text": "A fixed workflow, because it makes fewer model calls than an agent does"},
+        {"id": "d", "text": "An agent, because the code decides which lookup runs at each step"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Booking a slot always takes the same three steps: check the calendar, book if free, email the student. A teammate proposes turning it into an agent \"for flexibility\", though this task never varies. The team's budget is small and it wants predictable behavior. Which reply is best for that goal?",
+      "options": [
+        {"id": "a", "text": "Switch, because an agent can never skip a step, so it is more predictable"},
+        {"id": "b", "text": "Switch, because an agent costs less per request when the steps are the same"},
+        {"id": "c", "text": "Keep the workflow, because a fixed sequence cannot include any model call"},
+        {"id": "d", "text": "Keep the workflow, because an agent adds model calls and variation this task does not need"}
+      ]
+    }
+  ]
+}

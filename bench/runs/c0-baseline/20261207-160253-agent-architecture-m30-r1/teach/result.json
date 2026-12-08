@@ -1,0 +1,152 @@
+{
+  "duration_api_ms": 156622,
+  "stop_reason": "end_turn",
+  "session_id": "29f7c4bd-9952-4c6d-8ad3-0c42a9dd8500",
+  "total_cost_usd": 0.5244113,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 62789,
+    "cache_read_input_tokens": 367475,
+    "output_tokens": 20062,
+    "output_tokens_details": {
+      "thinking_tokens": 674
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 62789,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 625,
+        "cache_read_input_tokens": 72080,
+        "cache_creation_input_tokens": 1720,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1720
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 20062,
+      "cacheReadInputTokens": 367475,
+      "cacheCreationInputTokens": 62789,
+      "webSearchRequests": 0,
+      "costUSD": 0.48855950000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 674,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 62789,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 41758,
+      "outputTokens": 3352,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 3,
+      "costUSD": 0.0358518,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1081,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 25,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 30-minute lesson on context and memory (O3) is written, along with a five-item quiz and its answer key. I haven't opened the lesson in a browser, run the quiz through a solver, or counted its words. I estimate it at about 3,300 words, inside the 2,700–6,750 range that fits 30 minutes.\n\n**Lesson:** `lessons/0001-context-and-memory-in-an-agent.html`\n\nIt starts with a warm-up recall on the agent loop, then covers:\n- **The context window:** what the context is, what a token is, why you pay for context on every call, and context rot.\n- **Between steps:** the model keeps nothing between calls, so the program resends the growing history each time.\n- **Between sessions:** nothing is kept unless your team builds it.\n- **Notes as memory:** a short Python example, using a student's training status.\n- **Retrieval as memory:** why a search can miss the right manual chunk, a fix, and when to skip retrieval entirely.\n\nEach section has a check with instant feedback, and the lesson ends with a worked example (instruction, manual, training status) and a faded \"your turn\" task. A figure and a misconception box sit alongside the sections where they apply.\n\n**Quiz:** `quizzes/0002.json`, with its key in `keys/0002.json`. I haven't put any answers in this message.\n\n**Sources:** `RESOURCES.md` now lists the three Anthropic sources the lesson cites. I only read search-result excerpts of them, not the full pages, and the lesson avoids quoting specific window sizes for that reason. `NOTES.md` is updated.\n\nI didn't write a cheat sheet this time. I can add one if you want it.\n\nAsk me anything about the lesson, and tell me when you want to take the quiz. Do you want a shorter or longer lesson next time? If you have a rough token count for your manuals, tell me; it decides whether retrieval is worth building.",
+  "ttft_ms": 5483,
+  "type": "result",
+  "duration_ms": 148054,
+  "uuid": "ab4cff21-7c04-48fa-92d0-780461acd986",
+  "ttft_stream_ms": 4958,
+  "time_to_request_ms": 4383,
+  "first_content_frame_ms": 4958,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 20062,
+      "cacheReadInputTokens": 367475,
+      "cacheCreationInputTokens": 62789,
+      "webSearchRequests": 0,
+      "costUSD": 0.48855950000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 674,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 62789,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 41758,
+      "outputTokens": 3352,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 3,
+      "costUSD": 0.0358518,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1081,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

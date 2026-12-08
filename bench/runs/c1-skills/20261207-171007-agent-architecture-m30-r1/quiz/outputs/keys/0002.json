@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The difference is who owns the control flow: in a workflow the program's code fixes which step runs next, in an agent the model chooses it. Workflows can use tools and models (a, d), and whether a person approves steps (b) is a separate matter."
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The code fixes the order of all three steps, so the code owns the control flow and this is a workflow. Calling a model (b), using tools (c) or letting the model's output fill in arguments (d) does not make it an agent, because the model picks no step."
+    },
+    {
+      "id": "q3",
+      "answer": "The steps are already known, so the code can run them directly and no model calls are spent deciding what to do next, which makes each request cheaper and more predictable.",
+      "accepted": [
+        "Because the order is known in advance, a workflow skips the model calls that an agent spends deciding the next step, so it costs less.",
+        "An agent pays for model calls to choose steps that never change; a workflow does not, so it is cheaper.",
+        "It is cheaper and more predictable because the code already knows the steps, so there is nothing for a model to decide."
+      ],
+      "rationale": "Full credit: the steps are fixed and known, so nothing needs deciding, and an agent would pay for model calls to choose them anyway (lower cost, and more predictable). Saying only 'it is cheaper' with no reason is partial. Saying a workflow is better because it is smarter or more accurate is wrong."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "When the needed steps differ per question and depend on earlier results, they cannot be written in advance, so the model should own the control flow: that is an agent. A workflow that runs every tool in a set order (a) runs steps that are not needed. A workflow is not always cheaper (c), and an agent still needs a stopping limit (d)."
+    },
+    {
+      "id": "q5",
+      "answer": "workflow",
+      "accepted": ["a workflow", "it is a workflow", "workflow."],
+      "rationale": "The model only classifies; the code runs a fixed procedure, so the code owns the control flow. Using a model inside a step does not make a system an agent. An answer of agent shows the idea that any use of a model makes a system an agent."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "The booking steps are the same every time, so fixed code can run them without paying a model to decide what comes next. The other three are open-ended: the steps depend on the question or the student's reply, which is where an agent's choices are worth their cost."
+    }
+  ]
+}

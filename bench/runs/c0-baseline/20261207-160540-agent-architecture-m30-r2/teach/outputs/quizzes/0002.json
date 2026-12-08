@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chats with your assistant, closes the browser, and opens a new chat the next day. The program saved nothing and resends nothing from the first chat. What does the model know about the first chat?",
+      "options": [
+        {"id": "a", "text": "Everything, because the model stores each conversation it has"},
+        {"id": "b", "text": "Only the summary it wrote at the end of that chat"},
+        {"id": "c", "text": "Nothing, because it sees only the text sent in this call"},
+        {"id": "d", "text": "The key facts, because training taught it about students"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant's average request has 10 steps, and a tool result of 5,000 tokens arrives at step 2 and stays in context. Roughly how many times is that result sent to the model as input?",
+      "options": [
+        {"id": "a", "text": "Once, when the tool first returns it"},
+        {"id": "b", "text": "Nine times, once on each later step after step 2"},
+        {"id": "c", "text": "Zero times, since the model stored it already"},
+        {"id": "d", "text": "Ten times, once for every step in the request"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate proposes dropping the saved student notes and instead choosing a model with a much larger context window, so it can \"remember\" students. What is the main flaw in this plan?",
+      "options": [
+        {"id": "a", "text": "Large windows cannot hold even a single manual page"},
+        {"id": "b", "text": "A window is emptied when a session ends and is never saved"},
+        {"id": "c", "text": "Large windows always make the model answer less politely"},
+        {"id": "d", "text": "Models with large windows cannot call any tools at all"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant must answer from 40 long manuals. In one or two sentences, explain how retrieval lets it do this without putting all 40 manuals in the context."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Tomorrow's laser-cutter availability, a student's completed training, and the nylon loading steps in a printer manual: name which one you would fetch live with a tool, and say why you would not save it as a note."
+    }
+  ]
+}

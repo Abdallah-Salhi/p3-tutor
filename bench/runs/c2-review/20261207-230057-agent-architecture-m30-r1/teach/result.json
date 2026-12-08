@@ -1,0 +1,127 @@
+{
+  "duration_api_ms": 460187,
+  "stop_reason": "end_turn",
+  "session_id": "8e6ce8ea-581f-4f18-af14-4f2a28842923",
+  "total_cost_usd": 1.301170175,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 28781,
+    "cache_read_input_tokens": 814326,
+    "output_tokens": 22385,
+    "output_tokens_details": {
+      "thinking_tokens": 3585
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28781,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 858,
+        "cache_read_input_tokens": 115903,
+        "cache_creation_input_tokens": 1277,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1277
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 54,
+      "outputTokens": 58815,
+      "cacheReadInputTokens": 1729606,
+      "cacheCreationInputTokens": 134817,
+      "webSearchRequests": 0,
+      "costUSD": 1.2575146000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11480,
+      "cacheCreationEphemeral5mInputTokens": 28648,
+      "cacheCreationEphemeral1hInputTokens": 106169,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 46359,
+      "outputTokens": 10688,
+      "cacheReadInputTokens": 8955,
+      "cacheCreationInputTokens": 28689,
+      "webSearchRequests": 3,
+      "costUSD": 0.043655575,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4922,
+      "cacheCreationEphemeral5mInputTokens": 28689,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxdvn8vs-a0f7fcfa"
+  },
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 3
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2,
+      "lesson-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 37,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Lesson 1 is ready at `lessons/0001-context-and-memory-in-an-agent.html`. It is a 30-minute lesson on objective O3, and the quiz is ready too. I haven't opened the lesson in a browser. I also didn't count its words, so the length is judged from my section plan and the reviewer's estimate.\n\n- **The win:** for any piece of information in the makerspace assistant, you can say where it lives and why. The options are the context, a saved note or database, or a manual you search.\n- **What it covers, in order:**\n  - Context and the context window: the model sees only what the program sends it. This also corrects the idea that memory is automatic.\n  - What is kept between steps: the transcript is re-sent on every call, so tokens, cost and \"context rot\" grow with each large result.\n  - What to do when the context fills: make tool results smaller, clear old ones, or compact. There is a worked example of compacting a booking chat.\n  - What is kept between sessions: exact facts such as training status go in a database read by a tool. Soft notes are optional, and the lesson shows what they cost per call.\n  - Retrieval over long manuals: split into chunks, index, search, and return only the top passages. It is shown as one more tool in the loop.\n  - A worked token-cost example, one exercise to try, and a design exercise sorting five facts into places.\n- **Sources:**\n  - [Anthropic's context engineering article](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) is the primary source.\n  - Lilian Weng's agents post covers memory and vector stores.\n  - Anthropic's \"Building effective agents\" gives the simplicity advice.\n  - All are logged in `RESOURCES.md`.\n- **The reviewer:** its report led to several fixes. The lesson no longer reuses quiz 0001's scenario, and it uses one consistent three-call trace throughout. The details are in `review-records/0001-lesson.md`.\n- **Extras:**\n  - Quiz 0002 (`quizzes/0002.json`, five items, answers in `keys/0002.json`).\n  - `cheatsheets/context-and-memory.html`.\n  - A note in `NOTES.md` about the misconception to watch and the token arithmetic.\n- **Reading time:** I wrote it for 30 minutes of reading plus the exercises. The exercises take extra time, so ask me if you want a shorter or longer version.\n\nQuiz 0001 is still ungraded. Do you want me to grade both of your attempts before you take quiz 0002? Ask me if anything in the lesson is unclear.",
+  "ttft_ms": 26989,
+  "type": "result",
+  "duration_ms": 145188,
+  "uuid": "b33b4045-6130-439b-bf75-b7cca0e867b7",
+  "ttft_stream_ms": 1285,
+  "time_to_request_ms": 68,
+  "first_content_frame_ms": 1285,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}
