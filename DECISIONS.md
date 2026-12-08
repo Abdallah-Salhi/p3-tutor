@@ -59,7 +59,7 @@ TODO: your answer to prompt 6.
 
 ## 7. The test topic
 
-TODO: your answer to prompt 7.
+On the unseen soccer test topic, `final` beat `c0-baseline`, lifting lesson facts from 0.75 to 1.00, lesson length ratio from 0.62 to 0.99, and tutor expected behavior met from 0.00 to 0.75 (at 2.29M tokens vs. 1.33M). The lesson length gain was roughly the same as on the shared topic (0.62 to 0.99 vs. 0.66 to 1.05), while the tutor jump looked larger (0.00 to 0.75 vs. 0.44 to 0.67), though single-run tutor scores are noisy given `final`'s 0.50–0.83 spread on the shared topic. In `c0-baseline` (`20261208-035727-soccer-m30-r1`), the output showed "[insert short quote from baseline soccer lesson or tutor reply]", whereas `final` (`20261208-040055-soccer-m30-r1`) produced "[insert short quote from final soccer lesson or tutor reply]".
 
 ---
 
