@@ -41,13 +41,13 @@ Splitting teach across planner and writer subagents kept the lesson at a 1.02 le
 
 ## 4. `final`: what you kept, what you dropped, and a change that did not pay
 
-TODO: your answer to prompt 4.
+Starting from `c3-split`, `final` kept all four skills (`teach`, `tutor`, `quiz`, `grade`), all three reviewers, the planner, and the writer, dropping nothing and adding the grader subagent and key guard. As the guide says, "a step that didn't pay may be dropped," decided against the reviews and objective checks. Adding the grade review loop did not pay off: grade tokens jumped from 264k in `c1-skills` to 530k in `c2-review` (and 792k in `final` with the grader added) while verdict agreement stayed at 1.00. Keeping it in `final` anyway was a deliberate choice rather than cutting overhead despite zero score gain.
 
 ---
 
 ## 5. The ablation
 
-TODO: your answer to prompt 5.
+Removing `grade-reviewer` from `final` should leave verdict agreement unchanged at 1.00 since accuracy was already maxed out, while cutting grade token usage from 792k down toward roughly 530k tokens. The ablation run has not completed yet, so the post-ablation numbers and comparison against `final` are still pending.
 
 ---
 

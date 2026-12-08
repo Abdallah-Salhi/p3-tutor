@@ -1,0 +1,128 @@
+{
+  "duration_api_ms": 532564,
+  "stop_reason": "end_turn",
+  "session_id": "d90cf981-f91d-43ea-86e1-345dc784c19b",
+  "total_cost_usd": 1.5862208,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 41408,
+    "cache_read_input_tokens": 359113,
+    "output_tokens": 14309,
+    "output_tokens_details": {
+      "thinking_tokens": 2106
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 41408,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 747,
+        "cache_read_input_tokens": 89411,
+        "cache_creation_input_tokens": 3453,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3453
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 60,
+      "outputTokens": 77874,
+      "cacheReadInputTokens": 945083,
+      "cacheCreationInputTokens": 224447,
+      "webSearchRequests": 0,
+      "costUSD": 1.5572653,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11643,
+      "cacheCreationEphemeral5mInputTokens": 142594,
+      "cacheCreationEphemeral1hInputTokens": 81853,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 59700,
+      "outputTokens": 5971,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.028955500000000006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1934,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxe6g2z4-ae376e0f"
+  },
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 3
+    },
+    "started_in_background": 3,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "lesson-planner": 1,
+      "lesson-writer": 1,
+      "lesson-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 32,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 30-minute lesson on O2 is written, with a short quiz that's ready when you want it. I didn't open the finished HTML in a browser. I judged its length (about 4,900 words) by reading it back, since I had no word counter. I also didn't open the source pages myself. The planner read the three FourFourTwo and Premier League pages. I took the lesson's facts from its notes, so they are only as good as that reading.\n\n**Lesson** (`lessons/0001-pressing-high-press-vs-low-block.html`)\n- It starts from a pitch situation, then names what pressing is: the whole team attacking to win the ball back and cutting passing lanes, not one player sprinting.\n- It then covers the high press and the low block, using Barcelona against Manchester United in 2009 and Inter against Barcelona in 2010.\n- It also covers triggers, traps and counter-pressing, and has four diagrams.\n- It ends with a worked example on telling the two shapes apart, practice with the steps faded, and a summary.\n- Every practice question gives feedback on each wrong answer, and the five common mix-ups are named and answered where they come up.\n\n**Quiz** (`quizzes/0002.json`, key in `keys/0002.json`): five items, mixing multiple choice and short answers, none repeating the lesson's practice.\n\nA reviewer flagged some problems in the first draft, and I fixed those before saving the lesson. The notes are in `review-records/0001-lesson.md`.\n\nTwo things for you:\n- The reviewer found that the draft's formation warm-up gave away answers from quiz 0001 (formations). Your answers on that quiz also suggest formation reading is still shaky. I replaced the warm-up with a predict-first question and noted it in `NOTES.md`. A short re-teach of formations may be worth doing before the next tactics lesson.\n- I didn't find a tactics community I trust, so none is listed. Want me to look for one?\n\nYou can ask me anything about the lesson, or tell me to give you the quiz here in the chat.",
+  "ttft_ms": 2121,
+  "type": "result",
+  "duration_ms": 109724,
+  "uuid": "f21dab42-64cc-447e-9b8b-b9cb554b1e1d",
+  "ttft_stream_ms": 1684,
+  "time_to_request_ms": 40,
+  "first_content_frame_ms": 1685,
+  "queued_turn_count": 0,
+  "result_index": 3,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

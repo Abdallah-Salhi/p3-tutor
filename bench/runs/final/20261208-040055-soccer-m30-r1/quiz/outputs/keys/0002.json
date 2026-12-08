@@ -1,0 +1,36 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Against a defense already in shape there is no open space, so the passing moves the ball and the defenders with it until a gap opens. Choosing d shows the counterattack's aim (few passes) mistaken for the build-up's."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "A counterattack goes quickly and directly into the space behind the opponents before they recover. Sideways passing, dribbling into a crowd and restarting slowly all give the opponents time to get back."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "A counterattack comes right after winning the ball and uses space behind a defense that is not yet organized. Options a, b and c are all patient possession against an organized defense."
+    },
+    {
+      "id": "q4",
+      "answer": "get back into their defensive shape",
+      "accepted": ["get organized", "reorganize", "reorganise", "regroup", "recover", "recover their shape", "get back into position", "get back behind the ball", "get back into shape", "get back", "get back into their shape", "get back into defensive shape", "organize", "organise", "get into their defensive shape", "recover their defensive shape"],
+      "rationale": "The counterattack exploits the moment after a turnover when the opponent's defenders are out of position; it tries to shoot before they get back into their shape."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "A counterattack usually needs only a short time with the ball, used in the window when the opponent is out of shape, so possession share does not count chances. Choosing d shows the belief that possession equals chances."
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "With most players forward, the space behind the ball is open and the opponent can counterattack into it before the team recovers. This is the trade-off of building patiently."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Pressing: high press and low block",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Which description fits pressing in soccer best?",
+      "options": [
+        {"id": "a", "text": "One forward sprinting alone at the ball carrier"},
+        {"id": "b", "text": "A team keeping the ball so rivals cannot attack"},
+        {"id": "c", "text": "Teammates closing the ball and blocking passing lanes"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A team plays a high press with its back line near the halfway line. What is the main risk of this approach?",
+      "options": [
+        {"id": "a", "text": "Space behind the defence if one pass beats the press"},
+        {"id": "b", "text": "Rivals can no longer play any passes through midfield"},
+        {"id": "c", "text": "The team is forced to give up the ball completely"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O2",
+      "stem": "Name one thing a team in a low block deliberately gives up, and say where on the pitch."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "In a match, the opponent makes 120 passes in the 60% of the pitch nearest their own goal. In that same area, your team makes 15 tackles, interceptions, challenges and fouls in total. What is your team's PPDA (passes per defensive action)?",
+      "unit": "passes per action"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A team loses the ball in midfield and, instead of retreating, immediately swarms the new ball carrier to win it straight back. What is this called?",
+      "options": [
+        {"id": "a", "text": "Parking the bus"},
+        {"id": "b", "text": "Counter-pressing"},
+        {"id": "c", "text": "Sitting in a low block"}
+      ]
+    }
+  ]
+}

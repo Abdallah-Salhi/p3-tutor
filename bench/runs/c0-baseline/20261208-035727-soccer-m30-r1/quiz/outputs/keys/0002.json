@@ -1,0 +1,47 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A counterattack hits quickly, right after the ball is won, while the opponent is out of shape. Patient possession instead moves the ball around until a gap appears in a defence that is already set.",
+      "distractors": {"a": "M5", "b": "M3", "d": "M6"}
+    },
+    {
+      "id": "q2",
+      "answer": "winning the ball from the opponent",
+      "accepted": ["winning the ball", "a turnover", "regaining possession", "an interception or tackle", "winning back the ball", "the team wins the ball back", "a turnover of possession", "an interception", "a tackle"],
+      "rationale": "A counterattack begins when a team wins the ball (tackle, interception or turnover) and the opponent is still disorganized. A wrong answer such as a corner or kick-off shows M3, treating any fast attack as a counter."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Patient passing drags defenders from side to side and forward and back, so gaps open that a pass can exploit. Catching the opponent out of shape is the aim of a counterattack, not of patient possession.",
+      "distractors": {"b": "M5", "c": "M4", "d": "M4"}
+    },
+    {
+      "id": "q4",
+      "answer": "The defenders are out of position and not yet organized, so the attackers face space and sometimes more attackers than defenders.",
+      "accepted": [
+        "Defenders are caught out of shape",
+        "The defence is not set yet and has space behind it",
+        "Because the defenders have not had time to get back into position",
+        "The defence is disorganized and outnumbered",
+        "defenders are out of position"
+      ],
+      "rationale": "The counter's advantage is timing: it attacks before the defence has recovered its shape, so there is space and often a numbers advantage. A patient build-up faces a defence that has had time to organize."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "A counter needs pace to cover the open space quickly and a deep defence that wins the ball and has space ahead to run into. Teams that want most of the ball or defend high are built for possession play.",
+      "distractors": {"a": "M6", "b": "M6"}
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "With the full-backs high, there is space behind the defence and the team is out of shape, which is the moment for a quick counterattack. Slowing down would give the opponent time to recover and close that space.",
+      "distractors": {"a": "M5"}
+    }
+  ]
+}

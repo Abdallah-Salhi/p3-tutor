@@ -1,0 +1,73 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Counterattack or patient build-up?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A team wants a shot against an opponent whose ten outfield players are all back in their defensive shape, and it chooses a patient build-up. Which purpose of the passing is how a build-up creates a shot in that situation?",
+      "options": [
+        {"id": "a", "text": "To tire the opponent's goalkeeper before the shot"},
+        {"id": "b", "text": "To wear down the opponent's forwards by making them chase"},
+        {"id": "c", "text": "To pull defenders out of position and open a gap"},
+        {"id": "d", "text": "To reach the opponent's goal in as few passes as possible"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Team X wins the ball in its own half. Six opponents are far up the pitch, with open space behind them. Team X wants a shot before those opponents can get back into their defensive shape. Which plan fits that aim?",
+      "options": [
+        {"id": "a", "text": "Pass quickly but only sideways, to keep the team's shape"},
+        {"id": "b", "text": "Move the ball forward in a few quick passes into the space"},
+        {"id": "c", "text": "Dribble into the crowded midfield to try to win a foul"},
+        {"id": "d", "text": "Pass back to the goalkeeper and restart the build-up slowly"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A counterattack is an attack launched before the opponent has reorganized after losing the ball. Which goal is an example of a counterattack?",
+      "options": [
+        {"id": "a", "text": "A goal after 25 passes against ten opponents behind the ball"},
+        {"id": "b", "text": "A goal after the keeper rolls it out and the team passes for a minute"},
+        {"id": "c", "text": "A goal after a patient spell of passing that moves the opponent side to side"},
+        {"id": "d", "text": "A goal eight seconds after winning the ball, through space behind the opponents"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A counterattack tries to shoot before the opponent's players have done what after losing the ball? Answer in a few words."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Over a match, Team A has only 35% of the possession but scores twice from counterattacks. In tactical terms, which statement best explains how it can create good chances with so little of the ball?",
+      "options": [
+        {"id": "a", "text": "Counterattacks work best when a team holds the ball longer than its opponent"},
+        {"id": "b", "text": "A team with little possession cannot create chances from open play"},
+        {"id": "c", "text": "A counterattack usually needs only a short time with the ball, used while the opponent is out of shape"},
+        {"id": "d", "text": "A team's share of possession is a direct count of the chances it creates"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A team that builds patiently keeps most of its outfield players forward. Which risk does that style carry for its own defense at the moment it loses the ball?",
+      "options": [
+        {"id": "a", "text": "The opponent can counterattack into the space left behind the ball"},
+        {"id": "b", "text": "The opponent can no longer defend in a compact block"},
+        {"id": "c", "text": "The team can no longer pass patiently for the rest of the match"},
+        {"id": "d", "text": "The opponent gains a free kick in a dangerous area"}
+      ]
+    }
+  ]
+}

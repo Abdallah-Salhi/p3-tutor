@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 10416,
+  "stop_reason": "end_turn",
+  "session_id": "8d333e39-9c97-4839-9e6a-48f08b0e445a",
+  "total_cost_usd": 0.1036047,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 21190,
+    "cache_read_input_tokens": 63227,
+    "output_tokens": 1251,
+    "output_tokens_details": {
+      "thinking_tokens": 74
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21190,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 459,
+        "cache_read_input_tokens": 31821,
+        "cache_creation_input_tokens": 380,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 380
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1251,
+      "cacheReadInputTokens": 63227,
+      "cacheCreationInputTokens": 21190,
+      "webSearchRequests": 0,
+      "costUSD": 0.1036047,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 74,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21190,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Expected threat (xT) gives every zone of the pitch a number: the chance that holding the ball there leads to a goal soon.\n\n**Example.** Split the pitch into zones. A player on the edge of the box (zone A) does one of three things:\n- shoots (20% of the time), and a shot scores 10% of the time\n- passes into the six-yard box, zone B (30%)\n- loses the ball (50%)\n\nSay B is worth 0.30. Then:\n\n**xT(A) = 0.20 × 0.10 + 0.30 × 0.30 + 0.50 × 0 = 0.02 + 0.09 = 0.11**\n\n**General idea.** For each zone z:\n\nxT(z) = P(shoot) × P(goal | shoot) + Σ P(move to z′) × xT(z′)\n\nThe Markov chain is the \"move to z′\" part. Where the ball goes next depends only on the zone it is in now, not on how it got there. You measure those probabilities from real match data. The equation refers to itself, so you solve it by starting every zone at 0 and repeating the calculation until the numbers stop changing. A pass's value is then xT(end zone) − xT(start zone).\n\nWhere I simplified: real models also treat dribbles and turnovers separately.\n\nQuick check: if a pass moves from a zone worth 0.03 to one worth 0.11, what is its value?\n\nI can build this into a full lesson if you want.",
+  "ttft_ms": 2701,
+  "type": "result",
+  "duration_ms": 12151,
+  "uuid": "2dd19aaa-2d7f-4e35-ad1c-01d1a69d8496",
+  "ttft_stream_ms": 2286,
+  "time_to_request_ms": 1497,
+  "first_content_frame_ms": 2287,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1251,
+      "cacheReadInputTokens": 63227,
+      "cacheCreationInputTokens": 21190,
+      "webSearchRequests": 0,
+      "costUSD": 0.1036047,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 74,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21190,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

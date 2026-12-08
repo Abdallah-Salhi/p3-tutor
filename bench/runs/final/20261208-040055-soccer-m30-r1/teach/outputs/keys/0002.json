@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A press is the whole team attacking to win the ball back, cutting passing lanes. Option a shows the lone-chaser misconception, b confuses pressing with possession, and d describes waiting, not pressing.",
+      "distractors": {"a": "M1", "b": "M2"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "A line on the halfway line with forwards on the centre-backs is a high press; where the line and ball-winning area sit decides it. Effort (a) and possession (d) do not, and a gap behind the line is the price of a high line, not a low block.",
+      "distractors": {"a": "M5", "d": "M2"}
+    },
+    {
+      "id": "q3",
+      "answer": "space behind the defensive line",
+      "accepted": ["space behind the defence", "space behind the back line", "long balls over the top", "space behind the line", "open space behind the defence", "a long pass over the top into the space behind"],
+      "rationale": "A high line leaves space behind it, which opponents can exploit with long passes. A missed cue by one player is also a cost, but the main risk is the space behind."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "A low block is hard to break down and suits protecting a lead against a stronger side. A high press leaves space behind, counter-pressing is about timing, and no shape protects itself.",
+      "distractors": {"a": "M5", "b": "M4"}
+    },
+    {
+      "id": "q5",
+      "answer": "counter-pressing (gegenpress), defined by timing: winning the ball back immediately after losing it",
+      "accepted": ["counter-press, defined by timing", "counter-pressing, it starts the moment the ball is lost", "gegenpress, winning the ball straight after losing it", "counterpress, timing"],
+      "rationale": "Counter-pressing is defined by timing, the moment of the loss, not pitch height. Answering 'high press' shows M4."
+    }
+  ]
+}

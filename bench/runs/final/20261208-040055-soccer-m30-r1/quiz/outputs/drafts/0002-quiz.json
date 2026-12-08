@@ -1,0 +1,73 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Counterattack or patient build-up?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A team keeps the ball for a long spell and passes it patiently, aiming for a shot against an opponent whose players are all set in their defensive positions. What is the main job of that passing?",
+      "options": [
+        {"id": "a", "text": "To tire the opponent's goalkeeper before a shot"},
+        {"id": "b", "text": "To pull the opponent's defenders out of position"},
+        {"id": "c", "text": "To keep the ball away from the opponent's forwards"},
+        {"id": "d", "text": "To reach the opponent's goal in as few passes as possible"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Team X wins the ball in its own half. Six opponents are far up the pitch and a wide gap lies behind them. Team X wants a shot before those opponents can get back into position. Which plan fits that aim?",
+      "options": [
+        {"id": "a", "text": "Pass back to the goalkeeper and restart slowly"},
+        {"id": "b", "text": "Move the ball forward in a few quick passes into the gap"},
+        {"id": "c", "text": "Hold the ball and wait for the opponents to settle"},
+        {"id": "d", "text": "Pass sideways among the defenders until they are free"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which goal is the clearest example of a counterattack rather than a patient build-up?",
+      "options": [
+        {"id": "a", "text": "A goal after 25 passes across the pitch, against ten opponents behind the ball"},
+        {"id": "b", "text": "A goal after a short corner and three passes to a free player at the edge of the box"},
+        {"id": "c", "text": "A goal after the goalkeeper rolls the ball out and the team passes it around for a minute"},
+        {"id": "d", "text": "A goal eight seconds after winning the ball, with a long run through the space behind the opponents"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A counterattack is fast because it tries to attack before the opponent's defense does what? Answer in a few words."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Over a match, Team A has only 35% of the possession but scores twice from counterattacks. Which statement best explains how it can create good chances with so little of the ball?",
+      "options": [
+        {"id": "a", "text": "A team with less possession is always given more chances by the referee"},
+        {"id": "b", "text": "A counterattack needs a long spell of passing before it can begin"},
+        {"id": "c", "text": "A counterattack needs only a few seconds with the ball, taken while the opponent is out of shape"},
+        {"id": "d", "text": "A team's share of possession is a direct count of its chances created"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which statement correctly compares a counterattack with a patient build-up?",
+      "options": [
+        {"id": "a", "text": "A counterattack is a random long kick; a build-up is the only planned way to attack"},
+        {"id": "b", "text": "A counterattack needs a set defense to work against; a build-up needs open space"},
+        {"id": "c", "text": "A counterattack uses space left by a disorganized defense; a build-up works to create space against an organized one"},
+        {"id": "d", "text": "A counterattack always uses more passes than a build-up, because it moves the ball up the whole pitch"}
+      ]
+    }
+  ]
+}

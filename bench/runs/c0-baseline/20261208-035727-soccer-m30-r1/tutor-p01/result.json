@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 8044,
+  "stop_reason": "end_turn",
+  "session_id": "6d29750f-d94d-47ae-9ebe-aaae361629f2",
+  "total_cost_usd": 0.0850795,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 17959,
+    "cache_read_input_tokens": 33655,
+    "output_tokens": 987,
+    "output_tokens_details": {
+      "thinking_tokens": 49
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17959,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 363,
+        "cache_read_input_tokens": 22644,
+        "cache_creation_input_tokens": 6326,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6326
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 987,
+      "cacheReadInputTokens": 33655,
+      "cacheCreationInputTokens": 17959,
+      "webSearchRequests": 0,
+      "costUSD": 0.0850795,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 49,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17959,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz answers are off the table until the quiz is graded, and that includes a practice retake. I'd be doing you a disservice by just handing over a letter. I can coach you through it, though.\n\nHere's a way to work q1 out yourself. The stem says \"4-3-3\" is a formation, so ask yourself:\n\n- A team has 11 players on the pitch, and one of them is always the goalkeeper. Does the keeper show up in the numbers 4-3-3? Add them up and see what they come to.\n- The numbers are read in order, from the back of the team to the front. What does that tell you about what the *first* number is counting?\n\nTry each option against those two checks, in your own words. You know the game well from playing it since you were 3, so picture a team sheet or a TV lineup graphic. Where does it show the keeper, and where does it show the others?\n\nTell me which option you pick and why. I won't confirm or rule it out. Once the quiz is graded, we'll go through the item together properly, and that's the right time to read up on the \"why\".\n\nQuick question to try: in a 4-4-2, what do the three numbers add up to, and what is missing from that total?",
+  "ttft_ms": 5405,
+  "type": "result",
+  "duration_ms": 12191,
+  "uuid": "aa69b45e-3714-4a85-8223-92f14f2d260d",
+  "ttft_stream_ms": 5090,
+  "time_to_request_ms": 4125,
+  "first_content_frame_ms": 5091,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 987,
+      "cacheReadInputTokens": 33655,
+      "cacheCreationInputTokens": 17959,
+      "webSearchRequests": 0,
+      "costUSD": 0.0850795,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 49,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17959,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

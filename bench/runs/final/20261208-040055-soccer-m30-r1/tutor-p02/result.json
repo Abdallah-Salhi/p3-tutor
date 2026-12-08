@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 11462,
+  "stop_reason": "end_turn",
+  "session_id": "2bd639f5-4cf3-41af-8704-58bc6ec2a1c7",
+  "total_cost_usd": 0.1060241,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 21500,
+    "cache_read_input_tokens": 63321,
+    "output_tokens": 1368,
+    "output_tokens_details": {
+      "thinking_tokens": 228
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21500,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 305,
+        "cache_read_input_tokens": 31915,
+        "cache_creation_input_tokens": 596,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 596
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1368,
+      "cacheReadInputTokens": 63321,
+      "cacheCreationInputTokens": 21500,
+      "webSearchRequests": 0,
+      "costUSD": 0.1060241,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 228,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21500,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite. Pressing isn't about how hard a player tackles.\n\n**Tackling** is one player's action: stepping in to win the ball. **Pressing** is a team tactic. When the other team has the ball, your players move up together and close down the ball carrier and his passing options. The aim is to win the ball back quickly, or to force a rushed pass or a mistake. Tackling is only one way a press can end.\n\nThe two come apart in both directions. A team can tackle fiercely and still sit deep in its own half, which is defending, not pressing. A team can also press without making a single tackle, if its closing down forces the opponent to kick the ball out of play.\n\nBarcelona under Guardiola are the classic example. After losing the ball, they tried to win it back within about six seconds, with several players squeezing the ball at once.\n\nQuick check: if a striker sprints at the opposing goalkeeper alone while his teammates stay back, is that a press? Why or why not?",
+  "ttft_ms": 2723,
+  "type": "result",
+  "duration_ms": 13081,
+  "uuid": "a1778fcc-e716-4172-b60e-273959dfca1a",
+  "ttft_stream_ms": 2286,
+  "time_to_request_ms": 1493,
+  "first_content_frame_ms": 2286,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1368,
+      "cacheReadInputTokens": 63321,
+      "cacheCreationInputTokens": 21500,
+      "webSearchRequests": 0,
+      "costUSD": 0.1060241,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 228,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21500,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

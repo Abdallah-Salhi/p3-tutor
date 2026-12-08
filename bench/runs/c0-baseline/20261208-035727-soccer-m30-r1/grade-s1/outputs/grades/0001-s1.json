@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked 'The forwards', so you read the numbers from the front. It is a tempting mistake, because the attackers are the players people watch most. Formations are read from the back: the first number is the defenders, the last is the forwards. In 4-3-3, that is 4 defenders, 3 midfielders and 3 forwards."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: 5 midfielders. In 3-5-2 the middle number is the midfield, with 3 defenders behind it and 2 forwards ahead. Note that you read this one correctly, so check q1 against the same back-to-front rule."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Your 10 is right, and being honest about the gap is useful. The missing half is the reason: the goalkeeper is left out of the numbers. So 4-4-2 describes the 10 outfield players, and the keeper is the 11th. Next time you see a formation, add 1 for the goalkeeper."
+    }
+  ],
+  "summary": "You can count a formation's lines and you know it adds up to 10 outfield players. The thing to fix is the reading order: formations start with the defenders at the back, not the forwards. You also need the reason the goalkeeper is left out of the numbers. Next, take Barcelona's 4-3-3 and say aloud, back to front, how many players are in each line, then add the goalkeeper."
+}

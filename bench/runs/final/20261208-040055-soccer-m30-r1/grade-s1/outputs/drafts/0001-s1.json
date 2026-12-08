@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked 'The forwards', but the first number in a formation is the defenders. Formations are read from the back of the pitch to the front, so 4-3-3 means 4 defenders, 3 midfielders and 3 forwards. It is easy to start from the attackers because they get the attention, but the count starts at the back."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, 5 midfielders. The middle number in 3-5-2 is the midfield, because the numbers run defence, midfield, attack. A 5-man midfield is why 3-5-2 teams control the middle of the pitch."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the 10, and adding the numbers is the right first step. You said you are not sure why it is not 11, though, and that reason was the other half of the question. The goalkeeper is left out of the formation numbers, so 4-4-2 describes the 10 outfield players, and the 11th is always the goalkeeper."
+    }
+  ],
+  "summary": "You can add up a formation and pick out the midfield from the middle number, and you got the total of 10 outfield players. The one thing to fix is the reading order: formation numbers start at the defenders, and the goalkeeper is never counted. Next, take 4-3-3 and 4-4-2, name each line from back to front, and add 'plus the goalkeeper' to reach 11."
+}

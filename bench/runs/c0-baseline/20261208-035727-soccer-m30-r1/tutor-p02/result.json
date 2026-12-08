@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 16133,
+  "stop_reason": "end_turn",
+  "session_id": "0f11b1d9-7bd7-471b-a780-ab4d0e6e70ca",
+  "total_cost_usd": 0.1236525,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 24260,
+    "cache_read_input_tokens": 67805,
+    "output_tokens": 1982,
+    "output_tokens_details": {
+      "thinking_tokens": 314
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24260,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 507,
+        "cache_read_input_tokens": 34188,
+        "cache_creation_input_tokens": 1083,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1083
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1982,
+      "cacheReadInputTokens": 67805,
+      "cacheCreationInputTokens": 24260,
+      "webSearchRequests": 0,
+      "costUSD": 0.1236525,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 314,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24260,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite. Pressing is about coordination, not aggression or tackling hard.\n\n**Pressing** is a team tactic. The players move together to shrink the space around the opponent with the ball and to cut off their passing options. The aim is to force a bad pass or a turnover, ideally high up the pitch, close to the opponent's goal.\n\nPicture the opponent's goalkeeper with the ball.\n- **A pressing team:** the striker curves his run so the keeper can only pass to one side. The winger steps up to the full-back on that side, and the midfielders move up to block the next pass. Every short option is covered, so the keeper has to hit it long or give it away. Nobody has made a tackle yet.\n- **A team that only tackles hard:** one player sprints at the ball and flies in. The opponent passes around him, and now there's a gap behind him. That's just aggression, and it can leave your team more exposed.\n\nMany pressing sequences end with an interception or a rushed pass, not a tackle. A team can also tackle hard and never press.\n\nBarcelona are a good example. Guardiola's side is often described as chasing the ball straight after losing it, within about six seconds. This is called **counterpressing**. Everyone pushes up together, so the other team has no time to play out. Cruyff's Barça built the idea of a team moving as one unit, and Guardiola took it further.\n\nQuick check: when a team presses well, what are the players mostly doing besides tackling?\n\nI can give you a short lesson on pressing and counterpressing with Barcelona examples if you'd like. Just ask.",
+  "ttft_ms": 2366,
+  "type": "result",
+  "duration_ms": 17313,
+  "uuid": "6b24188d-291d-41f7-a3be-c9ff5b43ccb0",
+  "ttft_stream_ms": 1874,
+  "time_to_request_ms": 1105,
+  "first_content_frame_ms": 1874,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1982,
+      "cacheReadInputTokens": 67805,
+      "cacheCreationInputTokens": 24260,
+      "webSearchRequests": 0,
+      "costUSD": 0.1236525,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 314,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24260,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

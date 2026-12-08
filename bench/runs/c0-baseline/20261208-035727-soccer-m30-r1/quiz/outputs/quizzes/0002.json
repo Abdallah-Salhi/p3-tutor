@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Counterattack versus patient possession",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which statement best describes how a counterattack differs from building an attack through patient passing and possession?",
+      "options": [
+        {"id": "a", "text": "A counterattack uses many short passes to stretch a set defence"},
+        {"id": "b", "text": "A counterattack is any fast attack, however the ball was won"},
+        {"id": "c", "text": "A counterattack strikes before the defence is set; patience waits for gaps"},
+        {"id": "d", "text": "A counterattack needs more of the ball than a patient build-up does"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In a few words: what event usually starts a counterattack?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A team keeps the ball with patient passing in the opponent's half for two minutes before it shoots. What is the main purpose of that patience?",
+      "options": [
+        {"id": "a", "text": "To make the defenders move around until a gap opens up"},
+        {"id": "b", "text": "To catch the defenders out of shape before they recover"},
+        {"id": "c", "text": "To rest its own players while the opponent does the running"},
+        {"id": "d", "text": "To use up the clock so the opponent cannot attack at all"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one sentence: why is a counterattack usually harder for defenders to stop than a patient build-up against a team that is already set?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which team is best suited to a counterattacking plan?",
+      "options": [
+        {"id": "a", "text": "One with slow, skilful midfielders who want most of the ball"},
+        {"id": "b", "text": "One whose defenders push high to squeeze the whole pitch"},
+        {"id": "c", "text": "One whose forwards are strong in the air but slow to turn"},
+        {"id": "d", "text": "One with fast forwards that defends deep and wins the ball back"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A team loses the ball in midfield while both of its full-backs are high up the pitch. What should the opponent who won the ball usually do?",
+      "options": [
+        {"id": "a", "text": "Hold the ball and pass patiently to rebuild its own shape"},
+        {"id": "b", "text": "Play the ball quickly forward into the space left behind"},
+        {"id": "c", "text": "Kick the ball out of play so the game stops for a while"},
+        {"id": "d", "text": "Pass back to its goalkeeper and start the move again"}
+      ]
+    }
+  ]
+}

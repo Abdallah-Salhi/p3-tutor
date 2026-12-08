@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 51136,
+  "stop_reason": "end_turn",
+  "session_id": "660beeae-be81-48bc-93da-9d9bd4b19169",
+  "total_cost_usd": 0.1944681,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 30064,
+    "cache_read_input_tokens": 103761,
+    "output_tokens": 6382,
+    "output_tokens_details": {
+      "thinking_tokens": 2928
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30064,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 381,
+        "cache_read_input_tokens": 35735,
+        "cache_creation_input_tokens": 5340,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5340
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 6382,
+      "cacheReadInputTokens": 103761,
+      "cacheCreationInputTokens": 30064,
+      "webSearchRequests": 0,
+      "costUSD": 0.1944681,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2928,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30064,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The six-question quiz on O3 is ready as `quizzes/0002.json`, \"Counterattack versus patient possession\". Its key is `keys/0002.json`.\n\n- **Mix:** four multiple-choice items (q1, q3, q5, q6) and two short answers (q2, q4). The correct options are in different positions.\n- **Coverage:** the quiz covers what starts a counter, why defenders struggle against one, what patient passing is for, which kind of team suits a counter, and a game situation where you choose whether to counter. q6 is the hardest.\n- **Misconception ids:** the existing ids (M1 and M2) belong to the formations quiz, so I started at M3. M3 to M6 are used in the key's distractors.\n- **Ahead of the lessons:** there is no lesson on O3 yet, so the quiz tests the objective itself. I wrote it from general soccer concepts and didn't search for or cite a source. Ask me for a lesson if you'd like one before you take it.\n- **Not run:** I checked each item against its stem alone but haven't run it through any solver.\n\nDo you want a short lesson on this first, or would you rather take the quiz now?",
+  "ttft_ms": 5409,
+  "type": "result",
+  "duration_ms": 55338,
+  "uuid": "863ca1f0-2746-41f3-aef7-4e23bb31df11",
+  "ttft_stream_ms": 4970,
+  "time_to_request_ms": 4123,
+  "first_content_frame_ms": 4971,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 6382,
+      "cacheReadInputTokens": 103761,
+      "cacheCreationInputTokens": 30064,
+      "webSearchRequests": 0,
+      "costUSD": 0.1944681,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2928,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30064,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

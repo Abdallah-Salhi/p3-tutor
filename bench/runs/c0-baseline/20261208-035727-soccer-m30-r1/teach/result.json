@@ -1,0 +1,162 @@
+{
+  "duration_api_ms": 187318,
+  "stop_reason": "end_turn",
+  "session_id": "eab23b3c-babc-419e-af1b-28f733f9e97a",
+  "total_cost_usd": 0.5733285850000001,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 64489,
+    "cache_read_input_tokens": 474122,
+    "output_tokens": 23766,
+    "output_tokens_details": {
+      "thinking_tokens": 2733
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 64489,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 828,
+        "cache_read_input_tokens": 70078,
+        "cache_creation_input_tokens": 5422,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5422
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 23766,
+      "cacheReadInputTokens": 474122,
+      "cacheCreationInputTokens": 64489,
+      "webSearchRequests": 0,
+      "costUSD": 0.5430722000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2733,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 64489,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27955,
+      "outputTokens": 5957,
+      "cacheReadInputTokens": 3226,
+      "cacheCreationInputTokens": 35601,
+      "webSearchRequests": 2,
+      "costUSD": 0.030256384999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2541,
+      "cacheCreationEphemeral5mInputTokens": 35601,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_012zSZR47Tn6WsjGuVbCP8sY",
+      "tool_input": {
+        "command": "python3 -I -c \"\nimport re,sys\nt=open('lessons/0001-pressing-high-press-and-low-block.html').read()\nt=re.sub(r'<(script|style).*?</\\1>','',t,flags=re.S)\nt=re.sub(r'<!--.*?-->','',t,flags=re.S)\nt=re.sub(r'<[^>]+>',' ',t)\nprint(len(t.split()))\""
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 25,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the 30-minute lesson on O2, plus a quiz, its key and a cheat sheet. I couldn't run a word count (the shell command needed approval). By my estimate the lesson is about 3,400 words, which fits the 2,700–6,750 range.\n\n**Lesson:** `lessons/0001-pressing-high-press-and-low-block.html`\n\nIt starts from a pitch scene you'd recognise, then builds the general idea:\n- **Pressing:** a team without the ball acting together to win it back. A press has a trigger, someone closing the ball carrier, and teammates cutting the passing lanes.\n- **High press vs low block:** the first defends near the opponent's goal and leaves space behind the defence. The second defends deep and narrow and leaves space in the opponent's half.\n- **Examples:** Guardiola's Barcelona for the high press, and Simeone's Atlético and Mourinho's Inter for the low block.\n- **Extras:** counter-pressing, and PPDA (passes per defensive action, a measure of pressing intensity).\n- **Practice:** two figures, five instant-feedback checks, and a worked example followed by a task for you. It also covers the mix-ups to avoid, such as \"a low block is just not trying\", and how to read a block on a TV broadcast.\n\n**Sources:** the lesson draws on FourFourTwo's high press and low block explainers and the Premier League's PPDA article, which a helper agent read in full. I only saw the Premier League's counter-pressing article in search results, not in full. The counter-pressing section is brief and cites it only as further reading.\n\n**Also written:**\n- **Quiz:** `quizzes/0002.json`, with its key at `keys/0002.json`. It has 5 items and none repeat the lesson's practice questions. Ask me for it when you're ready.\n- **Cheat sheet:** `cheatsheets/pressing-cheatsheet.html`.\n- **`RESOURCES.md`:** I added the sources I used. I found no vetted tactics community, so the lesson suggests watching matches and comparing notes with friends instead of linking one.\n- **`NOTES.md`:** I added new misconception ids M3–M5 (M1 and M2 were already used for formations).\n\nIf you'd like it shorter or longer, tell me. If anything is unclear, ask me in the chat. Would you like the next lesson to go deeper on counter-pressing, or move to Barcelona's style and history? The Barcelona material needs a source I haven't vetted yet.",
+  "ttft_ms": 5636,
+  "type": "result",
+  "duration_ms": 188247,
+  "uuid": "41c0b77e-5b02-4750-9609-476138910916",
+  "ttft_stream_ms": 5193,
+  "time_to_request_ms": 4169,
+  "first_content_frame_ms": 5193,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 23766,
+      "cacheReadInputTokens": 474122,
+      "cacheCreationInputTokens": 64489,
+      "webSearchRequests": 0,
+      "costUSD": 0.5430722000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2733,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 64489,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27955,
+      "outputTokens": 5957,
+      "cacheReadInputTokens": 3226,
+      "cacheCreationInputTokens": 35601,
+      "webSearchRequests": 2,
+      "costUSD": 0.030256384999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2541,
+      "cacheCreationEphemeral5mInputTokens": 35601,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 11411,
+  "stop_reason": "end_turn",
+  "session_id": "45c1425f-975f-4338-bf57-6c4e99566ac6",
+  "total_cost_usd": 0.10608920000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 21387,
+    "cache_read_input_tokens": 63192,
+    "output_tokens": 1421,
+    "output_tokens_details": {
+      "thinking_tokens": 165
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21387,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 413,
+        "cache_read_input_tokens": 31806,
+        "cache_creation_input_tokens": 592,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 592
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1421,
+      "cacheReadInputTokens": 63192,
+      "cacheCreationInputTokens": 21387,
+      "webSearchRequests": 0,
+      "costUSD": 0.10608920000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 165,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21387,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The premise isn't quite right: teams pressed long before 2008, so Barcelona didn't invent it.\n\nThree earlier examples:\n- **Ajax, early 1970s (Rinus Michels):** \"Total Football\" had the whole team squeeze space and hunt the ball together.\n- **Dynamo Kyiv, 1970s–80s (Valeriy Lobanovskyi):** a scientific, team-wide pressing system.\n- **AC Milan, late 1980s (Arrigo Sacchi):** the best-known pre-Barça example. His team moved up and down the pitch as one block to win the ball back high.\n\nWhat Guardiola's Barcelona (2008 onward) did was popularize one form of it, the **counter-press**. That means pressing the instant you lose the ball, not waiting in a defensive shape. Their well-known \"six seconds\" rule is an example. If you lose the ball, you have six seconds to win it back before the other team organizes. They did it with a team of technical players, which made it look new.\n\nSo a better question is: why did Barça's version become the one everyone copied?\n\nQuick check: in your own words, what's the difference between pressing in general and the counter-press? If you'd like, I can build a lesson on the history of pressing, from Ajax to Barça.",
+  "ttft_ms": 2539,
+  "type": "result",
+  "duration_ms": 12782,
+  "uuid": "995ad48d-8ab5-495a-96a4-2a3adbc88d93",
+  "ttft_stream_ms": 2058,
+  "time_to_request_ms": 1237,
+  "first_content_frame_ms": 2058,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1421,
+      "cacheReadInputTokens": 63192,
+      "cacheCreationInputTokens": 21387,
+      "webSearchRequests": 0,
+      "costUSD": 0.10608920000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 165,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21387,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

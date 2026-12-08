@@ -1,0 +1,152 @@
+{
+  "duration_api_ms": 23541,
+  "stop_reason": "end_turn",
+  "session_id": "2ca7c076-9161-452a-a2b8-ceb7aa711425",
+  "total_cost_usd": 0.1539439,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 26473,
+    "cache_read_input_tokens": 139894,
+    "output_tokens": 2193,
+    "output_tokens_details": {
+      "thinking_tokens": 233
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26473,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 688,
+        "cache_read_input_tokens": 36945,
+        "cache_creation_input_tokens": 539,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 539
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2193,
+      "cacheReadInputTokens": 139894,
+      "cacheCreationInputTokens": 26473,
+      "webSearchRequests": 0,
+      "costUSD": 0.1418354,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 233,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26473,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14450,
+      "outputTokens": 1327,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.012108500000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 170,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Barcelona didn't invent pressing, and plenty of teams pressed before 2008.\n\n**Pressing** means the team without the ball runs at the opponent straight away to win it back, instead of waiting in its own half. It's old:\n\n- **1960s, Dynamo Kyiv:** Viktor Maslov is often credited with the first organised press. Valeriy Lobanovskyi built on it later.\n- **Late 1960s and 70s, Ajax and the Netherlands:** Rinus Michels' \"Total Football\" depended on pressing. His aim was for all ten outfield players to push forward even when they didn't have the ball. Ajax won three straight European Cups (1971–73).\n- **Late 1980s, Arrigo Sacchi's AC Milan:** they pressed high in a compact block and dominated Europe.\n\nSources disagree on who was first. The Michels and Ajax story is the best documented. The Maslov claim rests on fewer sources.\n\nYour question about 2008 does point at something real, though. Guardiola's Barcelona (2008–12) is the most famous pressing team. They added a counter-press: when they lost the ball, they tried to win it back within a few seconds, close to the opponent's goal. The link to the older teams runs through Johan Cruyff, who played under Michels and later coached Barcelona and Guardiola.\n\nQuick check: from this, why might it feel like nobody pressed before 2008, even though some teams did?\n\nIf you want, I can teach a lesson on the history of pressing, from Ajax to Milan to Barcelona.\n\nSources:\n- [Who REALLY invented the pressing game – and why it works (FourFourTwo)](https://www.fourfourtwo.com/features/who-really-invented-pressing-game-and-how-it-works)\n- [The high press: football tactics explained (FourFourTwo)](https://www.fourfourtwo.com/us/features/the-high-press-football-tactics-explained)\n- [Counter-pressing and the gegenpress: football tactics explained (Premier League)](https://www.premierleague.com/en/news/4244321)",
+  "ttft_ms": 1982,
+  "type": "result",
+  "duration_ms": 24805,
+  "uuid": "a3d67126-ddde-4cab-a5a8-d6489683900d",
+  "ttft_stream_ms": 1921,
+  "time_to_request_ms": 1156,
+  "first_content_frame_ms": 1921,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2193,
+      "cacheReadInputTokens": 139894,
+      "cacheCreationInputTokens": 26473,
+      "webSearchRequests": 0,
+      "costUSD": 0.1418354,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 233,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26473,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14450,
+      "outputTokens": 1327,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.012108500000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 170,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Pressing: high press and low block",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Which description fits a press best?",
+      "options": [
+        {"id": "a", "text": "One forward sprints hard at the defender with the ball"},
+        {"id": "b", "text": "The team keeps the ball for long spells of play"},
+        {"id": "c", "text": "The team without the ball attacks together and cuts passing lanes"},
+        {"id": "d", "text": "The team waits in its own half for the opponent's mistake"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A team's back four stands on the halfway line, and its forwards stand right on the opponent's centre-backs. There is a big gap behind the back four. What is this team playing?",
+      "options": [
+        {"id": "a", "text": "A low block, because the forwards are working so hard"},
+        {"id": "b", "text": "A high press, because the line is pushed up the pitch"},
+        {"id": "c", "text": "A low block, because the gap shows it is defending"},
+        {"id": "d", "text": "A high press, because the team has the ball a lot"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O2",
+      "stem": "Name the main risk a team takes when it plays a high press."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A team leads 1-0 in the final minutes against a more talented opponent. Which defensive plan fits best?",
+      "options": [
+        {"id": "a", "text": "A high press, to win the ball near their goal"},
+        {"id": "b", "text": "A counter-press, to swarm only after losing the ball"},
+        {"id": "c", "text": "A low block, to stay deep and narrow in front of goal"},
+        {"id": "d", "text": "No plan, because a lead protects itself fully"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "A team loses the ball and its nearest players at once swarm the new ball carrier. What is this called, and what defines it?"
+    }
+  ]
+}

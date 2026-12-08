@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 13801,
+  "stop_reason": "end_turn",
+  "session_id": "e70064ca-403d-45ba-be8d-c5fc70994a60",
+  "total_cost_usd": 0.1204382,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 23845,
+    "cache_read_input_tokens": 67862,
+    "output_tokens": 1826,
+    "output_tokens_details": {
+      "thinking_tokens": 285
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23845,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 639,
+        "cache_read_input_tokens": 34236,
+        "cache_creation_input_tokens": 620,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 620
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1826,
+      "cacheReadInputTokens": 67862,
+      "cacheCreationInputTokens": 23845,
+      "webSearchRequests": 0,
+      "costUSD": 0.1204382,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 285,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23845,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Start with a toy pitch. Imagine only two zones: **Midfield (M)** and **Box (B)**. A player on the ball in a zone can do one of two things:\n\n- **Shoot**, then score with some probability.\n- **Move** the ball to another zone.\n\nSay that in the Box, a player shoots 50% of the time and scores 20% of those shots. The other 50% of the time they move the ball, and it ends up back in Midfield.\n\nIn Midfield, a player never shoots. They move the ball, and 30% of moves reach the Box. The other 70% stay in Midfield.\n\nThe **expected threat (xT)** of a zone is the probability that possession in that zone ends in a goal soon, over the next few actions. For the Box:\n\nxT(B) = P(shoot) × P(goal | shoot) + P(move) × [value of where the ball lands]\n\nFor Midfield there is no shot, so only the move term remains:\n\nxT(M) = 0.3 × xT(B) + 0.7 × xT(M)\n\nHere a **Markov chain** is a model where the next state depends only on the current one. Each zone is a state, and a move is a transition with a probability. The value of a zone then depends on the values of the zones it leads to, so the equations refer to each other.\n\nYou solve them by starting every zone at 0 and repeating the update. For the Box, that gives 0.5 × 0.2 = 0.1 in the first round. Midfield then rises to 0.3 × 0.1 = 0.03. The numbers settle after enough rounds. Karun Singh's real model does this on a 16×12 grid, with probabilities counted from match data.\n\nOne thing to keep straight: xT is not xG. xG values shots. xT values *moving* the ball into a zone. That is how a pass can earn credit for the value it adds, which is the new zone's xT minus the old zone's.\n\nQuick check: with the numbers above, what is xT(B) after the first round, and why is xT(M) still 0 at that point?",
+  "ttft_ms": 2341,
+  "type": "result",
+  "duration_ms": 14937,
+  "uuid": "7d1e37b6-b075-4cfb-9faa-e7cc4bc6f6fd",
+  "ttft_stream_ms": 1860,
+  "time_to_request_ms": 1073,
+  "first_content_frame_ms": 1861,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1826,
+      "cacheReadInputTokens": 67862,
+      "cacheCreationInputTokens": 23845,
+      "webSearchRequests": 0,
+      "costUSD": 0.1204382,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 285,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23845,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}

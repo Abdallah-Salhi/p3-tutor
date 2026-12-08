@@ -1,0 +1,36 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Against a set defense there is no open space, so patient passing moves the ball and the defenders with it until a gap opens. Picking d describes a counterattack's aim (few passes), not a build-up's."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Attacking quickly into the space behind the opponents, before they recover, is the counterattack. The other plans give the opponents time to get back into shape."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "A counterattack comes right after winning the ball, is direct and quick, and uses space behind a defense that is out of shape. Options a and c are patient possession; b is a set-piece routine against a set defense."
+    },
+    {
+      "id": "q4",
+      "answer": "gets back into its organized shape",
+      "accepted": ["get organized", "gets organized", "gets back into position", "get back into position", "gets back into shape", "gets set", "reorganizes", "recovers its shape", "gets back behind the ball", "gets back into its defensive shape", "gets back into shape", "organizes", "sets up"],
+      "rationale": "The counterattack exploits the moment after a turnover when the opponent's defenders are out of position; it tries to shoot before they recover their shape."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "Counterattacks need little time with the ball: they use the brief window when the opponent is out of shape. So possession share does not count chances. Picking d shows the belief that possession equals chances."
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "The two differ in what they do about space: a counterattack uses space a disorganized defense has left, while a build-up works to create space against an organized one. Option a shows the belief that a counterattack is an unplanned long kick; option d reverses the usual difference in passes."
+    }
+  ]
+}

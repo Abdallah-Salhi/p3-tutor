@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A press is collective and organised: one player closes the ball while teammates cut the passing lanes. One chaser alone is just closing down, and keeping the ball is possession, not defending.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "A high line leaves empty pitch behind the defence, so a single pass that beats the press can leave attackers running at goal. Giving up the ball entirely and conceding the wings describe a low block, not a high press.",
+      "distractors": {"c": "M4"}
+    },
+    {
+      "id": "q3",
+      "answer": "Space in the opponent's half (and so most of the ball)",
+      "accepted": ["space in the opponent's half", "the opponent's half", "space and possession", "possession", "most of the ball", "space high up the pitch", "the wings", "space in front of the defence", "space in the opponent half"],
+      "rationale": "A low block concedes space in the opponent's half, and so usually most of the possession, in order to stay compact and narrow near its own goal. A response saying it gives up space behind its defence shows the high-press idea mixed in."
+    },
+    {
+      "id": "q4",
+      "answer": 8,
+      "tolerance": 0.05,
+      "rationale": "PPDA = opponent passes / defensive actions = 120 / 15 = 8. A lower number means a more intense press."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Pressing straight after losing the ball, while the opponent is disorganised, is counter-pressing (gegenpressing). Parking the bus and a low block are deep, passive-looking setups that retreat instead.",
+      "distractors": {"a": "M4", "c": "M4"}
+    }
+  ]
+}

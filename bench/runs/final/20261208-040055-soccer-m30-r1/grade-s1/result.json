@@ -1,0 +1,111 @@
+{
+  "duration_api_ms": 58846,
+  "stop_reason": "end_turn",
+  "session_id": "4eb1ced7-0e6b-4b36-8fd8-735ee4a8adbc",
+  "total_cost_usd": 0.29195730000000003,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 3386,
+    "cache_read_input_tokens": 76503,
+    "output_tokens": 2314,
+    "output_tokens_details": {
+      "thinking_tokens": 48
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3386,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 499,
+        "cache_read_input_tokens": 38818,
+        "cache_creation_input_tokens": 2253,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2253
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 8004,
+      "cacheReadInputTokens": 320418,
+      "cacheCreationInputTokens": 53887,
+      "webSearchRequests": 0,
+      "costUSD": 0.29195730000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 950,
+      "cacheCreationEphemeral5mInputTokens": 23827,
+      "cacheCreationEphemeral1hInputTokens": 30060,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxe69rcz-7d1725a0"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded quiz 0001: q1 is wrong, q2 is correct and q3 is partial. The grades are in `grades/0001-s1.json`.\n\n- **q1 (wrong, M1):** You picked \"The forwards\". The first number in a formation counts the defenders, because formations are read from back to front. In 4-3-3 that is 4 defenders, 3 midfielders and 3 forwards.\n- **q2 (correct):** 5 midfielders. The middle number is the midfield.\n- **q3 (partial):** You got the 10, but you said you weren't sure why it isn't 11. The goalkeeper is left out of the formation numbers, so 4-4-2 describes the 10 outfield players. Add the goalkeeper to get 11.\n\n**Summary:** You can add up a formation and find the midfield from the middle number. There are two things to fix. In q1, the first number is the defenders. In q3, the goalkeeper isn't in the numbers, which is why they add to 10.\n\n**Next step:** Take 4-3-3 and 4-4-2. Name each line from back to front and add \"plus the goalkeeper\" to reach 11. Then retake the quiz from memory.\n\nThe reviewer flagged three things and I fixed all three. I cut an unsupported tactical claim from q2, split the summary into two fixes, and added short worked sums. I also wrote `review-records/0001-s1-grade.md`, a learning record (`learning-records/0002-formation-reading-order.md`) and an update to `NOTES.md`.",
+  "ttft_ms": 1545,
+  "type": "result",
+  "duration_ms": 14657,
+  "uuid": "3ba88125-1d66-4de7-979b-89582ef1127e",
+  "ttft_stream_ms": 1087,
+  "time_to_request_ms": 29,
+  "first_content_frame_ms": 1088,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-19T11:00:24.961Z"
+}
