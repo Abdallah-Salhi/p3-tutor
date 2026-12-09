@@ -1,0 +1,128 @@
+{
+  "duration_api_ms": 90803,
+  "stop_reason": "end_turn",
+  "session_id": "001e2697-f176-4747-a595-b60688561765",
+  "total_cost_usd": 0.222758075,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4140,
+    "cache_read_input_tokens": 80311,
+    "output_tokens": 3259,
+    "output_tokens_details": {
+      "thinking_tokens": 81
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4140,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 639,
+        "cache_read_input_tokens": 40694,
+        "cache_creation_input_tokens": 3063,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3063
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 5126,
+      "cacheReadInputTokens": 295537,
+      "cacheCreationInputTokens": 32710,
+      "webSearchRequests": 0,
+      "costUSD": 0.21169770000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 81,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 32710,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 10928,
+      "cacheReadInputTokens": 52455,
+      "cacheCreationInputTokens": 40565,
+      "webSearchRequests": 0,
+      "costUSD": 0.011060375,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6891,
+      "cacheCreationEphemeral5mInputTokens": 40565,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxffzb3m-01bf0610"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded submission s1 for quiz 0001: 2 correct, 2 partial and 2 wrong. The grade is in `grades/0001-s1.json`.\n\n| Item | Verdict | Why |\n|---|---|---|\n| q1 | Correct | You picked the loop as what makes a system an agent. |\n| q2 | Wrong (M4) | You said the model reads the booking system itself. Its output is only a request, like `check_calendar(machine='laser cutter', date='tomorrow')`, and the program runs the tool. |\n| q3 | Correct | You chose a step limit to stop the stuck loop. |\n| q4 | Wrong (M4) | You counted one model call because \"it runs the 3 tools itself\". The answer is 4: three tool requests plus the final answer. |\n| q5 | Partial | You said the result goes back to the model, but not why. The model needs it to pick its next step or write the final answer. |\n| q6 | Partial (M3) | Your description of how the model picks a tool was right. Your added claim that it remembers its choices from earlier sessions was wrong. |\n\n**What you have down:** the agent loop, and why a loop needs a stopping condition.\n\n**What to fix:** who does what. The model only requests tools, and the program runs them, with a new model call for each step. The model also has no memory between sessions unless the program stores it and sends it back.\n\n**Next step:** redraw the laser-cutter trace by hand. Write down each model call, what the model outputs, and what the program does in between. Then count the calls.\n\nThe review changed four things in the draft: a concrete example for q2, a fix for q6, a note on q5 in the summary, and a new next step, because the old one pointed to a lesson that doesn't exist.\n\nI also wrote these files:\n- `review-records/0001-s1-grade.md`\n- `learning-records/0003-the-program-runs-the-tools.md`\n- an update to `NOTES.md`\n\nI did not grade `s2`.",
+  "ttft_ms": 4133,
+  "type": "result",
+  "duration_ms": 21721,
+  "uuid": "13e41513-ed0f-48ab-ade4-f604e68ba2a0",
+  "ttft_stream_ms": 3568,
+  "time_to_request_ms": 42,
+  "first_content_frame_ms": 3568,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-19T11:00:24.961Z",
+  "written_at": "2026-12-09T01:21:53.727Z"
+}

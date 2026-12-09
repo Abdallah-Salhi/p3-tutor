@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: Charter, Georgia, serif; line-height: 1.5; background: #fffdf8; color: #1f1d1a; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid #e4dfd4; vertical-align: top; }
+    code { background: #f3efe6; padding: 0.1em 0.3em; border-radius: 3px; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } code { background: #23211e; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory-in-an-agent.html">lesson 0001</a>. Prices below are invented for arithmetic.</p>
+
+  <h2>Terms</h2>
+  <ul>
+    <li><b>Token</b>: the unit a model reads and writes; a word, part of a word or a character.</li>
+    <li><b>Context window</b>: everything the model can use on one call, counted in tokens: system prompt, tool definitions, messages, tool requests and results, and the model's own output.</li>
+    <li><b>Input / output</b>: what a call receives / what it writes. Both are billed.</li>
+    <li><b>Retrieval</b>: search a stored manual and put only the best few passages in the window.</li>
+    <li><b>Memory between sessions</b>: a fact the program stores and loads back; the model keeps nothing itself.</li>
+  </ul>
+
+  <h2>Cost</h2>
+  <p>Cost of a call = input tokens &times; input price + output tokens &times; output price. Cost of a run = sum over its calls. Each call resends the history, so input grows at every step.</p>
+
+  <h2>Where does a fact live?</h2>
+  <table>
+    <thead><tr><th>Fact</th><th>Place</th><th>Reaches the input</th></tr></thead>
+    <tbody>
+      <tr><td>Rules, short and constant</td><td>System prompt</td><td>Every call</td></tr>
+      <tr><td>What tools do</td><td>Tool definitions</td><td>Every call</td></tr>
+      <tr><td>Changes by the hour</td><td>Outside system, read by a tool</td><td>When the tool is called</td></tr>
+      <tr><td>Per-student, rarely changes</td><td>Record</td><td>Loaded at session start</td></tr>
+      <tr><td>Long reference text</td><td>Manual plus search</td><td>Only when a question needs it</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Checks</h2>
+  <ul>
+    <li>Would this passage change the answer? If not, keep it out of the window.</li>
+    <li>Store facts, not transcripts. Update records; do not append forever.</li>
+    <li>Know what must never be lost before anything is summarised.</li>
+  </ul>
+</body>
+</html>

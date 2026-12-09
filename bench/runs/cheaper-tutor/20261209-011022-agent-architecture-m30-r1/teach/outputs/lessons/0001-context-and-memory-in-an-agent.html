@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O3">
+  <title>Context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 0001 &middot; 30 minutes</div>
+    <h1>Context and memory in an agent</h1>
+    <p class="lead">By the end of this lesson you can say what the model sees on each step of an agent run, what the assistant keeps between sessions and who keeps it, and what each retrieval step and notes file costs and saves.</p>
+    <div class="meta">
+      <span>Objective O3: what goes into a model's input, and what it costs</span>
+      <span>About 30 minutes</span>
+      <span>Builds on: the agent loop (quiz 0001)</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>The makerspace assistant answers from long machine manuals, checks the booking calendar and must remember each student's training status between visits. Each of those three jobs is a question of what goes into the model's input, and what that input costs on every call.</p>
+    </div>
+    <p>This lesson answers three questions: what the model is given on each call, what the assistant keeps between steps and between sessions, and what each choice costs. Two terms carry most of it.</p>
+    <p>A <dfn>token</dfn> is the unit a model reads and writes. It can be a whole word, part of a word, or a single character, and the count depends on the model and the text (<a href="https://platform.claude.com/docs/en/about-claude/glossary">Claude Platform glossary</a>).</p>
+    <p>The <dfn>context window</dfn> is the space the model has to work in for one call, measured in tokens. Whatever is not inside the window, the model cannot use on that call.</p>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s2">The context window and tokens</a></li>
+      <li><a href="#s3">What is kept between steps, and what it costs</a></li>
+      <li><a href="#s4">Memory between sessions</a></li>
+      <li><a href="#s5">Retrieval from a long manual</a></li>
+      <li><a href="#practice">Deciding what the assistant keeps</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">3 min</span></h2>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>Name two ways an agent loop can stop.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>One way: the model writes a final answer with no tool request, so there is nothing left to run. If you named a second way, check it against what you learned in quiz 0001.</p>
+      </details>
+    </div>
+    <p>The model is called again after every tool result. So the question for the rest of this lesson is what that next call receives.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Your assistant gets "Is the bandsaw free Friday?" The model asks for check_calendar, the program runs it and sends back the result. The model is then called again to write its answer. What does that second call contain?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Close, but the model keeps nothing between calls on its own. Each call is built only from the input sent to it, so the earlier request has to be sent again.">Only the calendar result, because the model keeps its earlier request in memory.</button></li>
+        <li><button type="button" data-correct="false" data-why="The program does not hide the result from the model. It goes back in as part of the next input, which is how the model sees it.">Only the student's question, because the program does not send tool results on.</button></li>
+        <li><button type="button" data-correct="true" data-why="Each call sends the whole conversation so far, and the model answers from that input alone. Nothing else is needed on the model's side.">The student's question, the model's request, and the calendar result, sent again.</button></li>
+        <li><button type="button" data-correct="false" data-why="The model does not carry last session's chats unless something stores them and sends them back. Section 4 shows how that works.">Whatever the model remembers from the last session with this student.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option. Each call is built only from the input sent to it, so the student's question, the model's tool request and the calendar result all go back in.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>The context window and tokens <span class="section-time">4 min</span></h2>
+    <p>Take the assistant's first call for "Is the laser cutter free Tuesday?" Everything the model can use on that call is in the request the program sends. That request is the context window's contents for the call.</p>
+    <p>The window is the model's working memory for one call, and it is measured in tokens. Everything in the request counts toward it (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude Platform docs, context windows</a>). Four parts matter here, and each gets a plain definition:</p>
+    <ul>
+      <li>The <dfn>system prompt</dfn> is the standing instructions the program writes for the model, such as "You are the makerspace assistant. Only book trained students."</li>
+      <li>A <dfn>tool definition</dfn> is the description of one tool: its name, what it does and what inputs it takes. The model can only ask for tools it has been shown, so every definition is sent with every call.</li>
+      <li>A <dfn>tool request</dfn> is the model's output that asks the program to run a tool, and a <dfn>tool result</dfn> is what the program sends back.</li>
+      <li>The model's own writing counts too, including its <dfn>thinking</dfn>, the reasoning text some models write before answering, when that is turned on.</li>
+    </ul>
+    <p>The window is not the model's training data. It holds only what is in the request. Its size depends on the model: the docs list sizes from 200k up to 1M tokens, so check the window of the model your team picks.</p>
+
+    <aside class="note">The token counts in this lesson are invented to make the arithmetic easy. They are illustrative, not measured.</aside>
+
+    <figure>
+      <svg viewBox="0 0 640 190" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Bars showing the first call's input: system prompt about 400 tokens, tool definitions about 350, question about 20</title>
+        <g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+          <text x="0" y="52">System prompt</text>
+          <text x="0" y="107">Tool definitions</text>
+          <text x="0" y="157">Question</text>
+        </g>
+        <g stroke="currentColor" stroke-width="1.5">
+          <rect x="200" y="30" width="200" height="30" fill="var(--accent-soft)"/>
+          <rect x="200" y="85" width="175" height="30" fill="var(--accent-soft)"/>
+          <rect x="200" y="135" width="10" height="30" fill="var(--accent)"/>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+          <text x="410" y="52">about 400 tokens</text>
+          <text x="385" y="107">about 350 tokens</text>
+          <text x="220" y="157">about 20 tokens</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. The first call's input, drawn to scale. The bars add up to the whole request, not only the question the student typed, so the request is much bigger than the question.</figcaption>
+    </figure>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>The assistant's first call for "Is the laser cutter free Tuesday?" has a system prompt of about 400 tokens, six tool definitions of about 350, and the question of about 20. The model's reply is a tool request, not an answer.</p>
+      <ol>
+        <li>Add the input: 400 + 350 + 20 = 770 tokens. Everything sent counts, not only the question.</li>
+        <li>Check the window. 770 is far below a 1M window, so the call fits. Past the limit, the program has to shorten the request itself; the model does not do it for you, so check the docs for what your model's API does with an over-long request (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows</a>).</li>
+        <li>Note the output. The tool request is what this call writes. Section 3 shows why it costs money too.</li>
+      </ol>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>A bigger window means the model uses everything it is given and answers better. This is tempting, because a 1M-token window sounds like a library. But recall degrades as the window fills: the article calls this <dfn>context rot</dfn>, where the model's grip on the content gets weaker as the token count grows (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, effective context engineering</a>). More context is not automatically better, and every token is paid for on each call.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A student asks about the bandsaw, and the assistant needs three calls to answer. For the third call, which of these is NOT part of the context window?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Both are sent with every call, so they fill the window on the third call too.">The system prompt and the tool definitions, sent with each call.</button></li>
+        <li><button type="button" data-correct="true" data-why="The program keeps the database. Only what a tool returns reaches the model, and only that counts toward the window.">The whole booking database, which the program holds.</button></li>
+        <li><button type="button" data-correct="false" data-why="A tool result goes back to the model as input, so it counts toward the third call's window.">The tool results from the first and second calls.</button></li>
+        <li><button type="button" data-correct="false" data-why="The model's earlier output is part of the conversation sent back in, so it counts.">The model's own text from the first and second calls.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The second option. The database stays with the program. The model sees only what a tool returns, so only that counts.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>What is kept between steps, and what it costs <span class="section-time">5 min</span></h2>
+    <p>Take the bandsaw question through three calls: check the calendar, check the training record, then answer. Each call is a separate request. The program sends the whole history again each time, so the <dfn>input</dfn> (what a call receives) grows at every step. The model's writing is the <dfn>output</dfn> (what a call writes), and it grows too.</p>
+    <p>You pay for every input token on every call, and for every output token. The cost of one call is its input tokens times the input price, plus its output tokens times the output price. The cost of a run is the sum over its calls.</p>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>The question is "Is the bandsaw free Friday, and am I trained?" Each row is one call.</p>
+      <table>
+        <thead>
+          <tr><th>Call</th><th>Input tokens</th><th>What the input holds</th><th>Output tokens</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>1,000</td><td>System prompt, tool definitions, question</td><td>50 (request for check_calendar)</td></tr>
+          <tr><td>2</td><td>1,250</td><td>The above, plus the 50-token request and the 200-token calendar result</td><td>50 (request for check_training_record)</td></tr>
+          <tr><td>3</td><td>1,450</td><td>The above, plus the 50-token request and the 150-token training result</td><td>80 (final answer)</td></tr>
+          <tr><td>Run</td><td>3,700</td><td>Sum of the three calls</td><td>180</td></tr>
+        </tbody>
+      </table>
+      <ol>
+        <li>Input for the run: 1,000 + 1,250 + 1,450 = 3,700 tokens. Each call is billed for everything it receives, including what the program added after the last call.</li>
+        <li>Output for the run: 50 + 50 + 80 = 180 tokens. The tool requests are output, so they are billed.</li>
+        <li>Apply the prices. They are invented for arithmetic: $1 per million input tokens and $5 per million output tokens. Input: 3,700 &times; $1 &divide; 1,000,000 = $0.0037. Output: 180 &times; $5 &divide; 1,000,000 = $0.0009. One run costs $0.0046.</li>
+        <li>Scale it. 1,000 runs cost $4.60. Real prices change, so use the live pricing page for the model your team picks.</li>
+      </ol>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 640 220" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">Three horizontal bars, one per call, each longer than the last, drawn to the same scale</title>
+        <g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+          <text x="0" y="62">Call 1</text>
+          <text x="0" y="122">Call 2</text>
+          <text x="0" y="182">Call 3</text>
+        </g>
+        <g stroke="currentColor" stroke-width="1.5">
+          <rect x="100" y="40" width="200" height="30" fill="var(--accent-soft)"/>
+          <rect x="100" y="100" width="200" height="30" fill="var(--accent-soft)"/>
+          <rect x="300" y="100" width="10" height="30" fill="currentColor"/>
+          <rect x="310" y="100" width="40" height="30" fill="var(--accent)"/>
+          <rect x="100" y="160" width="200" height="30" fill="var(--accent-soft)"/>
+          <rect x="300" y="160" width="10" height="30" fill="currentColor"/>
+          <rect x="310" y="160" width="40" height="30" fill="var(--accent)"/>
+          <rect x="350" y="160" width="10" height="30" fill="currentColor"/>
+          <rect x="360" y="160" width="30" height="30" fill="var(--accent)"/>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+          <text x="312" y="62">1,000 tokens</text>
+          <text x="362" y="122">1,250 tokens</text>
+          <text x="402" y="182">1,450 tokens</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. The same run, drawn to scale. The pale block is the system prompt, tool definitions and question. Dark strips are tool requests and orange blocks are tool results. Notice that each call's input contains the one before it.</figcaption>
+    </figure>
+
+    <p>Look at what the table shows about cost control. The first 1,000 tokens are the same on every call: the system prompt and tool definitions are a fixed toll. A short, clear system prompt and tools you really need save money on every call of every run. And a run that takes ten calls costs far more than one that takes three, because each extra call resends everything before it. Cost grows faster than the number of steps.</p>
+
+    <div class="box worked">
+      <span class="label">Try it with the steps faded</span>
+      <p>A student asks: "Is the drill press free Thursday?" The first call has 800 input tokens and writes a 40-token request for check_calendar. The calendar result is 100 tokens. The second call writes a 60-token answer. Work out the input tokens for the run, then the output tokens.</p>
+      <details>
+        <summary>Show the steps</summary>
+        <ol>
+          <li>Call 1 input: 800.</li>
+          <li>Call 2 input: 800 + 40 + 100 = 940.</li>
+          <li>Run input: 800 + 940 = 1,740. Run output: 40 + 60 = 100.</li>
+          <li>With the invented prices, input costs 1,740 &times; $1 &divide; 1,000,000 = $0.00174, output costs 100 &times; $5 &divide; 1,000,000 = $0.0005, so about $0.0022 per run.</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>Two linked ideas. First, the model remembers its earlier steps, so the input does not grow. Second, only the final answer costs anything, because tool requests are free. Both feel right: a run looks like one conversation, and a tool request looks like nothing. Both are wrong. Call 3 is billed for the request and result from calls 1 and 2, and the tool request is output, which is billed.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Is the sander free Monday? Call 1 has 900 input tokens and writes a 40-token tool request. Call 2 has the 40-token request and a 120-token tool result added to its input, and writes the final answer. How many input tokens does the whole run use?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That is the second call alone. The first call also cost input tokens, and both calls are billed.">1,060 tokens.</button></li>
+        <li><button type="button" data-correct="false" data-why="That is the first call alone. Every call the model makes is billed for its input, including the second one.">900 tokens.</button></li>
+        <li><button type="button" data-correct="true" data-why="The first call used 900 and the second used 1,060, because it carries the 40-token request and the 120-token result. Both count.">1,960 tokens.</button></li>
+        <li><button type="button" data-correct="false" data-why="You added the 120-token result to the first call's input but left out the 40-token request. The second call carries the request as well.">1,020 tokens.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>1,960 tokens. Call 1 receives 900. Call 2 receives 900, plus the 40-token request, plus the 120-token result, which is 1,060. Add them: 1,960.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>Memory between sessions <span class="section-time">4 min</span></h2>
+    <p>Dana passed the laser cutter induction in early November. In December Dana comes back to book. Does the assistant know?</p>
+    <p>Not by itself. Nothing carries over between sessions unless a program stores it and loads it back into the input at the start of the next session. The stored fact is the <dfn>memory</dfn> between sessions, and it lives outside the model.</p>
+    <p>It can take three forms. A <strong>record</strong> is structured data, such as one row for each student's training status. A <dfn>memory file</dfn> is a file the model reads and writes through a tool. A <strong>notes file</strong> is free text the assistant keeps for itself, such as "Dana prefers morning slots".</p>
+    <p>In all three, the model only asks; the program does the storing. The memory tool docs say the model makes memory requests and your application carries them out, so the memory lives in your application, not in the model (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Claude Platform docs, memory tool</a>).</p>
+    <p>Notes also help inside one long task. When a run grows so long that its history no longer fits, or costs too much, the agent can write key facts to a notes file and later read them back, instead of resending everything. The Anthropic article calls this structured note-taking, and describes a related trick, compaction, where a long history is summarised and the run continues from the summary (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, effective context engineering</a>). Both trade detail for a smaller input, so decide what must never be lost, such as a student's safety training, before you let anything be summarised.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 150" role="img" aria-labelledby="fig4-title">
+        <title id="fig4-title">Four boxes in a row: session 1 chat, program saves the fact, record outside the model, session 2 loads the record</title>
+        <defs>
+          <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="10" y="40" width="130" height="70" rx="8"/>
+          <rect x="172" y="40" width="130" height="70" rx="8"/>
+          <rect x="334" y="40" width="130" height="70" rx="8" style="stroke: var(--accent)"/>
+          <rect x="496" y="40" width="130" height="70" rx="8"/>
+          <line x1="141" y1="75" x2="168" y2="75" marker-end="url(#arrow3)"/>
+          <line x1="303" y1="75" x2="330" y2="75" marker-end="url(#arrow3)"/>
+          <line x1="465" y1="75" x2="492" y2="75" marker-end="url(#arrow3)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="75" y="68">Session 1</text>
+          <text x="75" y="92">chat</text>
+          <text x="237" y="68">Program</text>
+          <text x="237" y="92">saves fact</text>
+          <text x="399" y="68" style="fill: var(--accent)">Record</text>
+          <text x="399" y="92" style="fill: var(--accent)">outside model</text>
+          <text x="561" y="68">Session 2</text>
+          <text x="561" y="92">loads record</text>
+        </g>
+      </svg>
+      <figcaption>Figure 3. The model works in the two session boxes and keeps nothing between them. The program does the saving and the loading, so a fact survives only if code for that step is written.</figcaption>
+    </figure>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>Dana's training record is one line: student Dana, laser cutter induction passed on 2026-11-02. It is about 20 tokens (illustrative).</p>
+      <ol>
+        <li>Store the fact. The front desk writes the line to the record after the induction. The model will not remember it, so the record is the only place it lives.</li>
+        <li>Load it at the start of session two. The program puts the line into the input of the first call.</li>
+        <li>Answer from the input. The model reads the line and replies "Yes, you are cleared." The model did not remember Dana. The program did.</li>
+        <li>Count the cost. The line adds about 20 tokens to each call. A whole past chat can run to thousands. So store the facts, not the transcripts.</li>
+        <li>Update, do not append. When Dana's record changes, the program rewrites that one line. If it appended a new line for every visit, the record would grow on every call that loads it, and the cost would grow with it.</li>
+      </ol>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>The assistant learns each student automatically from their chats. This is tempting, because a chat feels like the assistant knows you. But a chat does not change the model. Only what the program stores and loads again carries over. Without a record, a new session starts blank, however many chats came before it.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A student, Omar, passed the bandsaw induction at the front desk yesterday. Where should that fact go so that the assistant knows it tomorrow?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="A stored record that the program loads at the start of each session is how the fact reaches the model next time.">In his training record, which the program loads at the start of each session.</button></li>
+        <li><button type="button" data-correct="false" data-why="Nothing is read automatically. A transcript comes back only if the program stores it and sends it in, and it costs many tokens each time.">In the chat transcript, which the assistant will read automatically next time.</button></li>
+        <li><button type="button" data-correct="false" data-why="The model keeps nothing between sessions by itself. The fact must be stored outside the model.">In the model's own memory of this chat, so the next session picks it up.</button></li>
+        <li><button type="button" data-correct="false" data-why="Bookings show when someone booked, not whether they passed an induction. The assistant can only know what was recorded.">Nowhere; the model can work out his status from his booking history.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The first option. The fact goes into a stored record, and the program loads that record at the start of each session.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>Retrieval from a long manual <span class="section-time">4 min</span></h2>
+    <p>The laser cutter manual is 120 pages, about 60,000 tokens (illustrative). A student asks which focus height to use for 3 mm acrylic. Must all 60,000 tokens go into the input?</p>
+    <p><dfn>Retrieval</dfn> puts only the relevant passages into the window, and looks them up when the question needs them. The manual is split into passages with headings, and the passages are stored. A search tool takes the question and returns the best few passages. Those passages are the only manual text in the window. The Anthropic article describes this as just-in-time retrieval, and notes that lookup at run time needs good search and good guidance for the model (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, effective context engineering</a>).</p>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>The search tool returns three passages totalling 700 tokens. The rest of the input, the system prompt, the tool definitions and the question, is about 1,500 tokens.</p>
+      <ol>
+        <li>Retrieved input: 1,500 + 700 = 2,200 tokens.</li>
+        <li>Whole-manual input: 1,500 + 60,000 = 61,500 tokens. That is about 28 times as much, on every call that loads it.</li>
+        <li>Apply the invented price of $1 per million input tokens. Retrieval costs 2,200 &times; $1 &divide; 1,000,000 = $0.0022 per call. The whole manual costs $0.0615 per call.</li>
+        <li>Count the search itself. The search request is one more output, and the three passages arrive as input on the next call. Both are billed, as in section 3, so the retrieved passages are the only manual text that adds cost.</li>
+      </ol>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>Load the whole manual so nothing is missed. This feels safe, because the answer must be somewhere in there. But every call pays for every page, and the article's point is that recall degrades as the window fills (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, effective context engineering</a>). A search that returns the right passage beats a full manual that buries it. The check is simple: if a passage would not change the answer, it should not be in the window.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>The bandsaw manual has 300 pages. A student asks how to set blade tension for resawing. The search tool returns a lathe passage. Which change would most help the assistant find the right page?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="This costs far more on every call, and more tokens can make recall worse. Retrieval exists so you do not do this.">Put the whole 300-page manual into every call, so the right page is always there.</button></li>
+        <li><button type="button" data-correct="true" data-why="Headings let the search match the question to the right section, and a few passages keep the window small. The model can see which section each came from.">Split the manual by heading, and return the top few passages with their headings.</button></li>
+        <li><button type="button" data-correct="false" data-why="Too many passages dilute the answer and fill the window. Return the few best matches, not every match.">Return every passage that mentions "blade", so nothing is missed.</button></li>
+        <li><button type="button" data-correct="false" data-why="The model's training does not include your bandsaw's manual, and its answer may be wrong or out of date. The manual is the source.">Skip the search and let the model answer from what it learned in training.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The second option. Headings let the search find the right section, and returning a few passages keeps the input small.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice: deciding what the assistant keeps <span class="section-time">4 min</span></h2>
+    <p>For each fact the assistant needs, choose where it lives. There are four places: in this call's input, in a record between sessions, in a manual to retrieve, or in an outside system that a tool changes. A fact costs input tokens only on the calls that receive it, so the choice matters on every call.</p>
+    <p>Ask two questions of each fact. Does every call need it, or only some calls? Does it have to survive past this session? The answers point to one place, and a fact that needs neither question's answer should stay out of the input altogether.</p>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A student asks: "Can I use the lathe Tuesday 2 to 4 pm, and am I trained?" For each fact the answer needs, find where it lives and when it reaches the input.</p>
+      <table>
+        <thead>
+          <tr><th>Fact</th><th>Where it lives</th><th>When it reaches the input</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>The assistant's rules</td><td>System prompt</td><td>Every call</td></tr>
+          <tr><td>What each tool does</td><td>Tool definitions</td><td>Every call, and they cost tokens</td></tr>
+          <tr><td>Free slots on Tuesday</td><td>Booking calendar</td><td>Only when check_calendar is called</td></tr>
+          <tr><td>Training status</td><td>Student record</td><td>Loaded at session start</td></tr>
+          <tr><td>Lathe safety passage</td><td>Manual, via search</td><td>Only if the question needs it, so not in this run</td></tr>
+          <tr><td>The new booking</td><td>Booking calendar, written by a tool</td><td>Saved outside the chat</td></tr>
+        </tbody>
+      </table>
+      <p>Read the third column as the cost rule. The chat history stays small because each fact lives where it is needed, and only the calls that need it pay for it.</p>
+    </div>
+
+    <p>Notice the trade-offs hidden in the table. A fact in the system prompt is always there but always paid for. A fact behind a tool costs nothing until the model asks, but the model must know the tool exists and ask for it, and that costs a request and a result. A fact in the record is cheap and short, but only if someone keeps it up to date. There is no free place; each choice moves the cost somewhere else, and your job at the design review is to say where, and why.</p>
+
+    <div class="box worked">
+      <span class="label">Try it with the steps faded</span>
+      <p>The assistant must handle these four facts: the opening hours of the makerspace (never change), whether Priya has passed the 3D printer induction (changes rarely), the printer's filament-change steps (a long manual page, needed in one question in fifty), and whether the printer is free at 4 pm today (changes by the hour). Decide where each lives.</p>
+      <details>
+        <summary>Show a defensible answer</summary>
+        <ul>
+          <li>Opening hours: the system prompt. They are short, needed often, and never change.</li>
+          <li>Priya's induction: the student record, loaded at session start.</li>
+          <li>Filament-change steps: the manual, found by search only when asked.</li>
+          <li>Printer free at 4 pm: the booking calendar, read by a tool at the moment of the question, because a stored copy would be out of date.</li>
+        </ul>
+        <p>Different teams could place opening hours in a tool instead. What matters is that you can say why.</p>
+      </details>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>Put everything the assistant might need into the prompt. This is tempting, because the prompt is the one place the model reliably sees. But every fact in the prompt is paid for on every call, including the calls where it is not needed.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A student asks the assistant to book the sander for Friday, and then asks how to clean its dust bin. Which design keeps context small and cost low?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Each fact lives where it is needed: the record, the passage, and the calendar. The booking is saved by the calendar, not by the chat.">Load the training record, fetch the dust bin passage, and have a tool book it.</button></li>
+        <li><button type="button" data-correct="false" data-why="Every call would pay for all those chats, and most have nothing to do with this student. Keep only what this request needs.">Keep every earlier chat with every student in each call, to miss nothing.</button></li>
+        <li><button type="button" data-correct="false" data-why="The manual is most of the cost here, and only one passage answers the question. Retrieve that passage.">Send the whole 200-page sander manual with the booking, so the answer is grounded.</button></li>
+        <li><button type="button" data-correct="false" data-why="An assumption about training is the wrong fact to guess. The record is short and cheap to load, and it decides whether the booking should go ahead.">Leave out the training record and assume the student is trained, since most are.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The first option. The record, one passage and a calendar tool each supply their fact, and nothing else is sent.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A run of the same kind has three calls, with 1,300, 1,450 and 1,600 input tokens, and 60 output tokens per call. Input costs $1 per million tokens and output $5 per million. What does 1,000 such runs cost?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That is the input cost alone. The output tokens are billed too, at their own price.">$4.35.</button></li>
+        <li><button type="button" data-correct="false" data-why="You priced the input tokens at the output rate of $5 per million. Input is $1 per million here, so check each price against its own tokens.">$21.75.</button></li>
+        <li><button type="button" data-correct="false" data-why="That is the cost of one run. Multiply by 1,000 for 1,000 runs.">$0.00525.</button></li>
+        <li><button type="button" data-correct="true" data-why="Input is 4,350 tokens, which is $0.00435 per run. Output is 180 tokens at $5 per million, which is $0.0009 per run. Together $0.00525 per run, so $5.25 per 1,000 runs.">$5.25.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>$5.25. Input is 1,300 + 1,450 + 1,600 = 4,350 tokens at $1 per million, which is $0.00435 per run. Output is 3 &times; 60 = 180 tokens at $5 per million, which is $0.0009 per run. Per run, $0.00525; times 1,000 runs, $5.25.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>The context window is the model's working memory for one call, measured in tokens. Everything in the call counts.</li>
+        <li>Each call resends the history, so the input grows at each step, and the cost grows with it.</li>
+        <li>Nothing carries over between sessions unless a program stores it and loads it back.</li>
+        <li>Retrieval loads only the passages a question needs. Notes and records keep facts that outlast the window.</li>
+        <li>Decide, fact by fact, where each one lives.</li>
+      </ul>
+      <p>Three things to carry into your design review. The model sees only what is in the request, so "what does the assistant know?" always means "what did we put in the input?". Cost is the sum over every call, so shorter inputs and fewer calls both save money. And memory is a design decision your team makes: what to store, in what form, and when to load it.</p>
+      <p><strong>Say it in your own words:</strong> Explain to a teammate why the assistant loads Omar's training record rather than remembering Omar. Say what the record costs on each call.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read or watch next:</strong> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>, from Anthropic Engineering. It is the primary source for this lesson: context as a limited budget, context rot, just-in-time retrieval, and notes kept outside the window.</p>
+    <ul>
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>: the official list of what fills the window on each call.</li>
+      <li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a>: how memory between sessions is stored, and who runs the storage.</li>
+      <li><a href="https://platform.claude.com/docs/en/about-claude/glossary">Glossary</a>: short official definitions of token and context window, to check vocabulary before a design review.</li>
+      <li><a href="../cheatsheets/context-and-memory.html">Cheat sheet: context and memory</a>: the token and window definitions, the cost formula, and the table of where each fact lives.</li>
+    </ul>
+    <p>Real prices differ from the invented ones used here, and they change, so check the provider's current pricing page for the model your team picks before you put a number in front of your sponsor.</p>
+    <p>When you read the article, watch for the places where it trades a cost for a benefit. Those are the decisions you will need to defend at the design review.</p>
+    <p><strong>Test it with others:</strong> the makerspace front desk staff, and the students who use the booking system. Ask whether the assistant's answers about training status and bookings match what staff actually do.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  // Practice checks: mark the chosen option and explain it at once.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. What makes a system an agent is the loop itself: the model picks an action, the program runs it, and the result comes back for the next step. A longer prompt or a bigger context window changes what one call can hold, but it does not change that structure, and memory of past chats is not automatic."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. At that point the model outputs a structured request that names check_calendar and gives the laser cutter and tomorrow's date as arguments. The program then runs the tool, so the model never opens the booking system or runs the tool's code itself."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose 'No change; left to run longer, it will eventually fix the bug.' The agent is repeating the same edit and getting the same failing test, so more steps add nothing, and all 40 steps are already in its context. The fix is a stopping condition, such as a step limit that ends the loop and hands the problem back to a person. The belief behind your pick, that a run left going will eventually succeed, is tempting because it sounds like persistence, but a loop with no limit can run forever on a fix that never works."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right: three tool requests plus one final answer make four model calls. The reasoning is off, though, because you wrote 'The model can only run one tool itself each time it's called, so it runs check_calendar.' The model never runs a tool; it only asks for one, and the program runs each tool between model calls. Believing the model runs its own tools is tempting because the request and the result seem to happen in one exchange, but they are separate steps."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and you gave both halves: the result goes back in as the next input, and the model uses it to decide its next step. The key idea is that the model only sees what the program places in its input, so the program has to send each result back before the model is called again."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You are right that the name matters, since it tells the model what kind of tool this is. A name alone is not enough, though: the model chooses from the whole description it is given, which covers what the tool does and the parameters it takes. Add that to your answer, for example: the model reads each tool's description, such as what check_calendar does, and picks the one that fits the request."
+    }
+  ],
+  "summary": "You have the core of the agent loop: the model picks an action, the program runs it, the result goes back in as the next input, and the model decides from there. The one thing to fix is who runs the tools. The model only asks for a tool; the program runs it between model calls, and that split is what a step count and a loop's stopping point depend on. Next, trace the laser-cutter request on paper again, marking each step as either a model call or a program action, and then check where the loop would stop if a tool kept failing."
+}

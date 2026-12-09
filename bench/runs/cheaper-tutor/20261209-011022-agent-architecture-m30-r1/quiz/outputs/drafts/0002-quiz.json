@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In this quiz, \"control flow\" means the decision of which step runs next. Which description fits an agent, as opposed to a workflow?",
+      "options": [
+        {"id": "a", "text": "Fixed code runs the same steps in the same order, and calls the model only to write text"},
+        {"id": "b", "text": "The model chooses after each result which tool to call next, or whether to stop"},
+        {"id": "c", "text": "A programmer's if-statement picks the next step, and the model only fills in its text"},
+        {"id": "d", "text": "A fixed schedule runs the same chain of prompts, with no step ever chosen at run time"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace assistant handles every booking message the same way. Step 1: the model extracts the machine and date from the message. Step 2: the program calls check_calendar with them. Step 3: the model writes the reply. The program always runs these three steps in this order, and nothing the model writes can change which step runs next. Who owns the control flow (which step runs next) here?",
+      "options": [
+        {"id": "a", "text": "The model, because it writes the extracted fields and the final reply"},
+        {"id": "b", "text": "The student, because their message decides what the assistant does"},
+        {"id": "c", "text": "The model and the program equally, because both take part in every request"},
+        {"id": "d", "text": "The program, because its code fixes the order of the steps in advance"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "After each booking, the assistant must always do the same three things in the same order: read the booking, fill in a confirmation template, and have the model write one friendly sentence to add. The task never changes, and the team's model budget is small, so cost per request matters most. Which design is the better choice for this task, judged on cost per request?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow of three steps, with one model call for the friendly sentence"},
+        {"id": "b", "text": "An agent with three tools, which decides at each step what to do next"},
+        {"id": "c", "text": "An agent with three tools and a larger model, to make sure the order is right"},
+        {"id": "d", "text": "An agent with three tools and a step limit, so that its cost is capped"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which request is the strongest case for letting the model own the control flow, judged on one criterion: the number and order of steps cannot be known before the request arrives?",
+      "options": [
+        {"id": "a", "text": "\"Is the laser cutter free on Friday at 3 pm?\", answered by one calendar lookup"},
+        {"id": "b", "text": "\"Remind me before my booking\", handled by the same steps every time"},
+        {"id": "c", "text": "\"Which machine can make this part, and is it free?\", where each lookup depends on the last"},
+        {"id": "d", "text": "\"Cancel my booking\", handled by finding the booking and then deleting it"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Each model call either requests exactly one tool or writes the final answer, and every call costs the same; ignore the size of each call. A fixed workflow answers a request with exactly 2 model calls. An agent handling the same request calls 5 tools one after another and then writes its final answer. For 100 requests, how many more model calls does the agent make than the workflow in total?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In a fixed workflow, something about each request is known before it runs, which is why its cost per request is easy to predict. In an agent, the model decides it at run time. In a few words, what is it?"
+    }
+  ]
+}

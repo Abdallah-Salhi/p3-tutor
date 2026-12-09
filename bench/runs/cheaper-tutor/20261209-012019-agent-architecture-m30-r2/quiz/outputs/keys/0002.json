@@ -1,0 +1,45 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The difference is who owns the control flow: in a workflow, code fixes the path in advance; in an agent, the model chooses the next step at run time. Counting model calls (c) is wrong because a workflow can chain several calls, and memory (d) is a separate idea from control flow."
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "The model picks the next tool or the final answer each time, so it owns the control flow and this is an agent. The program running the tools (a) happens in agents too, and a fixed tool list (b) does not fix the order in which tools are used; the student only supplies the question (c)."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "After the label, the program alone decides every step, so the code owns the control flow and this is a workflow (routing). A model-assisted step does not make an agent; ownership of the next step does."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "When the steps are known and never change, code can run them directly and no model calls are spent choosing the order, which is cheapest. Agents are not required just because tools are used (b), workflows can still call a model to write text (c), and extra checking costs more, against the stated goal (d)."
+    },
+    {
+      "id": "q5",
+      "answer": 2,
+      "tolerance": 0,
+      "rationale": "The agent makes 3 model calls (check_calendar request, book_machine request, final answer) against the workflow's 1, so 2 more. These extra calls are what it costs to let the model own the control flow when the steps were fixed anyway. An answer of 3 gives the agent's total, and 1 forgets one of the two tool requests."
+    },
+    {
+      "id": "q6",
+      "answer": "the steps cannot be listed in advance",
+      "accepted": [
+        "the steps can't be listed in advance",
+        "the steps cannot be known in advance",
+        "the steps can't be known in advance",
+        "the steps are not known in advance",
+        "the possible paths cannot be predicted in advance",
+        "the steps are unpredictable",
+        "the steps can't be fixed in advance"
+      ],
+      "rationale": "A fixed workflow needs every path written in code beforehand; when the paths cannot be listed in advance, the model must choose the next step at run time, which is an agent. An answer such as 'the task is hard' or 'it uses tools' misses that unpredictable steps are the reason."
+    }
+  ]
+}

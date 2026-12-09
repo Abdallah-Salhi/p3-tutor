@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In this quiz, \"control flow\" means which step runs next. Which statement correctly tells a workflow apart from an agent?",
+      "options": [
+        {"id": "a", "text": "In a workflow the model picks each next step; in an agent the code fixes the order"},
+        {"id": "b", "text": "In an agent the model picks each next step; in a workflow the code fixes the order"},
+        {"id": "c", "text": "A workflow calls the model just once, while an agent calls the model many times"},
+        {"id": "d", "text": "An agent keeps memory between sessions, while a workflow forgets everything each time"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace assistant is given the tools check_calendar, search_manuals and book_machine, plus the goal of helping the student. The program passes the goal and tools to the model, runs whatever tool comes back requested, returns the result, and repeats until a final answer is written. In this design, who owns the control flow (which step runs next)?",
+      "options": [
+        {"id": "a", "text": "The code, because the program is what actually runs every tool"},
+        {"id": "b", "text": "The code, because the list of tools is fixed in advance"},
+        {"id": "c", "text": "The student, because the question starts each request"},
+        {"id": "d", "text": "The model, because it chooses which tool to call next"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace assistant first asks the model to label each question as \"booking\", \"manual\" or \"other\". Then the program runs a procedure for that label, written in advance with its steps in a set order. Assume the model only outputs the label. Judging by who decides which step runs next once the label exists, what is this design?",
+      "options": [
+        {"id": "a", "text": "A workflow: the program owns every later step, though the model chose the label"},
+        {"id": "b", "text": "An agent: the model owns the later steps, because its label chose the path"},
+        {"id": "c", "text": "An agent: the model owns the later steps, because it read the question's wording"},
+        {"id": "d", "text": "Neither: a design with any model-assisted step is a third kind of system"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The booking step of your assistant always runs the same three actions in the same order: check the calendar for the requested slot, confirm the slot is free, then write the booking. If the slot is taken, the step reports that and stops; it never searches for another slot. Your goal is the lowest cost per request. Which design is the better choice for this step, and why?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because the code can run known steps without paying the model to choose them"},
+        {"id": "b", "text": "An agent, because any task that uses tools needs the model to choose which tool comes next"},
+        {"id": "c", "text": "A fixed workflow, because a workflow never needs the model to write anything for the student"},
+        {"id": "d", "text": "An agent, because a model that rechecks each step makes fewer mistakes than fixed code"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your assistant handles one booking request in two designs. Workflow: code checks the calendar and writes the booking itself, and the model is called exactly once, to write the confirmation message. Agent: the model is called once per tool request and once to write the final answer; it requests check_calendar, then book_machine, then writes the final answer. Assume no other model calls. How many more model calls does the agent use than the workflow for this request?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "For one part of the assistant, the questions could need the manuals, the calendar, both, or a question back to the student, and no one can write down in advance every path a request might take. In a few words, what is true about this part's steps that makes an agent a better fit than a fixed workflow for handling unknown paths?"
+    }
+  ]
+}

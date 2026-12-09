@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. What makes a system an agent is the loop itself: the model picks an action, the program runs it, and the result comes back for the next step. A longer prompt or a bigger context window changes what one call can hold, but it does not change that structure, and memory of past chats is not automatic."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. At that point the model outputs a structured request that names check_calendar and gives the laser cutter and tomorrow's date as arguments. The program then runs the tool, so the model never opens the booking system or runs the tool's code itself."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose 'No change; left to run longer, it will eventually fix the bug.' The agent is repeating the same edit and getting the same failing test, so more steps add nothing, and all 40 steps are already in its context. The fix is a stopping condition in the program: for example, after 10 tries at the same failing test, the loop ends and reports the error to a student or teammate. Your belief is tempting because it sounds like persistence, but a loop with no limit can run forever, and spend your budget, on a fix that never works."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right: three tool requests plus one final answer make four model calls. The reasoning is off, though, because you wrote 'The model can only run one tool itself each time it's called, so it runs check_calendar.' The model never runs a tool; it only asks for one, and the program runs each tool between model calls. Believing the model runs its own tools is tempting because the request and the result seem to happen in one exchange, but they are separate steps."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and you gave both halves: the result goes back in as the next input, and the model uses it to decide its next step. The key idea is that the model only sees what the program places in its input, so the program has to send each result back before the model is called again."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You are right that the name matters, since it tells the model what kind of tool this is. A name alone is not enough, though: the model chooses from the whole description it is given, which covers what the tool does and the parameters it takes. Add that to your answer, for example: the model reads each tool's description, such as what check_calendar does, and picks the one that fits the request."
+    }
+  ],
+  "summary": "You have the loop's core down: the model picks an action, the program runs it, and the result goes back in as the next input. Two things to fix. First, the loop needs a stopping condition set by the program (q3), because a stuck agent never fixes itself by running longer. Second, the model only asks for tools and the program runs them (q4), and the model picks a tool from its written description, not just its name (q6). Next step: redraw the laser-cutter trace marking each step as a model call or a program action, then add where the loop stops if check_calendar keeps failing, and retake the quiz from memory."
+}

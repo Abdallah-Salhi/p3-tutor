@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "An agent owns its control flow: the model decides after each result what happens next, including when to stop. In a, c and d, code or a schedule fixes the next step, which makes them workflows."
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "The order of steps is fixed in the program, so the program owns the control flow even though the model is called twice. Using a model inside a step does not make a system an agent; choosing the next step does. Picking a or c shows the belief that any model involvement makes it an agent."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The steps never vary, so a fixed workflow needs only one model call and has a known cost. Each agent option adds model calls to decide the next step, and a step limit caps the worst case but still pays for decisions the code could make for free."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Only c has steps that depend on what earlier steps return, so neither the number nor the order can be written down in advance; that is where the model owning the control flow pays off. The others follow a known fixed sequence."
+    },
+    {
+      "id": "q5",
+      "answer": 400,
+      "tolerance": 0.5,
+      "rationale": "The agent makes 5 tool-request calls plus 1 final call, which is 6 per request, against 2 for the workflow: 4 extra per request, so 400 for 100 requests. An answer of 300 forgets the final-answer call; 600 forgets to subtract the workflow's calls."
+    },
+    {
+      "id": "q6",
+      "answer": "the number and order of the steps",
+      "accepted": ["the steps", "the sequence of steps", "the order of steps", "the number of steps", "the number of model calls", "the steps and their order", "number and order of steps", "which steps run"],
+      "rationale": "In a workflow the code fixes which steps run and in what order, so the number of model calls is known in advance. In an agent the model chooses these at run time, so the cost varies."
+    }
+  ]
+}

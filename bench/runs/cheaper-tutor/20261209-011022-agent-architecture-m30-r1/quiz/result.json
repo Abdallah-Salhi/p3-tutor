@@ -1,0 +1,139 @@
+{
+  "duration_api_ms": 144559,
+  "stop_reason": "end_turn",
+  "session_id": "df0bf28d-81f8-4aba-bfe8-f9186e54650e",
+  "total_cost_usd": 0.31944321500000006,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 400,
+    "cache_read_input_tokens": 49473,
+    "output_tokens": 142,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 400,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 142,
+        "cache_read_input_tokens": 49473,
+        "cache_creation_input_tokens": 400,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 400
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 11981,
+      "cacheReadInputTokens": 366249,
+      "cacheCreationInputTokens": 38826,
+      "webSearchRequests": 0,
+      "costUSD": 0.31178690000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2914,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 38826,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 12146,
+      "cacheReadInputTokens": 20234,
+      "cacheCreationInputTokens": 11043,
+      "webSearchRequests": 0,
+      "costUSD": 0.0076563149999999995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 10184,
+      "cacheCreationEphemeral5mInputTokens": 11043,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "That task is already done, so I haven't written anything new. The reviewer's report came back and I applied its findings. I then wrote these three files:\n\n- `quizzes/0002.json`\n- `keys/0002.json`\n- `review-records/0002-quiz.md`\n\nThe quiz has six questions on O4.\n\nI'm leaving the files as they are. Quizzes and keys are never changed once written, so if you want changes, that would mean a new quiz.",
+  "ttft_ms": 1711,
+  "type": "result",
+  "duration_ms": 1721,
+  "uuid": "3b81ff6a-cf0b-4b21-9481-f203611a76d9",
+  "ttft_stream_ms": 552,
+  "time_to_request_ms": 66,
+  "first_content_frame_ms": 552,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 142,
+      "cacheReadInputTokens": 49473,
+      "cacheCreationInputTokens": 400,
+      "webSearchRequests": 0,
+      "costUSD": 0.007975300000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 400,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z",
+  "written_at": "2026-12-09T01:14:01.939Z"
+}

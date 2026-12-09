@@ -1,0 +1,128 @@
+{
+  "duration_api_ms": 95398,
+  "stop_reason": "end_turn",
+  "session_id": "dcf7b696-8456-4c36-b238-ffb15c42d14c",
+  "total_cost_usd": 0.22806990999999996,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4041,
+    "cache_read_input_tokens": 82661,
+    "output_tokens": 3146,
+    "output_tokens_details": {
+      "thinking_tokens": 66
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4041,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 579,
+        "cache_read_input_tokens": 41841,
+        "cache_creation_input_tokens": 3020,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3020
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 5157,
+      "cacheReadInputTokens": 299444,
+      "cacheCreationInputTokens": 33814,
+      "webSearchRequests": 0,
+      "costUSD": 0.2168144,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 156,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 33814,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 11560,
+      "cacheReadInputTokens": 32976,
+      "cacheCreationInputTokens": 41158,
+      "webSearchRequests": 0,
+      "costUSD": 0.01125551,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7491,
+      "cacheCreationEphemeral5mInputTokens": 41158,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxffmnq6-635090f2"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded submission s2 for quiz 0001: 3 correct, 2 partial and 1 wrong. The grades are in `grades/0001-s2.json`.\n\n| Item | Verdict | Note |\n|---|---|---|\n| q1 | correct | The loop is what makes a system an agent. |\n| q2 | correct | The model outputs a request naming `check_calendar`, with arguments. |\n| q3 | wrong (M6) | You chose \"no change; it will eventually fix the bug.\" A stuck agent needs a stopping condition set by the program, such as a step limit. |\n| q4 | partial (M4) | Your count of 4 is right. But you wrote that the model runs the tools itself, when it only asks for them and the program runs them. |\n| q5 | correct | The result goes back in as the next input. |\n| q6 | partial | The name matters, but the model chooses from the tool's whole description, not just its name. |\n\n**What you have down:** the loop itself, what the model outputs when it picks a tool, and why results go back in as input.\n\n**What to fix:** the program sets the stopping condition, because a stuck agent won't fix itself by running longer. The program, not the model, runs the tools. And the model picks a tool from its written description, not just its name.\n\n**Next step:** redraw the laser-cutter trace, marking each step as a model call or a program action. Add where the loop stops if `check_calendar` keeps failing, then retake the quiz from memory.\n\nThe reviewer made two points and I changed the draft for both. The summary now covers q3, q4 and q6, and q3 now has a concrete stopping-condition example. I also wrote `review-records/0001-s2-grade.md`, learning record 0003, and updated `NOTES.md`. Submission s1 hasn't been graded.",
+  "ttft_ms": 4642,
+  "type": "result",
+  "duration_ms": 23278,
+  "uuid": "69d761f0-feb4-4631-958b-8734955da58b",
+  "ttft_stream_ms": 4117,
+  "time_to_request_ms": 54,
+  "first_content_frame_ms": 4117,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-19T11:00:24.961Z",
+  "written_at": "2026-12-09T01:11:57.612Z"
+}

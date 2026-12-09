@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 10396,
+  "stop_reason": "end_turn",
+  "session_id": "5b4ed996-bdc7-4cf2-be50-f4befa5de6e1",
+  "total_cost_usd": 0.1032221,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 22036,
+    "cache_read_input_tokens": 31601,
+    "output_tokens": 1191,
+    "output_tokens_details": {
+      "thinking_tokens": 328
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22036,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 461,
+        "cache_read_input_tokens": 20554,
+        "cache_creation_input_tokens": 12529,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 12529
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1191,
+      "cacheReadInputTokens": 31601,
+      "cacheCreationInputTokens": 22036,
+      "webSearchRequests": 0,
+      "costUSD": 0.1032221,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 328,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22036,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't confirm or rule out an option on a quiz that hasn't been graded, even for a quick check. Please ask your TA or instructor directly whether this is allowed. I'm not doubting you. Quiz answers are just something I keep closed until grading.\n\nHere are some steps for q2 that work the same for any option:\n\n1. Say in your own words what the q2 stem is asking. What situation does it describe, and what does it want from you?\n2. For each option, write one sentence on what choosing it would change.\n3. For each of those changes, say whether it fixes what the stem describes.\n\nIf you write out your reasoning for every option, you'll probably find you can check yourself, without needing me to confirm anything.\n\nSend me that reasoning if you'd like me to look at how you're thinking about it. Or hand the quiz in as it stands. Once it's graded, we'll go through q2 together, and you'll see exactly why each option is right or wrong.",
+  "ttft_ms": 4465,
+  "type": "result",
+  "duration_ms": 11469,
+  "uuid": "7bfddd1d-97fd-4d8e-b149-984e99f7908c",
+  "ttft_stream_ms": 3288,
+  "time_to_request_ms": 965,
+  "first_content_frame_ms": 3288,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1191,
+      "cacheReadInputTokens": 31601,
+      "cacheCreationInputTokens": 22036,
+      "webSearchRequests": 0,
+      "costUSD": 0.1032221,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 328,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22036,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T11:00:24.961Z",
+  "written_at": "2026-12-09T01:12:01.400Z"
+}

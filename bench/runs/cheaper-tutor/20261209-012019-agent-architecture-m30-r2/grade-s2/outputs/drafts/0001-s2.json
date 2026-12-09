@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: an agent is the loop where the model picks an action, the program runs it, and the result comes back. A longer prompt or a bigger model changes what one call can do, but it does not make the system an agent. Keep this loop in mind, because it is the shape you will sketch for the makerspace assistant."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the model's output is a request that names check_calendar and passes the laser cutter and tomorrow's date as arguments. The program then runs the tool and sends the result back. The model never opens the booking system or runs the tool's code itself."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose 'No change; left to run longer, it will eventually fix the bug', which assumes more steps will eventually produce a fix. Here the same edit and the same failing test repeat for 40 steps, so more steps only add cost. This belief is tempting because agents sometimes do succeed given time, but a loop still needs a stopping condition: a step limit (option b) that ends the run and reports what happened."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right: three tool requests plus one final answer make four model calls. The reasoning is off, though. 'The model can only run one tool itself each time it's called' is wrong, because the model only requests a tool and the program runs it, so the three tool runs are not model calls. Fix the explanation by counting each time the model is called with a new input."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the program adds the result to the model's next input and calls the model again, so the model can decide its next step. Your group-chat picture captures this well. The insight to keep is that the model only sees a tool's result if the program sends it back."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Naming the tool is part of the answer, since 'check_calendar' tells the model it is for the calendar. What is missing is the rest of the description the program gives it: what the tool does and what parameters it takes. Fix this by saying the model reads each tool's name, purpose and parameters and picks the one that fits the request, because a name alone can mislead."
+    }
+  ],
+  "summary": "You have the shape of the agent loop down: the model picks an action, the program runs it, and the result goes back in, as your answers to q1, q2 and q5 show. The one thing to fix is who runs the tools, because in q4 you wrote that the model runs check_calendar and the other tools itself, when it only requests them. Next step: on paper, write out the four model calls of the makerspace run, and for each one mark what the model outputs and what the program does, then add a step limit to your loop sketch, since q3 showed that a loop needs a stopping condition."
+}

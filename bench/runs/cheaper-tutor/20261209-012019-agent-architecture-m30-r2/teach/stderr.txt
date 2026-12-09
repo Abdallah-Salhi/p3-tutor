@@ -1,0 +1,2 @@
+Ignoring 2 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/private/var/folders/2q/r015cld97bvgwx6v_89rmbg00000gn/T/p3-t8tcfmzx"].hasTrustDialogAccepted: true in /Users/abdallahsalhi/.claude.json.
+Background tasks still running 10m after the last turn (subagent "Write O3 lesson draft"); stopping them. Set CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 to wait indefinitely.

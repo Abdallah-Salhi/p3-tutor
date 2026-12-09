@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chats with the makerspace assistant on Monday and says they prefer evening slots. On Wednesday they open a new session. With nothing stored by the program, what does the assistant know about that preference?",
+      "options": [
+        {"id": "a", "text": "It knows it, because the model keeps what it learned from chats"},
+        {"id": "b", "text": "It knows it, because the chat is added to its training data"},
+        {"id": "c", "text": "It does not know it, because the new call holds only its input"},
+        {"id": "d", "text": "It knows it only if the student has booked equipment before"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent run makes two calls. Call 1 has 500 input tokens and writes a 30-token tool request. Call 2 receives that request and a 70-token tool result in addition to the original input, and writes a 50-token answer. How many input tokens does the run use in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The team wants the assistant to answer from a 200-page lathe manual. Which design keeps the input small while still finding the right information?",
+      "options": [
+        {"id": "a", "text": "Search the manual and add only the few best passages"},
+        {"id": "b", "text": "Add the full manual to every call so nothing is missing"},
+        {"id": "c", "text": "Add the first twenty pages, since they cover the basics"},
+        {"id": "d", "text": "Leave the manual out and rely on the model's training"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Whether a machine is free at 4 pm today changes by the hour. In one sentence, say why this fact should be read from the booking calendar by a tool rather than stored in the student's record."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A teammate says a million-token context window means you can put every manual in every call. Give one cost reason and one quality reason why that is a poor design."
+    }
+  ]
+}

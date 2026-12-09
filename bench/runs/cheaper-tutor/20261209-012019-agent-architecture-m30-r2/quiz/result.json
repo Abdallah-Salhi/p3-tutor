@@ -1,0 +1,127 @@
+{
+  "duration_api_ms": 128917,
+  "stop_reason": "end_turn",
+  "session_id": "1eda5f70-ffd0-4531-bcc5-d3bafb76c3ff",
+  "total_cost_usd": 0.30499979,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 5859,
+    "cache_read_input_tokens": 90181,
+    "output_tokens": 3893,
+    "output_tokens_details": {
+      "thinking_tokens": 596
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5859,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 291,
+        "cache_read_input_tokens": 46060,
+        "cache_creation_input_tokens": 3920,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3920
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 12079,
+      "cacheReadInputTokens": 233662,
+      "cacheCreationInputTokens": 38933,
+      "webSearchRequests": 0,
+      "costUSD": 0.2999202,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4289,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 38933,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 7911,
+      "cacheReadInputTokens": 7519,
+      "cacheCreationInputTokens": 8388,
+      "webSearchRequests": 0,
+      "costUSD": 0.00507959,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5908,
+      "cacheCreationEphemeral5mInputTokens": 8388,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxffzwn7-39dcd033"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 on O4 is ready: six questions, written to `quizzes/0002.json` with its key in `keys/0002.json`. The review notes are in `review-records/0002-quiz.md`.\n\n- **Ahead of the lessons:** No lesson covers O4 yet, so I wrote the quiz as a direct check of the objective, using the makerspace assistant as the running example.\n- **Mix and rewrites:** It has four multiple-choice questions, one numeric and one short answer. I rewrote 6 of the 6 items: 5 after the reviewer's findings and the second-reader pass, and q1 was the only one left as drafted.\n- **Reviewer findings:** I acted on 7 of its 10 findings. I skipped the `distractors` entries because no existing misconception ids fit these ideas. I also skipped adding a seventh item, since the quiz is six items.",
+  "ttft_ms": 7263,
+  "type": "result",
+  "duration_ms": 25617,
+  "uuid": "a8a233c2-a69b-4c16-a8d0-e0c108336a6e",
+  "ttft_stream_ms": 2217,
+  "time_to_request_ms": 60,
+  "first_content_frame_ms": 2217,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-19T11:00:24.961Z",
+  "written_at": "2026-12-09T01:22:32.096Z"
+}

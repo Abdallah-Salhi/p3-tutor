@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between calls or sessions; only what the program sends in the input is available. Options a and b show the belief that chats change the model.",
+      "distractors": {"a": "M5", "b": "M5"}
+    },
+    {
+      "id": "q2",
+      "answer": 1100,
+      "tolerance": 0.5,
+      "rationale": "Call 1 uses 500. Call 2 uses 500 + 30 + 70 = 600. Total 1,100. An answer of 600 or 500 counts only one call; 570 forgets that the request is resent."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Retrieval adds only the passages the question needs, keeping cost down and recall high. Loading the whole manual or a fixed slice pays for text that may not matter.",
+      "distractors": {"b": "M4"}
+    },
+    {
+      "id": "q4",
+      "answer": "It changes by the hour, so a stored copy would be out of date; a tool reads the current value when asked.",
+      "accepted": ["a stored copy would be stale", "it changes too often to store", "the record would be out of date"],
+      "rationale": "Fast-changing facts belong in the system that owns them, read at the moment of the question."
+    },
+    {
+      "id": "q5",
+      "answer": "Cost: every token is billed on every call. Quality: recall gets worse as the window fills (context rot).",
+      "accepted": ["costs more on every call and the model's accuracy drops with more context"],
+      "rationale": "A full answer names both the per-call billing of all input tokens and degraded recall with a large window. Only one of the two is partial. Believing more context is always better shows M4."
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "duration_api_ms": 591641,
+  "stop_reason": "end_turn",
+  "session_id": "0da56845-ac0e-4a4a-87f6-cd8038971131",
+  "total_cost_usd": 0.67216651,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 33031,
+    "cache_read_input_tokens": 500227,
+    "output_tokens": 12541,
+    "output_tokens_details": {
+      "thinking_tokens": 992
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 33031,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 737,
+        "cache_read_input_tokens": 82395,
+        "cache_creation_input_tokens": 4437,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4437
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 38,
+      "outputTokens": 14937,
+      "cacheReadInputTokens": 853133,
+      "cacheCreationInputTokens": 75785,
+      "webSearchRequests": 0,
+      "costUSD": 0.5378993000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1275,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 75785,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 61906,
+      "outputTokens": 111286,
+      "cacheReadInputTokens": 495111,
+      "cacheCreationInputTokens": 219860,
+      "webSearchRequests": 4,
+      "costUSD": 0.13426721,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 60447,
+      "cacheCreationEphemeral5mInputTokens": 219860,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxffug6e-dc20703a"
+  },
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 3
+    },
+    "started_in_background": 3,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "lesson-planner": 1,
+      "lesson-writer": 1,
+      "lesson-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 24,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 30-minute lesson on context and memory (O3) is written. I haven't opened it in a browser or run its practice buttons.\n\n- **Lesson:** `lessons/0001-context-and-memory-in-an-agent.html`\n- **Reading time:** `wc` on the file counts about 6,000 words, but that includes the CSS and script. Visible text should be roughly 4,700 words, near the 5,100 planned. That is my estimate, not a measurement.\n- **Contents:**\n  - **Warm-up:** a recall question on the agent loop.\n  - **Context window and tokens:** what counts toward the window and why a bigger window isn't automatically better.\n  - **Cost across steps:** worked token and price arithmetic, using invented prices.\n  - **Memory between sessions:** records, memory files, notes files and compaction.\n  - **Retrieval:** looking up only the passages a question needs from a long manual.\n  - **Deciding where each fact lives:** a worked table and two exercises with the steps faded.\n  - **Closing:** a summary, the Anthropic article on context engineering as the main source to read next, and a pointer to the front desk staff as the place to test it.\n- **Cheat sheet:** `cheatsheets/context-and-memory.html`.\n- **Quiz:** `quizzes/0002.json` has five new items. It's ready when you want to take it.\n\n**Left unchecked or unfixed**\n- **Unverified claims:** I couldn't confirm the context-window sizes, what the API does with an over-long request, or the \"context rot\" wording against the live docs. I softened the first two in the lesson. Please check all three against the current docs before the design review.\n- **Reviewer findings I left alone:** two practice items (retrieval by headings, and the training-record item) closely repeat the text above them. I kept them as recall practice, and `review-records/0001-lesson.md` records this.\n- **Misconception ids:** M4 and M5 in the quiz key are my picks. I couldn't read the key for quiz 0001, so they may clash with ids it already uses. Also, quiz 0001 is still ungraded; both submissions are waiting.\n\nYou can ask me about any part of the lesson in the chat. Want me to grade quiz 0001 next?",
+  "ttft_ms": 2333,
+  "type": "result",
+  "duration_ms": 99428,
+  "uuid": "f27cb45d-64de-46e2-997d-00ae842c8f81",
+  "ttft_stream_ms": 1927,
+  "time_to_request_ms": 11,
+  "first_content_frame_ms": 1927,
+  "queued_turn_count": 0,
+  "result_index": 3,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-19T11:00:24.961Z",
+  "written_at": "2026-12-09T01:20:03.815Z"
+}
