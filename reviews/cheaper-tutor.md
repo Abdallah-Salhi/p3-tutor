@@ -2,7 +2,6 @@
 
 A major review of the `cheaper-tutor` config: `final` with Haiku on all six subagents.
 Compare it with `final`, and say whether it kept the same quality for less.
-Replace every TODO with your own words; ratings are 1 to 5, as in the other reviews.
 
 **Run:** bench/runs/cheaper-tutor/20261209-011022-agent-architecture-m30-r1 (repeat 1; repeat 2 made no lesson)
 
