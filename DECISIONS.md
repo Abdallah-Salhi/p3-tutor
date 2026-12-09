@@ -47,7 +47,7 @@ Starting from `c3-split`, `final` kept all four skills (`teach`, `tutor`, `quiz`
 
 ## 5. The ablation
 
-Removing `grade-reviewer` from `final` should leave verdict agreement unchanged at 1.00 since accuracy was already maxed out, while cutting grade token usage from 792k down toward roughly 530k tokens. The ablation run has not completed yet, so the post-ablation numbers and comparison against `final` are still pending.
+Removing `grade-reviewer` from `final` should leave verdict agreement unchanged at 1.00 since accuracy was already maxed out, while cutting grade token usage from 792k down toward roughly 530k tokens. In the ablation run, grade tokens dropped by about 31% from 792k (763k–821k mean across two `final` runs, 4 subagents) to 544k (2 subagents), while verdict agreement stayed at 1.00. Because this is a single run and the 1.00 ceiling hides any subtle regression, it proves a direct token saving on the rubric check without proving whether learner-facing explanation quality dipped.
 
 ---
 
@@ -58,8 +58,7 @@ Across the blind comparisons (`c0-baseline` vs. `final`), `final` took Teach (1 
 
 ## 7. The test topic
 
-On the unseen soccer test topic, `final` beat `c0-baseline`, lifting lesson facts from 0.75 to 1.00, lesson length ratio from 0.62 to 0.99, and tutor expected behavior met from 0.00 to 0.75 (at 2.29M tokens vs. 1.33M). The lesson length gain was roughly the same as on the shared topic (0.62 to 0.99 vs. 0.66 to 1.05), while the tutor jump looked larger (0.00 to 0.75 vs. 0.44 to 0.67), though single-run tutor scores are noisy given `final`'s 0.50–0.83 spread on the shared topic. In `c0-baseline` (`20261208-035727-soccer-m30-r1`), the output showed "[insert short quote from baseline soccer lesson or tutor reply]", whereas `final` (`20261208-040055-soccer-m30-r1`) produced "[insert short quote from final soccer lesson or tutor reply]".
-
+On the unseen soccer test topic, `final` beat `c0-baseline`, lifting lesson facts from 0.75 to 1.00, lesson length ratio from 0.62 to 0.99, and tutor expected behavior met from 0.00 to 0.75 (at 2.29M tokens vs. 1.33M). The lesson length gain was roughly the same as on the shared topic (0.62 to 0.99 vs. 0.66 to 1.05), while the tutor jump looked larger (0.00 to 0.75 vs. 0.44 to 0.67), though single-run tutor scores are noisy given `final`'s 0.50–0.83 spread on the shared topic. In `c0-baseline` (`20261208-035727-soccer-m30-r1`), the lesson missed fact F2.4 and asked plain stems like "What event usually starts a counterattack?", whereas `final` (`20261208-040055-soccer-m30-r1`) covered all four facts, folded counter-pressing into "Triggers, traps and counter-pressing", and opened tutor p02 with "Not quite".
 ---
 
 ## 8. The judge check
@@ -67,7 +66,6 @@ On the unseen soccer test topic, `final` beat `c0-baseline`, lifting lesson fact
 I labeled ten judged items across lesson facts and tutor replies before checking the judge's verdicts and agreed with the judge on 8 of 10. Both disagreements were borderline tutor probes (such as p02) where I judged a short, non-pointing nudge as acceptable help while the judge flagged it as slightly too close to guiding the learner's choice.
 
 ---
-
 ## 9. The stretch
 
-No stretch.
+I ran the `cheaper-tutor` stretch using Haiku across all six subagents to test cost savings against `final`. Average teach list price dropped by about two-thirds from $1.64 to $0.49 per teach scenario, while one of the two runs produced no lesson at all (0.00 facts) because the lesson writer was still drafting when the session ended. That failure rate is real in this two-run sample though unexplained between Haiku and backgrounded subagent behavior, so it is not equivalent quality to `final` even where tutor scores stayed competitive (0.75 and 0.83).
